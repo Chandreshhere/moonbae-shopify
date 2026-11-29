@@ -105,7 +105,9 @@
           "settings": {
             "heading": "Social",
             "link_1_label": "Instagram",
-            "link_1_url": "https://www.instagram.com/moonbae.stores"
+            "link_1_url": "https://www.instagram.com/moonbae.stores",
+            "link_2_label": "Facebook",
+            "link_2_url": "https://www.facebook.com/profile.php?id=61596114446777"
           }
         },
         "column-3": {
