@@ -1,0 +1,24 @@
+{%- comment -%} A block of text on black or white, centred or left. {%- endcomment -%}
+<section class="mb-rt mb-rt--{{ section.settings.scheme }} mb-rt--{{ section.settings.align }}">
+  <div class="mb-rt__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="mb-eyebrow mb-rt__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h2 class="mb-rt__heading">{{ section.settings.heading }}</h2>{%- endif -%}
+    {%- if section.settings.text != blank -%}<div class="mb-rt__text mb-rte">{{ section.settings.text }}</div>{%- endif -%}
+    {%- if section.settings.link_label != blank -%}<a class="mb-link-line" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label }}</a>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Text",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell your story here.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "select", "id": "scheme", "label": "Colours", "default": "dark", "options": [ { "value": "dark", "label": "White on black" }, { "value": "light", "label": "Black on white" } ] },
+    { "type": "select", "id": "align", "label": "Alignment", "default": "center", "options": [ { "value": "center", "label": "Centre" }, { "value": "left", "label": "Left" } ] }
+  ],
+  "presets": [{ "name": "Text" }]
+}
+{% endschema %}

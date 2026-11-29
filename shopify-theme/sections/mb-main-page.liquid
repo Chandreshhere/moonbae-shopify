@@ -1,0 +1,8 @@
+{%- comment -%} A plain page from Shopify admin: title and text. {%- endcomment -%}
+<article class="mb-page">
+  <h1 class="mb-page__title">{{ page.title }}</h1>
+  <div class="mb-page__body mb-rte">{{ page.content }}</div>
+</article>
+{% schema %}
+{ "name": "Page", "settings": [] }
+{% endschema %}

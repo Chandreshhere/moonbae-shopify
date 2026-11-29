@@ -1,0 +1,39 @@
+{%- comment -%}
+  Cart page. Quantities post back to /cart (works without JavaScript);
+  Checkout posts name="checkout", which Razorpay Magic Checkout takes over.
+{%- endcomment -%}
+<section class="mb-cartpage">
+  <h1 class="mb-cartpage__title">Cart ({{ cart.item_count }})</h1>
+  {%- if cart.item_count > 0 -%}
+    <form class="mb-cartpage__grid" action="{{ routes.cart_url }}" method="post">
+      <ul class="mb-cartpage__lines" role="list">
+        {%- for item in cart.items -%}
+          <li class="mb-line">
+            <a class="mb-line__img" href="{{ item.url }}">{%- if item.image -%}{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: item.product.title, sizes: '120px' }}{%- endif -%}</a>
+            <div class="mb-line__info">
+              <a class="mb-line__title" href="{{ item.url }}">{{ item.product.title }}</a>
+              {%- unless item.product.has_only_default_variant -%}<p class="mb-line__meta">{{ item.variant.title }}</p>{%- endunless -%}
+              <p class="mb-line__price">{%- if item.original_line_price > item.final_line_price -%}<s>{{ item.original_line_price | money }}</s> {%- endif -%}{{ item.final_line_price | money }}</p>
+              <div class="mb-line__row">
+                <label class="mb-cartpage__qty"><span class="mb-visually-hidden">Quantity</span><input type="number" name="updates[]" value="{{ item.quantity }}" min="0"></label>
+                <a class="mb-line__remove" href="{{ item.url_to_remove }}">Remove</a>
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <aside class="mb-cartpage__sum">
+        <div class="mb-cart__total"><span>Subtotal</span><span>{{ cart.total_price | money_with_currency }}</span></div>
+        <p class="mb-cart__note">Taxes and <a href="/policies/shipping-policy">shipping</a> calculated at checkout.</p>
+        <label class="mb-field"><span>Order note (optional)</span><textarea name="note" rows="3">{{ cart.note }}</textarea></label>
+        <button class="mb-btn mb-btn--ghost mb-btn--block" type="submit" name="update">Update</button>
+        <button class="mb-btn mb-btn--block" type="submit" name="checkout">Checkout</button>
+      </aside>
+    </form>
+  {%- else -%}
+    <div class="mb-cart__empty"><p>Your cart is empty.</p><a class="mb-btn" href="{{ routes.all_products_collection_url }}">Continue shopping</a></div>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

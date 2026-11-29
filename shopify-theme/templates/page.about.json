@@ -9,75 +9,85 @@
  */
 {
   "sections": {
-    "intro": {
-      "type": "intro-section",
+    "hero": {
+      "type": "mb-panel-media",
       "settings": {
-        "mark_size": 0,
-        "text": "<p>moonbae started in 2026 as Moon's way of turning art into clothes people actually wear. Every design is chosen and customised by Moon, then printed to order in India. It is made for artists, designers, musicians, photographers and anyone else who makes things.</p>",
-        "padding_top": 0,
-        "padding_bottom": 120
+        "image": "shopify://shop_images/moonbae-hoodie-studio-desktop-20261122.jpg",
+        "image_mobile": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg",
+        "eyebrow": "Est. 2026 · India",
+        "title": "Wearable art, curated by Moon",
+        "link_label": "",
+        "link": "",
+        "text": "",
+        "position": "bottom",
+        "tone": "dark",
+        "shade": 40,
+        "eager": true,
+        "fallback": "moonbae-hoodie-studio-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-hoodie-studio-mobile-20261122.jpg"
       }
     },
-    "image": {
-      "type": "image-section",
+    "intro": {
+      "type": "mb-rich-text",
       "settings": {
-        "left": "Est. 2026",
-        "center": "Wearable art, curated by Moon",
-        "right": "India",
-        "padding_top": 160,
-        "padding_bottom": 0,
-        "image": "shopify://shop_images/moonbae-hoodie-studio-desktop-20261122.jpg",
-        "image_mobile": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg"
+        "eyebrow": "About",
+        "heading": "",
+        "text": "<p>moonbae started in 2026 as Moon's way of turning art into clothes people actually wear. Every design is chosen and customised by Moon, then printed to order in India. It is made for artists, designers, musicians, photographers and anyone else who makes things.</p>",
+        "scheme": "dark",
+        "align": "center"
       }
     },
     "craft": {
-      "type": "or-text-section",
+      "type": "mb-image-text",
       "settings": {
-        "mark_size": 0,
-        "eyebrow": "<p>moonbae ©2026<br/>Curated by Moon, printed in India</p>",
-        "left_label": "moonbae",
-        "right_label": "India",
+        "image": "shopify://shop_images/moonbae-roadside-tees-desktop-20261122.jpg",
+        "image_side": "left",
+        "eyebrow": "moonbae ©2026 Curated by Moon, printed in India",
+        "heading": "How Moon works",
         "text": "<p>Moon works on each design for how it will look on a body rather than a screen: where it sits, how big it is, which garment colour it needs. Once it is right it goes on sale, and every order is printed in India and shipped straight to you.</p>",
-        "padding_top": 160,
-        "padding_bottom": 240
+        "scheme": "dark",
+        "fallback": "moonbae-roadside-tees-desktop-20261122.jpg"
       }
     },
     "gallery": {
-      "type": "home-slider",
+      "type": "mb-image-strip",
+      "settings": {
+        "label": "MOONBAE_26"
+      },
       "blocks": {
         "slide-1": {
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/moonbae-roadside-tees-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-roadside-tees-mobile-20261122.jpg"
+            "alt": ""
           }
         },
         "slide-2": {
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/moonbae-grocery-babytee-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-grocery-babytee-mobile-20261122.jpg"
+            "alt": ""
           }
         },
         "slide-3": {
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/moonbae-hoodie-studio-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg"
+            "alt": ""
           }
         },
         "slide-4": {
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/moonbae-street-crew-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-street-crew-mobile-20261122.jpg"
+            "alt": ""
           }
         },
         "slide-5": {
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/moonbae-sofa-babytee-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-sofa-babytee-mobile-20261122.jpg"
+            "alt": ""
           }
         }
       },
@@ -87,55 +97,46 @@
         "slide-3",
         "slide-4",
         "slide-5"
-      ],
-      "settings": {
-        "label": "MOONBAE_26",
-        "swipe_label": "Swipe",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
+      ]
     },
     "values": {
-      "type": "community-section",
+      "type": "mb-columns",
+      "settings": {
+        "heading": "How we work",
+        "text": "<p>Every piece is curated by Moon and printed to order in India. Nothing is mass-produced.</p>",
+        "scheme": "light"
+      },
       "blocks": {
         "pillar-1": {
-          "type": "partner",
+          "type": "item",
           "settings": {
+            "image": "shopify://shop_images/moonbae-roadside-tees-desktop-20261122.jpg",
             "title": "Curated by Moon",
-            "text": "<p>Every design is chosen and adjusted by hand before it is added to the shop.</p>",
-            "url": "",
-            "link_label": "",
-            "image": "shopify://shop_images/moonbae-roadside-tees-desktop-20261122.jpg"
+            "text": "<p>Every design is chosen and adjusted by hand before it is added to the shop.</p>"
           }
         },
         "pillar-2": {
-          "type": "partner",
+          "type": "item",
           "settings": {
+            "image": "shopify://shop_images/moonbae-sofa-babytee-desktop-20261122.jpg",
             "title": "Made to order",
-            "text": "<p>Each piece is printed in India after you order it. We don't hold stock.</p>",
-            "url": "",
-            "link_label": "",
-            "image": "shopify://shop_images/moonbae-sofa-babytee-desktop-20261122.jpg"
+            "text": "<p>Each piece is printed in India after you order it. We don't hold stock.</p>"
           }
         },
         "pillar-3": {
-          "type": "partner",
+          "type": "item",
           "settings": {
+            "image": "shopify://shop_images/moonbae-street-crew-desktop-20261122.jpg",
             "title": "Shipped across India",
-            "text": "<p>Dispatched in 2–4 business days and delivered in 5–11 business days.</p>",
-            "url": "",
-            "link_label": "",
-            "image": "shopify://shop_images/moonbae-street-crew-desktop-20261122.jpg"
+            "text": "<p>Dispatched in 2–4 business days and delivered in 5–11 business days.</p>"
           }
         },
         "pillar-4": {
-          "type": "partner",
+          "type": "item",
           "settings": {
+            "image": "shopify://shop_images/moonbae-grocery-babytee-desktop-20261122.jpg",
             "title": "If it arrives wrong",
-            "text": "<p>Damaged, misprinted or incorrect items are replaced or refunded. Details are in the FAQ.</p>",
-            "url": "",
-            "link_label": "",
-            "image": "shopify://shop_images/moonbae-grocery-babytee-desktop-20261122.jpg"
+            "text": "<p>Damaged, misprinted or incorrect items are replaced or refunded. Details are in the FAQ.</p>"
           }
         }
       },
@@ -144,18 +145,13 @@
         "pillar-2",
         "pillar-3",
         "pillar-4"
-      ],
-      "settings": {
-        "giving_title": "<p>How we work</p>",
-        "giving_text": "<p>Every piece is curated by Moon and printed to order in India. Nothing is mass-produced.</p>",
-        "list_heading": "The basics",
-        "padding_top": 160,
-        "padding_bottom": 0,
-        "giving_image": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg"
-      }
+      ]
     },
     "faq": {
-      "type": "faq",
+      "type": "mb-faq",
+      "settings": {
+        "heading": "Questions"
+      },
       "blocks": {
         "q-1": {
           "type": "question",
@@ -215,17 +211,12 @@
         "q-5",
         "q-6",
         "q-7"
-      ],
-      "settings": {
-        "eyebrow": "<p>( Questions )</p>",
-        "padding_top": 160,
-        "padding_bottom": 160
-      }
+      ]
     }
   },
   "order": [
+    "hero",
     "intro",
-    "image",
     "craft",
     "gallery",
     "values",

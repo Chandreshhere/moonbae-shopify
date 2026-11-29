@@ -16,7 +16,9 @@
   <div class="mb-panel__shade" aria-hidden="true"></div>
   <div class="mb-panel__content">
     {%- if section.settings.eyebrow != blank -%}<p class="mb-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
-    {%- if section.settings.title != blank -%}<h2 class="mb-panel__title">{{ section.settings.title }}</h2>{%- endif -%}
+    {%- if section.settings.title != blank -%}
+      {%- if template.name != 'index' and section.index == 1 -%}<h1 class="mb-panel__title">{{ section.settings.title }}</h1>{%- else -%}<h2 class="mb-panel__title">{{ section.settings.title }}</h2>{%- endif -%}
+    {%- endif -%}
     {%- if section.settings.link_label != blank -%}
       <a class="mb-link-line" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label }}</a>
     {%- endif -%}

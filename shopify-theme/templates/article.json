@@ -1,7 +1,8 @@
 {
   "sections": {
     "main": {
-      "type": "main-article"
+      "type": "mb-main-article",
+      "settings": {}
     }
   },
   "order": [

@@ -1,0 +1,34 @@
+{%- comment -%} Search results: products as cards, pages and articles as links. {%- endcomment -%}
+{%- paginate search.results by 24 -%}
+<section class="mb-searchpage">
+  <h1 class="mb-visually-hidden">Search</h1>
+  <form class="mb-searchpage__form" action="{{ routes.search_url }}" method="get" role="search">
+    <label class="mb-visually-hidden" for="mb-sp-q">Search</label>
+    <input id="mb-sp-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search" autocomplete="off">
+    <input type="hidden" name="options[prefix]" value="last">
+    <button type="submit" aria-label="Search">{% render 'mb-icon', name: 'search' %}</button>
+  </form>
+  {%- if search.performed -%}
+    <p class="mb-eyebrow mb-searchpage__count">{{ search.results_count }} result{% if search.results_count != 1 %}s{% endif %} for “{{ search.terms | escape }}”</p>
+    {%- assign products = search.results | where: 'object_type', 'product' -%}
+    {%- assign others = search.results | where: 'object_type', 'page' -%}
+    {%- assign articles = search.results | where: 'object_type', 'article' -%}
+    {%- if products.size > 0 -%}
+      <ul class="mb-grid" role="list">
+        {%- for p in products -%}<li class="mb-grid__item">{% render 'mb-card', product: p %}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if others.size > 0 or articles.size > 0 -%}
+      <ul class="mb-searchpage__links" role="list">
+        {%- for r in others -%}<li><a href="{{ r.url }}">{{ r.title }}</a></li>{%- endfor -%}
+        {%- for r in articles -%}<li><a href="{{ r.url }}">{{ r.title }}</a></li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if search.results_count == 0 -%}<p class="mb-searchpage__none">Nothing found. Try a design name, or “hoodie”, “tee” or “baby tee”.</p>{%- endif -%}
+    {%- if paginate.next -%}<div class="mb-more"><a class="mb-more__btn" href="{{ paginate.next.url }}">Next page</a></div>{%- endif -%}
+  {%- endif -%}
+</section>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

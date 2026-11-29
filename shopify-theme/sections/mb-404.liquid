@@ -1,0 +1,15 @@
+<section class="mb-404">
+  <p class="mb-404__code">404</p>
+  <h1 class="mb-404__title">{{ section.settings.heading }}</h1>
+  <a class="mb-link-line" href="{{ section.settings.link_url | default: routes.all_products_collection_url }}">{{ section.settings.link_label }}</a>
+</section>
+{% schema %}
+{
+  "name": "Page not found",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "This page doesn't exist." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all products" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ]
+}
+{% endschema %}

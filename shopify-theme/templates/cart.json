@@ -10,83 +10,11 @@
 {
   "sections": {
     "main": {
-      "type": "main-cart",
-      "settings": {
-        "hero_image": "shopify://shop_images/moonbae-roadside-tees-desktop-20261122.jpg"
-      }
-    },
-    "intro": {
-      "type": "intro-section",
-      "settings": {
-        "padding_top": 40
-      }
-    },
-    "image-ctas": {
-      "type": "home-image-section",
-      "blocks": {
-        "cta-1": {
-          "type": "cta",
-          "settings": {
-            "eyebrow": "Shop",
-            "hover_title": "ALL PRODUCTS",
-            "hover_link_label": "Shop now",
-            "link_url": "/collections/all",
-            "width": "6",
-            "full_height": true,
-            "image": "shopify://shop_images/moonbae-roadside-tees-mobile-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-roadside-tees-mobile-20261122.jpg"
-          }
-        },
-        "cta-2": {
-          "type": "cta",
-          "settings": {
-            "eyebrow": "Made in India",
-            "hover_title": "MADE TO ORDER",
-            "hover_link_label": "Shop now",
-            "link_url": "/collections/all",
-            "width": "3",
-            "full_height": false,
-            "image": "shopify://shop_images/moonbae-sofa-babytee-mobile-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-sofa-babytee-mobile-20261122.jpg"
-          }
-        },
-        "cta-3": {
-          "type": "cta",
-          "settings": {
-            "eyebrow": "Instagram",
-            "hover_title": "FOLLOW US",
-            "hover_link_label": "Instagram",
-            "link_url": "https://www.instagram.com/moonbae.stores",
-            "new_tab": true,
-            "width": "3",
-            "full_height": true,
-            "image": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "cta-1",
-        "cta-2",
-        "cta-3"
-      ],
-      "settings": {
-        "padding_top": 160,
-        "mobile_height": 70
-      }
-    },
-    "made-locally": {
-      "type": "or-text-section",
-      "settings": {
-        "padding_top": 160,
-        "padding_bottom": 240
-      }
+      "type": "mb-main-cart",
+      "settings": {}
     }
   },
   "order": [
-    "main",
-    "intro",
-    "image-ctas",
-    "made-locally"
+    "main"
   ]
 }

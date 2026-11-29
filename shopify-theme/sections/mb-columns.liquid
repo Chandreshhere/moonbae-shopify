@@ -1,0 +1,35 @@
+{%- comment -%} A row of short points, each with an optional photo. {%- endcomment -%}
+<section class="mb-cols mb-cols--{{ section.settings.scheme }}">
+  {%- if section.settings.heading != blank -%}<h2 class="mb-cols__heading">{{ section.settings.heading }}</h2>{%- endif -%}
+  {%- if section.settings.text != blank -%}<div class="mb-cols__intro mb-rte">{{ section.settings.text }}</div>{%- endif -%}
+  <ul class="mb-cols__list" role="list" style="--mb-cols: {{ section.blocks.size | at_most: 4 | at_least: 1 }};">
+    {%- for block in section.blocks -%}
+      <li class="mb-cols__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <div class="mb-cols__img">{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(max-width: 989px) 100vw, 25vw', widths: '450, 700, 900', alt: block.settings.title }}</div>
+        {%- endif -%}
+        <h3 class="mb-cols__title">{{ block.settings.title }}</h3>
+        <div class="mb-cols__text mb-rte">{{ block.settings.text }}</div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{
+  "name": "Columns",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Intro" },
+    { "type": "select", "id": "scheme", "label": "Colours", "default": "light", "options": [ { "value": "dark", "label": "White on black" }, { "value": "light", "label": "Black on white" } ] }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Column", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Point" },
+      { "type": "richtext", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Columns", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}

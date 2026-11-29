@@ -1,8 +1,10 @@
 {
   "sections": {
     "main": {
-      "type": "main-404",
+      "type": "mb-404",
       "settings": {
+        "heading": "This page doesn't exist.",
+        "link_label": "Shop all products",
         "link_url": "/collections/all"
       }
     }

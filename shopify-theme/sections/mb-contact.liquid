@@ -1,0 +1,43 @@
+{%- comment -%} Contact: photo, details and a form that goes to the store's inbox. {%- endcomment -%}
+<section class="mb-contact">
+  <div class="mb-contact__media">
+    {% render 'mb-media', desktop: section.settings.image, mobile: section.settings.image_mobile, fb_desktop: section.settings.fallback, alt: section.settings.heading, sizes: '(max-width: 989px) 100vw, 50vw' %}
+  </div>
+  <div class="mb-contact__body">
+    <h1 class="mb-contact__heading">{{ section.settings.heading | default: page.title }}</h1>
+    {%- if section.settings.text != blank -%}<div class="mb-rte mb-contact__text">{{ section.settings.text }}</div>{%- endif -%}
+    <ul class="mb-contact__meta" role="list">
+      {%- if section.settings.email != blank -%}<li><span>Email</span><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></li>{%- endif -%}
+      {%- if section.settings.social_url != blank -%}<li><span>{{ section.settings.social_label | default: 'Instagram' }}</span><a href="{{ section.settings.social_url }}" target="_blank" rel="noopener">{{ section.settings.social_url | remove: 'https://' | remove: 'www.' }}</a></li>{%- endif -%}
+    </ul>
+    {%- form 'contact', class: 'mb-form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="mb-form__ok" role="status">{{ section.settings.success }}</p>
+      {%- endif -%}
+      {%- if form.errors -%}<p class="mb-form__err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <label class="mb-field"><span>Name</span><input type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}"></label>
+      <label class="mb-field"><span>Email</span><input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></label>
+      <label class="mb-field"><span>Phone (optional)</span><input type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></label>
+      <label class="mb-field"><span>Order number (optional)</span><input type="text" name="contact[order]"></label>
+      <label class="mb-field"><span>Message</span><textarea name="contact[body]" rows="5" required>{{ form.body }}</textarea></label>
+      <button class="mb-btn" type="submit">Send</button>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Contact",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Photo on phones" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "text", "id": "social_label", "label": "Social label", "default": "Instagram" },
+    { "type": "url", "id": "social_url", "label": "Social link" },
+    { "type": "text", "id": "success", "label": "Thank-you message", "default": "Thanks. We reply within one working day." },
+    { "type": "text", "id": "fallback", "label": "Bundled photo" }
+  ],
+  "presets": [{ "name": "Contact" }]
+}
+{% endschema %}

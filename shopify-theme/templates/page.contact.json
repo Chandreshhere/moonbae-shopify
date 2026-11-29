@@ -9,77 +9,22 @@
  */
 {
   "sections": {
-    "intro": {
-      "type": "intro-section",
+    "main": {
+      "type": "mb-contact",
       "settings": {
-        "mark_size": 0,
-        "text": "<p>Questions about a size, an order on its way, or something that arrived wrong? Send us a message and we'll get back to you.</p>",
-        "padding_top": 0,
-        "padding_bottom": 120
-      }
-    },
-    "image": {
-      "type": "image-section",
-      "settings": {
-        "left": "Contact",
-        "center": "moonbae",
-        "right": "India",
-        "padding_top": 160,
-        "padding_bottom": 0,
         "image": "shopify://shop_images/moonbae-grocery-babytee-desktop-20261122.jpg",
-        "image_mobile": "shopify://shop_images/moonbae-grocery-babytee-mobile-20261122.jpg"
-      }
-    },
-    "contact": {
-      "type": "contact-section",
-      "blocks": {
-        "image-1": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-grocery-babytee-mobile-20261122.jpg"
-          }
-        },
-        "image-2": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-roadside-tees-mobile-20261122.jpg"
-          }
-        },
-        "image-3": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-sofa-babytee-mobile-20261122.jpg"
-          }
-        },
-        "image-4": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "image-1",
-        "image-2",
-        "image-3",
-        "image-4"
-      ],
-      "settings": {
-        "mark_size": 0,
-        "heading": "<p>Contact</p>",
+        "image_mobile": "shopify://shop_images/moonbae-grocery-babytee-mobile-20261122.jpg",
+        "heading": "Contact",
+        "text": "<p>Questions about a size, an order on its way, or something that arrived wrong? Send us a message and we'll get back to you.</p>",
         "email": "moonstorepod@gmail.com",
         "social_label": "Instagram",
         "social_url": "https://www.instagram.com/moonbae.stores",
-        "footnote": "moonbae ©2026",
-        "show_form": false,
-        "padding_top": 160,
-        "padding_bottom": 0
+        "success": "Thanks. We reply within one working day.",
+        "fallback": "moonbae-grocery-babytee-desktop-20261122.jpg"
       }
     }
   },
   "order": [
-    "intro",
-    "image",
-    "contact"
+    "main"
   ]
 }

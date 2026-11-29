@@ -1,0 +1,41 @@
+{%- comment -%}
+  Questions and answers. Also emits FAQPage structured data, which is what
+  lets search engines show the questions as an expandable result.
+{%- endcomment -%}
+<section class="mb-faq">
+  <div class="mb-faq__head">
+    {%- if section.settings.heading != blank -%}<h2 class="mb-faq__heading">{{ section.settings.heading }}</h2>{%- endif -%}
+  </div>
+  <div class="mb-faq__list">
+    {%- for block in section.blocks -%}
+      {%- if block.settings.question != blank -%}
+        <details class="mb-faq__item" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question }}{% render 'mb-icon', name: 'plus', class: 'mb-drawer__plus' %}</summary>
+          <div class="mb-faq__answer mb-rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+{%- capture faq_items -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.question != blank -%}
+      ,{"@type":"Question","name":{{ block.settings.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.answer | strip_html | strip | json }}}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign faq_items = faq_items | strip | remove_first: ',' -%}
+{%- if faq_items != blank -%}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ faq_items }}]}</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Questions",
+  "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Questions" } ],
+  "blocks": [ { "type": "question", "name": "Question", "settings": [
+    { "type": "text", "id": "question", "label": "Question", "default": "How long does delivery take?" },
+    { "type": "richtext", "id": "answer", "label": "Answer" }
+  ] } ],
+  "presets": [{ "name": "Questions", "blocks": [{ "type": "question" }] }]
+}
+{% endschema %}
