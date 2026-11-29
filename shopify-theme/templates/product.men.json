@@ -10,7 +10,7 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "mb-main-product",
       "blocks": {
         "accordion-1": {
           "type": "accordion",
@@ -184,10 +184,9 @@
         "size-chart-waffle"
       ],
       "settings": {
-        "show_breadcrumb": true,
-        "benefits_heading": "What you get for",
         "buy_now_label": "Buy now",
-        "size_chart_label": "Size chart"
+        "size_chart_label": "Size chart",
+        "related_count": 8
       }
     }
   },
