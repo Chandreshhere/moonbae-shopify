@@ -1,14 +1,41 @@
 {
   "sections": {
     "main": {
-      "type": "main-collection",
+      "type": "mb-main-collection",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "All",
+            "link": "/collections/all?view=men"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Hoodies",
+            "link": "/collections/hoodies"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "T-shirts",
+            "link": "/collections/t-shirts"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3"
+      ],
       "settings": {
-        "hero_height": 60,
-        "hero_fit": "native",
-        "show_hero": false,
         "category": "men",
         "title_override": "Men",
-        "intro_text": "<p>Graphic hoodies, boxy and oversized tees and waffle knits: everything except the baby tees. Each design is curated by Moon and printed to order in India.</p>"
+        "intro_text": "<p>Graphic hoodies, boxy and oversized tees and waffle knits: everything except the baby tees. Each design is curated by Moon and printed to order in India.</p>",
+        "show_intro": true,
+        "per_page": 24
       }
     }
   },

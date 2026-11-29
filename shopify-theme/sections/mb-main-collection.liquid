@@ -1,0 +1,255 @@
+{%- comment -%}
+  Collection page: category chips, a bar with Filter (count) / grid size /
+  Sort by that sticks under the header, and a 4-column grid (2 on phones) that
+  can switch to 2 (1 on phones). Pictures can be dropped into the grid as
+  blocks, spanning two columns and two rows.
+
+  Category views (collection.hoodies.json and friends, opened as
+  /collections/all?view=hoodies) keep their rule from before: a title with
+  "hoodie" is a hoodie, "baby tee" a baby tee, everything else a t-shirt; Men
+  is everything except baby tees, Women is everything. Sold-out products go
+  last, are hidden, or stay in place (Theme settings > Stock).
+{%- endcomment -%}
+{%- liquid
+  assign page_title = collection.title
+  if section.settings.title_override != blank
+    assign page_title = section.settings.title_override
+  endif
+  assign category = section.settings.category | default: 'all'
+  assign per_page = section.settings.per_page
+  if category != 'all'
+    assign per_page = 250
+  endif
+  assign audience = ''
+  if category == 'men' or category == 'women'
+    assign audience = category
+  endif
+  assign intro_copy = section.settings.intro_text
+  if collection.description != blank and collection.handle != 'all'
+    assign intro_copy = collection.description
+  endif
+  assign sold_mode = settings.sold_out_position | default: 'last'
+  assign passes = 'all' | split: ','
+  if sold_mode == 'last'
+    assign passes = 'in,out' | split: ','
+  endif
+  assign tiles = section.blocks | where: 'type', 'tile'
+  assign chips = section.blocks | where: 'type', 'chip'
+-%}
+{%- paginate collection.products by per_page -%}
+{%- liquid
+  assign shown_count = collection.products_count
+  if category != 'all' or sold_mode == 'hide'
+    assign shown_count = 0
+    for p in collection.products
+      if sold_mode == 'hide' and p.available == false
+        continue
+      endif
+      assign t = p.title | downcase
+      assign c = 'tshirts'
+      if t contains 'hoodie'
+        assign c = 'hoodies'
+      elsif t contains 'baby tee' or t contains 'baby-tee' or t contains 'baby t-shirt'
+        assign c = 'babytees'
+      endif
+      if category == 'women'
+        assign c = category
+      elsif category == 'men' and c != 'babytees'
+        assign c = category
+      endif
+      if category == 'all' or c == category
+        assign shown_count = shown_count | plus: 1
+      endif
+    endfor
+  endif
+  assign active_filters = 0
+  for f in collection.filters
+    assign active_filters = active_filters | plus: f.active_values.size
+    if f.type == 'price_range'
+      if f.min_value.value != nil or f.max_value.value != nil
+        assign active_filters = active_filters | plus: 1
+      endif
+    endif
+  endfor
+-%}
+<div class="mb-coll" data-mb-coll data-section="{{ section.id }}">
+  <h1 class="mb-visually-hidden">{{ page_title }}</h1>
+
+  {%- if chips.size > 0 or intro_copy != blank -%}
+    <div class="mb-coll__head">
+      {%- if chips.size > 0 -%}
+        <ul class="mb-chips" role="list">
+          {%- for block in chips -%}
+            {%- liquid
+              assign chip_url = block.settings.link | default: '#'
+              assign chip_path = chip_url | split: '?' | first
+              assign here = false
+              if request.path == chip_path and request.path != '/collections/all'
+                assign here = true
+              endif
+            -%}
+            <li {{ block.shopify_attributes }}><a class="mb-chip{% if here %} is-active{% endif %}" href="{{ chip_url }}"{% if here %} aria-current="page"{% endif %}>{{ block.settings.label }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if intro_copy != blank and section.settings.show_intro -%}
+        <div class="mb-coll__intro">{{ intro_copy }}</div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="mb-toolbar" data-mb-toolbar>
+    <button class="mb-toolbar__btn" type="button" data-mb-filter-open aria-controls="mb-filter-{{ section.id }}" aria-expanded="false">
+      {% render 'mb-icon', name: 'filter' %}<span>Filter{% if active_filters > 0 %} · {{ active_filters }}{% endif %} ({{ shown_count }} items)</span>
+    </button>
+    <div class="mb-toolbar__grid" role="group" aria-label="Grid size">
+      <button type="button" class="mb-toolbar__gbtn" data-mb-grid="dense" aria-pressed="true" aria-label="More per row">{% render 'mb-icon', name: 'grid-4' %}</button>
+      <button type="button" class="mb-toolbar__gbtn" data-mb-grid="large" aria-pressed="false" aria-label="Fewer per row, larger">{% render 'mb-icon', name: 'grid-2' %}</button>
+    </div>
+    <label class="mb-toolbar__sort">
+      <span>Sort by</span>
+      <select data-mb-sort aria-label="Sort by">
+        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        {%- for option in collection.sort_options -%}
+          <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+        {%- endfor -%}
+      </select>
+      {% render 'mb-icon', name: 'chevron-down' %}
+    </label>
+  </div>
+
+  <ul class="mb-grid" role="list" data-mb-grid-list>
+    {%- assign rendered = 0 -%}
+    {%- for pass in passes -%}
+      {%- for product in collection.products -%}
+        {%- if sold_mode == 'hide' and product.available == false -%}{%- continue -%}{%- endif -%}
+        {%- if pass == 'in' and product.available == false -%}{%- continue -%}{%- endif -%}
+        {%- if pass == 'out' and product.available -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign t = product.title | downcase
+          assign c = 'tshirts'
+          if t contains 'hoodie'
+            assign c = 'hoodies'
+          elsif t contains 'baby tee' or t contains 'baby-tee' or t contains 'baby t-shirt'
+            assign c = 'babytees'
+          endif
+          if category == 'women'
+            assign c = category
+          elsif category == 'men' and c != 'babytees'
+            assign c = category
+          endif
+        -%}
+        {%- if category != 'all' and c != category -%}{%- continue -%}{%- endif -%}
+        {%- assign rendered = rendered | plus: 1 -%}
+        {%- for tile in tiles -%}
+          {%- if tile.settings.after == rendered and paginate.current_page == 1 -%}
+            <li class="mb-grid__tile" {{ tile.shopify_attributes }}>
+              <a href="{{ tile.settings.link | default: '#' }}" class="mb-tile">
+                {% render 'mb-media', desktop: tile.settings.image, mobile: tile.settings.image_mobile, fb_desktop: tile.settings.fallback, alt: tile.settings.caption, sizes: '(max-width: 989px) 100vw, 50vw', class: 'mb-tile__media' %}
+                {%- if tile.settings.caption != blank -%}<span class="mb-tile__cap">{{ tile.settings.caption }}</span>{%- endif -%}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+        <li class="mb-grid__item">
+          {%- if rendered <= 4 -%}
+            {% render 'mb-card', product: product, audience: audience, eager: true %}
+          {%- else -%}
+            {% render 'mb-card', product: product, audience: audience %}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    {%- endfor -%}
+    {%- if rendered == 0 -%}
+      <li class="mb-grid__empty">
+        <p>No products here{% if active_filters > 0 %} with these filters{% endif %}.</p>
+        {%- if active_filters > 0 -%}<a class="mb-link-line" href="{{ collection.url }}{% if template.suffix %}?view={{ template.suffix }}{% endif %}">Clear filters</a>{%- endif -%}
+      </li>
+    {%- endif -%}
+  </ul>
+
+  {%- if paginate.next -%}
+    <div class="mb-more">
+      <a class="mb-more__btn" href="{{ paginate.next.url }}" data-mb-load-more>Load more</a>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Filters, from Shopify's Search & Discovery settings {%- endcomment -%}
+  <div class="mb-drawer mb-drawer--right mb-filter" id="mb-filter-{{ section.id }}" data-mb-filter aria-hidden="true">
+    <div class="mb-drawer__head">
+      <p class="mb-eyebrow">Filter</p>
+      <button class="mb-drawer__close" type="button" data-mb-filter-close>{% render 'mb-icon', name: 'close' %}<span class="mb-visually-hidden">Close filters</span></button>
+    </div>
+    <form class="mb-filter__form" action="{{ collection.url }}" method="get" data-mb-filter-form>
+      {%- if template.suffix != blank -%}<input type="hidden" name="view" value="{{ template.suffix }}">{%- endif -%}
+      {%- if collection.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
+      <div class="mb-drawer__body">
+        {%- for filter in collection.filters -%}
+          <details class="mb-filter__group" open>
+            <summary>{{ filter.label }}{% render 'mb-icon', name: 'plus', class: 'mb-drawer__plus' %}</summary>
+            {%- case filter.type -%}
+              {%- when 'price_range' -%}
+                <div class="mb-filter__price">
+                  <label><span>From</span><input type="number" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}" placeholder="0" min="0" inputmode="numeric"></label>
+                  <label><span>To</span><input type="number" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}" placeholder="{{ filter.range_max | divided_by: 100 }}" min="0" inputmode="numeric"></label>
+                </div>
+              {%- else -%}
+                <ul role="list" class="mb-filter__values">
+                  {%- for value in filter.values -%}
+                    <li>
+                      <label class="mb-filter__value{% if value.count == 0 and value.active == false %} is-empty{% endif %}">
+                        <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                        <span>{{ value.label }}</span><small>{{ value.count }}</small>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+            {%- endcase -%}
+          </details>
+        {%- else -%}
+          <p class="mb-filter__none">Filters appear here once they are turned on in Shopify's Search &amp; Discovery app.</p>
+        {%- endfor -%}
+      </div>
+      <div class="mb-filter__foot">
+        <a class="mb-btn mb-btn--ghost" href="{{ collection.url }}{% if template.suffix %}?view={{ template.suffix }}{% endif %}">Clear</a>
+        <button class="mb-btn" type="submit">Show results</button>
+      </div>
+    </form>
+  </div>
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "class": "mb-coll-section",
+  "settings": [
+    { "type": "select", "id": "category", "label": "Show", "default": "all", "options": [
+      { "value": "all", "label": "Every product in the collection" },
+      { "value": "hoodies", "label": "Hoodies only" },
+      { "value": "tshirts", "label": "T-shirts and full sleeves only" },
+      { "value": "babytees", "label": "Baby tees only" },
+      { "value": "men", "label": "Men (everything except baby tees)" },
+      { "value": "women", "label": "Women (everything)" }
+    ] },
+    { "type": "text", "id": "title_override", "label": "Page title", "info": "Used for search engines and screen readers. Leave empty to use the collection's title." },
+    { "type": "richtext", "id": "intro_text", "label": "Intro text", "info": "Shown when the collection has no description of its own." },
+    { "type": "checkbox", "id": "show_intro", "label": "Show the intro under the chips", "default": true },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 12, "max": 48, "step": 4, "default": 24 }
+  ],
+  "blocks": [
+    { "type": "chip", "name": "Category chip", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Hoodies" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] },
+    { "type": "tile", "name": "Picture in the grid", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Picture" },
+      { "type": "image_picker", "id": "image_mobile", "label": "Picture on phones" },
+      { "type": "range", "id": "after", "label": "Place after product", "min": 1, "max": 24, "step": 1, "default": 6 },
+      { "type": "text", "id": "caption", "label": "Caption" },
+      { "type": "url", "id": "link", "label": "Link" },
+      { "type": "text", "id": "fallback", "label": "Bundled picture", "info": "Theme file shown until a picture is picked." }
+    ] }
+  ]
+}
+{% endschema %}

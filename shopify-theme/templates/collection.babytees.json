@@ -1,14 +1,57 @@
 {
   "sections": {
     "main": {
-      "type": "main-collection",
+      "type": "mb-main-collection",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Hoodies",
+            "link": "/collections/hoodies"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "T-shirts",
+            "link": "/collections/t-shirts"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Baby tees",
+            "link": "/collections/baby-tees"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Men",
+            "link": "/collections/all?view=men"
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "Women",
+            "link": "/collections/all?view=women"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5"
+      ],
       "settings": {
-        "hero_height": 60,
-        "hero_fit": "native",
-        "show_hero": false,
         "category": "babytees",
         "title_override": "Baby tees",
-        "intro_text": "<p>Fitted Y2K baby tees for women in 220 GSM cotton with a little stretch (95% cotton, 5% lycra). Sizes XS to XXL, each design curated by Moon and printed to order in India.</p>"
+        "intro_text": "<p>Fitted Y2K baby tees for women in 220 GSM cotton with a little stretch (95% cotton, 5% lycra). Sizes XS to XXL, each design curated by Moon and printed to order in India.</p>",
+        "show_intro": true,
+        "per_page": 24
       }
     }
   },

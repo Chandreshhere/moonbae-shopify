@@ -1,14 +1,49 @@
 {
   "sections": {
     "main": {
-      "type": "main-collection",
+      "type": "mb-main-collection",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "All",
+            "link": "/collections/all?view=women"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Baby tees",
+            "link": "/collections/baby-tees"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "T-shirts",
+            "link": "/collections/t-shirts"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Hoodies",
+            "link": "/collections/hoodies"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4"
+      ],
       "settings": {
-        "hero_height": 60,
-        "hero_fit": "native",
-        "show_hero": false,
         "category": "women",
         "title_override": "Women",
-        "intro_text": "<p>Everything we make: fitted Y2K baby tees plus the hoodies and tees, which are unisex. Each design is curated by Moon and printed to order in India.</p>"
+        "intro_text": "<p>Everything we make: fitted Y2K baby tees plus the hoodies and tees, which are unisex. Each design is curated by Moon and printed to order in India.</p>",
+        "show_intro": true,
+        "per_page": 24
       }
     }
   },

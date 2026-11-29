@@ -1,14 +1,57 @@
 {
   "sections": {
     "main": {
-      "type": "main-collection",
+      "type": "mb-main-collection",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Hoodies",
+            "link": "/collections/hoodies"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "T-shirts",
+            "link": "/collections/t-shirts"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Baby tees",
+            "link": "/collections/baby-tees"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Men",
+            "link": "/collections/all?view=men"
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "Women",
+            "link": "/collections/all?view=women"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5"
+      ],
       "settings": {
-        "hero_height": 60,
-        "hero_fit": "native",
-        "show_hero": false,
         "category": "tshirts",
         "title_override": "T-shirts",
-        "intro_text": "<p>Boxy fit and oversized graphic tees in 240 to 260 GSM fabric, plus waffle knit full sleeves. The boxy fit is shorter and wider than oversized, so it sits at the hip. Each design is curated by Moon and printed to order in India.</p>"
+        "intro_text": "<p>Boxy fit and oversized graphic tees in 240 to 260 GSM fabric, plus waffle knit full sleeves. The boxy fit is shorter and wider than oversized, so it sits at the hip. Each design is curated by Moon and printed to order in India.</p>",
+        "show_intro": true,
+        "per_page": 24
       }
     }
   },

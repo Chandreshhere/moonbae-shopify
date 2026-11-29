@@ -311,6 +311,182 @@
   window.MB.setWishlist = setWishlist;
   window.MB.renderCounts = renderCounts;
 
+  /* ---------- Cart helpers ---------- */
+  function cartUrl(path) { return (window.MB.routes && window.MB.routes.root || '/').replace(/\/$/, '') + path; }
+  function addToCart(id, qty) {
+    return fetch(cartUrl('/cart/add.js'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ items: [{ id: id, quantity: qty || 1 }] })
+    }).then(function (r) { return r.json().then(function (j) { return r.ok ? j : Promise.reject(j); }); })
+      .then(function (added) {
+        return fetch(cartUrl('/cart.js')).then(function (r) { return r.json(); }).then(function (cart) {
+          renderCounts(cart.item_count);
+          document.dispatchEvent(new CustomEvent('mb:cart-added', { detail: { added: added, cart: cart } }));
+          return cart;
+        });
+      });
+  }
+  window.MB.addToCart = addToCart;
+
+  /* ---------- Collection: grid size, sort, filters, load more ---------- */
+  function initCollection(root) {
+    $$('[data-mb-coll]', root).forEach(function (coll) {
+      if (coll._mb) return;
+      coll._mb = true;
+      var list = $('[data-mb-grid-list]', coll);
+      var btns = $$('[data-mb-grid]', coll);
+      function setMode(m) {
+        if (list) list.classList.toggle('is-large', m === 'large');
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mb-grid') === m ? 'true' : 'false'); });
+        try { localStorage.setItem('mb-grid', m); } catch (e) {}
+      }
+      var saved = 'dense';
+      try { saved = localStorage.getItem('mb-grid') || 'dense'; } catch (e) {}
+      setMode(saved);
+      btns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mb-grid')); }); });
+
+      var sort = $('[data-mb-sort]', coll);
+      if (sort) sort.addEventListener('change', function () {
+        var u = new URL(window.location.href);
+        u.searchParams.set('sort_by', sort.value);
+        u.searchParams.delete('page');
+        window.location.href = u.toString();
+      });
+
+      var drawer = $('[data-mb-filter]', coll);
+      $$('[data-mb-filter-open]', coll).forEach(function (b) { b.addEventListener('click', function () { openLayer(drawer, b); }); });
+      $$('[data-mb-filter-close]', coll).forEach(function (b) { b.addEventListener('click', function () { closeLayer(drawer); }); });
+      if (drawer && drawer.parentNode !== document.body) document.body.appendChild(drawer);
+
+      coll.addEventListener('click', function (e) {
+        var more = e.target.closest('[data-mb-load-more]');
+        if (!more) return;
+        e.preventDefault();
+        if (more._busy) return;
+        more._busy = true;
+        var label = more.textContent;
+        more.textContent = 'Loading…';
+        fetch(more.href).then(function (r) { return r.text(); }).then(function (text) {
+          var doc = new DOMParser().parseFromString(text, 'text/html');
+          $$('[data-mb-grid-list] > .mb-grid__item', doc).forEach(function (li) { list.appendChild(li); });
+          var next = $('[data-mb-load-more]', doc);
+          if (next) { more.href = next.href; more.textContent = label; more._busy = false; }
+          else more.parentNode.remove();
+          syncWish();
+        }).catch(function () { more.textContent = label; more._busy = false; });
+      });
+    });
+  }
+
+  /* ---------- Wishlist (kept in this browser) ---------- */
+  function syncWish() {
+    var list = wishlist();
+    $$('[data-mb-wish]').forEach(function (b) {
+      var on = list.indexOf(b.getAttribute('data-mb-wish')) > -1;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  window.MB.syncWish = syncWish;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mb-wish]');
+    if (!b) return;
+    e.preventDefault();
+    var h = b.getAttribute('data-mb-wish');
+    var list = wishlist();
+    var i = list.indexOf(h);
+    if (i > -1) list.splice(i, 1); else list.unshift(h);
+    setWishlist(list);
+    syncWish();
+  });
+
+  /* ---------- Cards: quick add by size from the bag icon ---------- */
+  document.addEventListener('click', function (e) {
+    var open = e.target.closest('[data-mb-quick-open]');
+    if (open) {
+      e.preventDefault();
+      var card = open.closest('[data-mb-card]');
+      var panel = card && $('[data-mb-quick]', card);
+      if (!panel) return;
+      var show = panel.hidden;
+      $$('[data-mb-quick]').forEach(function (p) { p.hidden = true; });
+      $$('[data-mb-quick-open]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      panel.hidden = !show;
+      open.setAttribute('aria-expanded', show ? 'true' : 'false');
+      return;
+    }
+    var add = e.target.closest('[data-mb-quick-add]');
+    if (add) {
+      e.preventDefault();
+      if (add.disabled) return;
+      var label = add.textContent;
+      add.disabled = true;
+      addToCart(parseInt(add.getAttribute('data-mb-quick-add'), 10), 1).then(function () {
+        add.classList.add('is-done');
+        add.textContent = '✓';
+        setTimeout(function () {
+          add.classList.remove('is-done'); add.textContent = label; add.disabled = false;
+          var p = add.closest('[data-mb-quick]'); if (p) p.hidden = true;
+        }, 1200);
+      }).catch(function (err) {
+        add.disabled = false;
+        add.textContent = label;
+        alert((err && (err.description || err.message)) || 'Could not add this size.');
+      });
+      return;
+    }
+    if (!e.target.closest('[data-mb-quick]')) {
+      $$('[data-mb-quick]').forEach(function (p) { p.hidden = true; });
+    }
+  });
+
+  /* ---------- Buy now (cards and product page) ----------
+     Razorpay Magic Checkout listens on document in the capture phase and stops
+     the click there, so this runs only without it: add the size and go to
+     Shopify's checkout. Card Buy now first swaps itself for the sizes. */
+  document.addEventListener('click', function (e) {
+    var opener = e.target.closest('[data-card-buy-open]');
+    if (opener) {
+      e.preventDefault();
+      $$('[data-card-buy].is-open').forEach(function (w) {
+        w.classList.remove('is-open');
+        w.querySelector('[data-card-buy-sizes]').hidden = true;
+        var o = w.querySelector('[data-card-buy-open]'); o.hidden = false; o.setAttribute('aria-expanded', 'false');
+      });
+      var wrap = opener.closest('[data-card-buy]');
+      wrap.classList.add('is-open');
+      opener.hidden = true;
+      opener.setAttribute('aria-expanded', 'true');
+      var sizes = wrap.querySelector('[data-card-buy-sizes]');
+      sizes.hidden = false;
+      var first = sizes.querySelector('button:not([disabled])');
+      if (first) first.focus({ preventScroll: true });
+      return;
+    }
+    var btn = e.target.closest('[data-buy-now]');
+    if (!btn || btn.disabled) return;
+    e.preventDefault();
+    var form = btn.closest('form');
+    var idInput = form && form.querySelector('input[name="id"]');
+    var id = parseInt(idInput && idInput.value, 10);
+    if (!id) return;
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Going to checkout…';
+    fetch(cartUrl('/cart/add.js'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ items: [{ id: id, quantity: 1 }] })
+    }).then(function (r) { return r.ok ? r.json() : r.json().then(function (j) { return Promise.reject(j); }); })
+      .then(function () { window.location.href = cartUrl('/checkout'); })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = (err && err.description) || 'Could not add this size. Try again';
+        setTimeout(function () { btn.textContent = label; }, 3500);
+      });
+  });
+
   /* ---------- Start ---------- */
   function init(root) {
     root = root || document;
@@ -318,6 +494,8 @@
     initHeader(root);
     initCountdowns(root);
     initFooter(root);
+    initCollection(root);
+    syncWish();
   }
   function boot() {
     init(document);

@@ -1,0 +1,47 @@
+{%- comment -%}
+  Labels on a product photo, read live from Shopify on every page load:
+  Sold out; otherwise the discount ("31% OFF", from the Compare-at price) or
+  New arrival (Theme settings > Product badges), plus Low in stock when a size
+  is at or under the threshold in Theme settings > Stock.
+  Params: product
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign was = v.compare_at_price | default: 0
+  assign off = 0
+  if settings.show_discount != false and was > v.price
+    assign off = was | minus: v.price | times: 100.0 | divided_by: was | round
+  endif
+  assign is_new = false
+  assign days = settings.new_badge_days | default: 0
+  if days > 0
+    assign now_s = 'now' | date: '%s' | plus: 0
+    assign made_s = product.created_at | date: '%s' | plus: 0
+    assign age = now_s | minus: made_s | divided_by: 86400
+    if age < days
+      assign is_new = true
+    endif
+  endif
+  assign low = false
+  assign low_at = settings.low_stock_threshold | default: 0
+  if low_at > 0
+    for x in product.variants
+      if x.available and x.inventory_management == 'shopify' and x.inventory_policy == 'deny' and x.inventory_quantity > 0 and x.inventory_quantity <= low_at
+        assign low = true
+        break
+      endif
+    endfor
+  endif
+-%}
+<div class="mb-badges">
+  {%- if product.available == false -%}
+    <span class="mb-badge mb-badge--muted">Sold out</span>
+  {%- else -%}
+    {%- if off > 0 -%}
+      <span class="mb-badge mb-badge--sale">{{ off }}% off</span>
+    {%- elsif is_new -%}
+      <span class="mb-badge">New arrival</span>
+    {%- endif -%}
+    {%- if low -%}<span class="mb-badge mb-badge--light">Low in stock</span>{%- endif -%}
+  {%- endif -%}
+</div>
