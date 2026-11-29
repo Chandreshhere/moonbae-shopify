@@ -34,7 +34,7 @@
       "type": "or-text-section",
       "settings": {
         "mark_size": 0,
-        "eyebrow": "<p>moonbae \u00a92026<br/>Curated by Moon, printed in India</p>",
+        "eyebrow": "<p>moonbae ©2026<br/>Curated by Moon, printed in India</p>",
         "left_label": "moonbae",
         "right_label": "India",
         "text": "<p>Moon works on each design for how it will look on a body rather than a screen: where it sits, how big it is, which garment colour it needs. Once it is right it goes on sale, and every order is printed in India and shipped straight to you.</p>",
@@ -95,101 +95,6 @@
         "padding_bottom": 0
       }
     },
-    "footer": {
-      "type": "footer-dark",
-      "blocks": {
-        "column-1": {
-          "type": "column",
-          "settings": {
-            "heading": "Shop",
-            "hover_images": true,
-            "link_1_label": "All products",
-            "link_1_url": "/collections/all",
-            "link_2_label": "Home",
-            "link_2_url": "/",
-            "link_3_label": "About",
-            "link_3_url": "/pages/about",
-            "link_4_label": "Contact",
-            "link_4_url": "/pages/contact"
-          }
-        },
-        "column-2": {
-          "type": "column",
-          "settings": {
-            "heading": "Social",
-            "link_1_label": "Instagram",
-            "link_1_url": "https://www.instagram.com/moonbae.stores",
-            "link_2_label": "Facebook",
-            "link_2_url": "https://www.facebook.com/profile.php?id=61596114446777"
-          }
-        },
-        "column-3": {
-          "type": "column",
-          "settings": {
-            "heading": "Get in touch",
-            "link_1_label": "moonstorepod@gmail.com",
-            "link_1_url": "mailto:moonstorepod@gmail.com?subject=moonbae%20-%20Customer%20Support",
-            "link_2_label": "",
-            "link_2_url": ""
-          }
-        },
-        "column-4": {
-          "type": "column",
-          "settings": {
-            "heading": "Legal",
-            "link_1_label": "Privacy Policy",
-            "link_1_url": "/policies/privacy-policy",
-            "link_2_label": "Refunds",
-            "link_2_url": "/policies/refund-policy",
-            "link_3_label": "Shipping",
-            "link_3_url": "/policies/shipping-policy",
-            "link_4_label": "Terms of service",
-            "link_4_url": "/policies/terms-of-service"
-          }
-        },
-        "hover_image-1": {
-          "type": "hover_image",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-roadside-tees-mobile-20261122.jpg"
-          }
-        },
-        "hover_image-2": {
-          "type": "hover_image",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-grocery-babytee-mobile-20261122.jpg"
-          }
-        },
-        "hover_image-3": {
-          "type": "hover_image",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg"
-          }
-        },
-        "hover_image-4": {
-          "type": "hover_image",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-sofa-babytee-mobile-20261122.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "column-1",
-        "column-2",
-        "column-3",
-        "column-4",
-        "hover_image-1",
-        "hover_image-2",
-        "hover_image-3",
-        "hover_image-4"
-      ],
-      "settings": {
-        "logo_size": 0,
-        "tagline": "<p>moonbae<br/>wearable art, curated by Moon</p>",
-        "copyright": "\u00a9 2026 moonbae. All rights reserved.",
-        "credit_label": "",
-        "credit_url": ""
-      }
-    },
     "values": {
       "type": "community-section",
       "blocks": {
@@ -217,7 +122,7 @@
           "type": "partner",
           "settings": {
             "title": "Shipped across India",
-            "text": "<p>Dispatched in 2\u20134 business days and delivered in 5\u201311 business days.</p>",
+            "text": "<p>Dispatched in 2–4 business days and delivered in 5–11 business days.</p>",
             "url": "",
             "link_label": "",
             "image": "shopify://shop_images/moonbae-street-crew-desktop-20261122.jpg"
@@ -256,35 +161,35 @@
           "type": "question",
           "settings": {
             "question": "How long does delivery take?",
-            "answer": "<p>Every piece is printed after you order, which takes 2\u20134 business days. Delivery inside India is then 3\u20137 business days to metro cities and up to 12 for other pin codes \u2014 usually 5\u201311 business days door to door. You get a tracking link by email the moment it ships.</p>"
+            "answer": "<p>Every piece is printed after you order, which takes 2–4 business days. Delivery inside India is then 3–7 business days to metro cities and up to 12 for other pin codes — usually 5–11 business days door to door. You get a tracking link by email the moment it ships.</p>"
           }
         },
         "q-2": {
           "type": "question",
           "settings": {
             "question": "Can I return or exchange it?",
-            "answer": "<p>Each piece is made for you individually, so we can't take returns for change of mind or fit \u2014 please check the size guide before ordering, and ask us if you're between sizes. If it arrives damaged, misprinted or wrong, we replace or refund it free. Write to us within 5 days of delivery.</p>"
+            "answer": "<p>Each piece is made for you individually, so we can't take returns for change of mind or fit — please check the size guide before ordering, and ask us if you're between sizes. If it arrives damaged, misprinted or wrong, we replace or refund it free. Write to us within 5 days of delivery.</p>"
           }
         },
         "q-3": {
           "type": "question",
           "settings": {
             "question": "Why do you ask for an unboxing video?",
-            "answer": "<p>One continuous, unedited recording from the sealed parcel to the item coming out. It takes ten seconds and it's the only proof that a fault didn't happen after delivery \u2014 without it our printers won't accept a claim, so neither can we.</p>"
+            "answer": "<p>One continuous, unedited recording from the sealed parcel to the item coming out. It takes ten seconds and it's the only proof that a fault didn't happen after delivery — without it our printers won't accept a claim, so neither can we.</p>"
           }
         },
         "q-4": {
           "type": "question",
           "settings": {
             "question": "Can I cancel an order?",
-            "answer": "<p>Yes, within 1 hour of placing it. Our printers begin production almost immediately, so the window is short \u2014 email us the moment you know. After that the piece exists only for you and can't be cancelled.</p>"
+            "answer": "<p>Yes, within 1 hour of placing it. Our printers begin production almost immediately, so the window is short — email us the moment you know. After that the piece exists only for you and can't be cancelled.</p>"
           }
         },
         "q-5": {
           "type": "question",
           "settings": {
             "question": "How do the sizes run?",
-            "answer": "<p>Our tees are cut oversized \u2014 size down if you want a closer fit. Garments are hand-cut and can vary by up to \u00b10.5 inch from the size guide, which is standard for apparel and not a fault.</p>"
+            "answer": "<p>Our tees are cut oversized — size down if you want a closer fit. Garments are hand-cut and can vary by up to ±0.5 inch from the size guide, which is standard for apparel and not a fault.</p>"
           }
         },
         "q-6": {
@@ -298,7 +203,7 @@
           "type": "question",
           "settings": {
             "question": "Where is it made?",
-            "answer": "<p>India. Cut, printed and finished in small runs, close to the people who make it. Nothing is made in bulk or warehoused \u2014 each piece is made once someone asks for it.</p>"
+            "answer": "<p>India. Cut, printed and finished in small runs, close to the people who make it. Nothing is made in bulk or warehoused — each piece is made once someone asks for it.</p>"
           }
         }
       },
@@ -324,7 +229,6 @@
     "craft",
     "gallery",
     "values",
-    "faq",
-    "footer"
+    "faq"
   ]
 }

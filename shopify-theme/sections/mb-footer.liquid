@@ -1,0 +1,107 @@
+{%- comment -%}
+  Footer. On the home page it is the last full-screen panel: link columns on
+  the right and the wordmark across the full width at the bottom. On other
+  pages the wordmark sits small on the left. On phones the columns fold into
+  tap-to-open lists.
+
+  Column links come from a Shopify menu when one is picked, otherwise from the
+  text box (one per line: Label | /url).
+{%- endcomment -%}
+{%- liquid
+  assign layout = 'page'
+  if template.name == 'index'
+    assign layout = 'panel'
+  endif
+-%}
+<footer class="mb-footer mb-footer--{{ layout }}"{% if layout == 'panel' %} data-mb-panel data-tone="light"{% endif %}>
+  <div class="mb-footer__top">
+    {%- if layout == 'page' -%}
+      <a class="mb-footer__logo" href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | default: shop.name | escape }}">{% render 'mb-wordmark' %}</a>
+    {%- endif -%}
+    <div class="mb-footer__cols">
+      {%- for block in section.blocks -%}
+        <details class="mb-footer__col" {{ block.shopify_attributes }} data-mb-footer-col>
+          <summary class="mb-footer__heading">{{ block.settings.heading }}{% render 'mb-icon', name: 'chevron-down', class: 'mb-footer__chev' %}</summary>
+          <ul class="mb-footer__links" role="list">
+            {%- if block.type == 'socials' -%}
+              {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">Instagram</a></li>{%- endif -%}
+              {%- assign others = settings.social_other | strip | newline_to_br | split: '<br />' -%}
+              {%- for url in others -%}
+                {%- assign u = url | strip -%}
+                {%- if u contains 'http' -%}
+                  {%- liquid
+                    assign name = 'Link'
+                    if u contains 'facebook.com'
+                      assign name = 'Facebook'
+                    elsif u contains 'youtube.com'
+                      assign name = 'YouTube'
+                    elsif u contains 'pinterest.'
+                      assign name = 'Pinterest'
+                    elsif u contains 'threads.'
+                      assign name = 'Threads'
+                    elsif u contains 'linkedin.com'
+                      assign name = 'LinkedIn'
+                    elsif u contains 'x.com' or u contains 'twitter.com'
+                      assign name = 'X'
+                    endif
+                  -%}
+                  <li><a href="{{ u }}" target="_blank" rel="noopener">{{ name }}</a></li>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- elsif block.settings.menu != blank -%}
+              {%- for link in linklists[block.settings.menu].links -%}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign lines = block.settings.links | strip | newline_to_br | split: '<br />' -%}
+              {%- for line in lines -%}
+                {%- assign parts = line | split: '|' -%}
+                {%- assign l_label = parts[0] | strip -%}
+                {%- if l_label != blank -%}<li><a href="{{ parts[1] | strip | default: '#' }}">{{ l_label }}</a></li>{%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- if layout == 'panel' -%}
+    <a class="mb-footer__mark" href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | default: shop.name | escape }}">{% render 'mb-wordmark' %}</a>
+  {%- endif -%}
+
+  <div class="mb-footer__bottom">
+    <p class="mb-footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name }}</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "mb-footer-section",
+  "settings": [
+    { "type": "text", "id": "copyright", "label": "Copyright name", "default": "Moonbae." }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Brand" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "info": "Leave empty to use the links below." },
+        { "type": "textarea", "id": "links", "label": "Links", "info": "One per line: Label | /url" }
+      ]
+    },
+    {
+      "type": "socials",
+      "name": "Social links",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Socials" },
+        { "type": "paragraph", "content": "Uses Instagram and Other profiles from Theme settings › Branding." }
+      ]
+    }
+  ],
+  "max_blocks": 5
+}
+{% endschema %}

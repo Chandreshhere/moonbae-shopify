@@ -1,0 +1,185 @@
+{%- comment -%}
+  Header: menu on the left, wordmark in the middle, search / account /
+  wishlist / cart on the right. On the home page it sits transparent over the
+  full-screen panels and takes their tone (white over dark photos, black over
+  light ones); on every other page it is white and sticks to the top.
+
+  Menu items are blocks. Each can carry sub-links (one per line,
+  "Label | /url") and up to two pictures, shown in a dropdown on desktop and as
+  an expanding list in the phone menu.
+{%- endcomment -%}
+{%- liquid
+  assign logo_w = section.settings.logo_width
+  assign logo_w_m = section.settings.logo_width_mobile
+-%}
+<header class="mb-header{% if section.settings.transparent_home %} mb-header--overlay-home{% endif %}" data-mb-header style="--mb-logo-w: {{ logo_w }}px; --mb-logo-w-m: {{ logo_w_m }}px;">
+  <div class="mb-header__bar">
+    <button class="mb-header__burger" type="button" data-mb-drawer-open aria-controls="mb-drawer" aria-expanded="false">
+      {% render 'mb-icon', name: 'menu' %}<span class="mb-visually-hidden">Menu</span>
+    </button>
+
+    <nav class="mb-nav" aria-label="Main">
+      <ul class="mb-nav__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign subs = block.settings.sub_links | strip | newline_to_br | split: '<br />'
+            assign has_subs = false
+            if block.settings.sub_links != blank
+              assign has_subs = true
+            endif
+            assign has_features = false
+            if block.settings.feature_1 != blank or block.settings.feature_2 != blank
+              assign has_features = true
+            endif
+          -%}
+          <li class="mb-nav__item{% if has_subs or has_features %} has-mega{% endif %}" data-mb-mega-item {{ block.shopify_attributes }}>
+            <a class="mb-nav__link" href="{{ block.settings.link | default: '#' }}"{% if has_subs or has_features %} aria-haspopup="true" aria-expanded="false"{% endif %}>{{ block.settings.label }}</a>
+            {%- if has_subs or has_features -%}
+              <div class="mb-mega" data-mb-mega>
+                <div class="mb-mega__inner">
+                  <div class="mb-mega__col">
+                    <a class="mb-mega__title" href="{{ block.settings.link | default: '#' }}">{% render 'mb-icon', name: 'arrow-right', class: 'mb-mega__arrow' %}<span>{{ block.settings.label }}</span></a>
+                    {%- if has_subs -%}
+                      <ul class="mb-mega__links" role="list">
+                        {%- for line in subs -%}
+                          {%- assign parts = line | split: '|' -%}
+                          {%- assign l_label = parts[0] | strip -%}
+                          {%- assign l_url = parts[1] | strip | default: '#' -%}
+                          {%- if l_label != blank -%}
+                            <li><a href="{{ l_url }}">{{ l_label }}</a></li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  </div>
+                  {%- if has_features -%}
+                    <div class="mb-mega__features">
+                      {%- for n in (1..2) -%}
+                        {%- assign f_key = 'feature_' | append: n -%}
+                        {%- assign f_cap_key = 'feature_' | append: n | append: '_caption' -%}
+                        {%- assign f_link_key = 'feature_' | append: n | append: '_link' -%}
+                        {%- assign f_img = block.settings[f_key] -%}
+                        {%- if f_img != blank -%}
+                          <a class="mb-mega__feature" href="{{ block.settings[f_link_key] | default: block.settings.link | default: '#' }}">
+                            {{ f_img | image_url: width: 640 | image_tag: loading: 'lazy', sizes: '18vw', widths: '320, 480, 640', alt: block.settings[f_cap_key] }}
+                            {%- if block.settings[f_cap_key] != blank -%}<span>{{ block.settings[f_cap_key] }}</span>{%- endif -%}
+                          </a>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <a class="mb-header__logo" href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | default: shop.name | escape }}">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, class: 'mb-header__logo-img', loading: 'eager' }}
+      {%- else -%}
+        {% render 'mb-wordmark' %}
+      {%- endif -%}
+    </a>
+
+    <div class="mb-tools">
+      <a class="mb-tool mb-tool--search" href="{{ routes.search_url }}" data-mb-search-open>
+        {% render 'mb-icon', name: 'search', class: 'mb-tool__icon-m' %}<span class="mb-tool__label">Search</span>
+      </a>
+      <a class="mb-tool mb-tool--account" href="{{ routes.account_url }}">
+        <span class="mb-tool__label">Account</span>
+      </a>
+      {%- if settings.mb_wishlist -%}
+        <a class="mb-tool mb-tool--wishlist" href="#mb-wishlist" data-mb-wishlist-open>
+          {% render 'mb-icon', name: 'bookmark' %}<span class="mb-tool__label">Wishlist</span><span class="mb-tool__count">(<span data-mb-wishlist-count>0</span>)</span>
+        </a>
+      {%- endif -%}
+      <a class="mb-tool mb-tool--cart" href="{{ routes.cart_url }}" data-mb-cart-open>
+        {% render 'mb-icon', name: 'bag' %}<span class="mb-tool__label">Cart</span><span class="mb-tool__count">(<span data-mb-cart-count>{{ cart.item_count }}</span>)</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{%- comment -%} Phone menu {%- endcomment -%}
+<div class="mb-drawer mb-drawer--left" id="mb-drawer" data-mb-drawer aria-hidden="true">
+  <div class="mb-drawer__head">
+    <button class="mb-drawer__close" type="button" data-mb-drawer-close>{% render 'mb-icon', name: 'close' %}<span class="mb-visually-hidden">Close menu</span></button>
+  </div>
+  <nav class="mb-drawer__body" aria-label="Menu">
+    <ul class="mb-drawer__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign subs = block.settings.sub_links | strip | newline_to_br | split: '<br />' -%}
+        <li class="mb-drawer__item">
+          {%- if block.settings.sub_links != blank -%}
+            <details class="mb-drawer__group">
+              <summary>{{ block.settings.label }}{% render 'mb-icon', name: 'plus', class: 'mb-drawer__plus' %}</summary>
+              <ul role="list">
+                <li><a href="{{ block.settings.link | default: '#' }}">All {{ block.settings.label | downcase }}</a></li>
+                {%- for line in subs -%}
+                  {%- assign parts = line | split: '|' -%}
+                  {%- assign l_label = parts[0] | strip -%}
+                  {%- if l_label != blank -%}
+                    <li><a href="{{ parts[1] | strip | default: '#' }}">{{ l_label }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </details>
+          {%- else -%}
+            <a class="mb-drawer__link" href="{{ block.settings.link | default: '#' }}">{{ block.settings.label }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    <ul class="mb-drawer__meta" role="list">
+      <li><a href="{{ routes.account_url }}">Account</a></li>
+      {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">Instagram</a></li>{%- endif -%}
+    </ul>
+  </nav>
+</div>
+
+{%- comment -%} Search overlay {%- endcomment -%}
+<div class="mb-search" data-mb-search aria-hidden="true">
+  <form class="mb-search__form" action="{{ routes.search_url }}" method="get" role="search">
+    <label class="mb-visually-hidden" for="mb-search-input">Search</label>
+    <input id="mb-search-input" class="mb-search__input" type="search" name="q" placeholder="Search" autocomplete="off" data-mb-search-input>
+    <input type="hidden" name="options[prefix]" value="last">
+    <button class="mb-search__close" type="button" data-mb-search-close>{% render 'mb-icon', name: 'close' %}<span class="mb-visually-hidden">Close search</span></button>
+  </form>
+  <div class="mb-search__results" data-mb-search-results></div>
+</div>
+<div class="mb-scrim" data-mb-scrim></div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "mb-header-section",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to use the MOONBAE wordmark, which turns white over photos and black on white pages." },
+    { "type": "range", "id": "logo_width", "label": "Logo width (desktop)", "min": 100, "max": 320, "step": 4, "unit": "px", "default": 176 },
+    { "type": "range", "id": "logo_width_mobile", "label": "Logo width (phone)", "min": 80, "max": 220, "step": 4, "unit": "px", "default": 128 },
+    { "type": "checkbox", "id": "transparent_home", "label": "Transparent over the home page panels", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "menu_item",
+      "name": "Menu item",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Men" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "textarea", "id": "sub_links", "label": "Sub-links", "info": "One per line: Label | /url" },
+        { "type": "header", "content": "Dropdown pictures" },
+        { "type": "image_picker", "id": "feature_1", "label": "Picture 1" },
+        { "type": "text", "id": "feature_1_caption", "label": "Caption 1" },
+        { "type": "url", "id": "feature_1_link", "label": "Link 1" },
+        { "type": "image_picker", "id": "feature_2", "label": "Picture 2" },
+        { "type": "text", "id": "feature_2_caption", "label": "Caption 2" },
+        { "type": "url", "id": "feature_2_link", "label": "Link 2" }
+      ]
+    }
+  ],
+  "max_blocks": 8
+}
+{% endschema %}

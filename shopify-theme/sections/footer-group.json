@@ -1,0 +1,53 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "mb-footer",
+      "settings": {
+        "copyright": "Moonbae."
+      },
+      "blocks": {
+        "brand": {
+          "type": "column",
+          "settings": {
+            "heading": "Brand",
+            "menu": "",
+            "links": "About us | /pages/about\nContact | /pages/contact\nTerms of service | /policies/terms-of-service\nPrivacy policy | /policies/privacy-policy"
+          }
+        },
+        "client": {
+          "type": "column",
+          "settings": {
+            "heading": "Client services",
+            "menu": "",
+            "links": "Shipping policy | /policies/shipping-policy\nRefund policy | /policies/refund-policy\nContact us | /pages/contact"
+          }
+        },
+        "socials": {
+          "type": "socials",
+          "settings": {
+            "heading": "Socials"
+          }
+        }
+      },
+      "block_order": [
+        "brand",
+        "client",
+        "socials"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}
