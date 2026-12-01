@@ -681,14 +681,12 @@ body:not(.mb-home) .mb-panel { height: calc(100svh - var(--mb-head-h)); }
   background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(17, 17, 20, calc(var(--mb-shade, .45) + .15)) 0%, rgba(17, 17, 20, var(--mb-shade, .45)) 60%, rgba(17, 17, 20, calc(var(--mb-shade, .45) + .1)) 100%);
 }
 .mb-phase__copy {
-  position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: min(880px, calc(100% - 2 * var(--mb-pad) - 320px)); display: grid; justify-items: center; gap: 16px; text-align: center;
+  position: absolute; z-index: 2; left: 50%; top: 64%; transform: translate(-50%, -50%);
+  width: max-content; max-width: calc(100% - 2 * var(--mb-pad)); display: grid; justify-items: center; gap: 16px; text-align: center;
 }
 .mb-phase__num { font-size: 14px; letter-spacing: .24em; color: var(--mb-silver); }
-.mb-phase__title { font-size: clamp(44px, 6.6vw, 112px); font-weight: 700; line-height: .92; letter-spacing: -.035em; text-transform: uppercase; color: var(--mb-bone); text-wrap: balance; }
-.mb-phase__title a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat; transition: background-size .5s var(--mb-ease); }
-.mb-phase__title a:hover, .mb-phase__title a:focus-visible { background-size: 100% 3px; outline: none; }
-.mb-phase__question { max-width: 30ch; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.4; color: var(--mb-bone-80); text-wrap: balance; }
+.mb-phase__title { font-size: clamp(32px, 5.2vw, 96px); font-weight: 700; line-height: .92; letter-spacing: -.035em; text-transform: uppercase; color: var(--mb-bone); white-space: nowrap; }
+.mb-phase__question { font-size: clamp(18px, 1.6vw, 24px); line-height: 1.4; color: var(--mb-bone-80); text-wrap: balance; }
 
 .mb-phase__shop { position: absolute; z-index: 2; left: 50%; bottom: 40px; transform: translateX(-50%); max-width: calc(100% - 2 * var(--mb-pad)); }
 .mb-phase__products { display: flex; gap: 8px; }
@@ -813,8 +811,8 @@ body:not(.mb-home) .mb-panel { height: calc(100svh - var(--mb-head-h)); }
 .mb-404__text { max-width: 40ch; font-size: 17px; line-height: 1.5; color: var(--mb-grey); }
 
 @media (max-width: 989px) {
-  .mb-phase__copy { left: var(--mb-pad); right: 56px; width: auto; transform: translateY(-50%); gap: 12px; }
-  .mb-phase__title { font-size: clamp(36px, 11vw, 56px); }
+  .mb-phase__copy { left: var(--mb-pad); right: 56px; width: auto; max-width: none; top: 64%; transform: translateY(-50%); gap: 12px; }
+  .mb-phase__title { font-size: 7.4vw; }
   .mb-phase__question { font-size: 17px; }
   .mb-phase__shop { left: 0; right: 0; bottom: calc(24px + env(safe-area-inset-bottom)); transform: none; max-width: none; padding-left: var(--mb-pad); overflow-x: auto; scrollbar-width: none; }
   .mb-phase__shop::-webkit-scrollbar { display: none; }
