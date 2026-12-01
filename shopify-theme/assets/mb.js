@@ -191,7 +191,7 @@
       btn.setAttribute('aria-label', 'Phase ' + n + ': ' + title);
       var label = document.createElement('span');
       label.className = 'mb-phases__label';
-      label.textContent = ('0' + n).slice(-2) + ' — ' + title;
+      label.textContent = ('0' + n).slice(-2) + '\u2003' + title;
       var moon = document.createElement('span');
       moon.className = 'mb-phases__moon';
       var tpl = it.panel.querySelector('template[data-mb-phase-moon]');
@@ -637,7 +637,7 @@
       var priceEl = $('[data-mb-price]', pp);
       var errEl = $('[data-mb-pform-error]', pp);
       var lowAt = parseInt(pp.getAttribute('data-low-at'), 10) || 0;
-      var addText = addLabel ? addLabel.textContent : 'Add to cart';
+      var addText = addLabel ? addLabel.textContent : 'Add to bag';
       var soldText = 'Sold out';
 
       function chosen() { return $$('[data-mb-opt]', pp).map(function (fs) { var r = fs.querySelector('input:checked'); return r ? r.value : null; }); }
@@ -684,7 +684,7 @@
         }).catch(function (err) {
           addBtn.disabled = false;
           if (addLabel) addLabel.textContent = addText;
-          if (errEl) { errEl.hidden = false; errEl.textContent = (err && (err.description || err.message)) || 'Could not add this to the cart.'; }
+          if (errEl) { errEl.hidden = false; errEl.textContent = (err && (err.description || err.message)) || 'Could not add this to the bag.'; }
         });
       });
 

@@ -180,7 +180,7 @@
 
         <div class="mb-pform__buttons">
           <button class="mb-btn mb-btn--block" type="submit" name="add" data-mb-add{% unless current_variant.available %} disabled{% endunless %}>
-            <span data-mb-add-label>{% if current_variant.available %}{{ section.settings.add_label | default: 'Add to cart' }}{% else %}{{ section.settings.sold_out_text | default: 'Sold out' }}{% endif %}</span>
+            <span data-mb-add-label>{% if current_variant.available %}{{ section.settings.add_label | default: 'Add to bag' }}{% else %}{{ section.settings.sold_out_text | default: 'Sold out' }}{% endif %}</span>
           </button>
           {%- if section.settings.buy_now_label != blank -%}
             <button class="mb-btn mb-btn--block shopify-payment-button__button shopify-payment-button__button--unbranded" type="button" data-buy-now{% unless current_variant.available %} disabled{% endunless %}>{{ section.settings.buy_now_label }}</button>
@@ -298,7 +298,7 @@
   "name": "Product",
   "class": "mb-product-section",
   "settings": [
-    { "type": "text", "id": "add_label", "label": "Add to cart label", "default": "Add to cart" },
+    { "type": "text", "id": "add_label", "label": "Add to bag label", "default": "Add to bag" },
     { "type": "text", "id": "buy_now_label", "label": "Buy now label", "default": "Buy it now", "info": "Leave empty to hide the button." },
     { "type": "text", "id": "size_chart_label", "label": "Size guide link", "default": "Size guide" },
     { "type": "text", "id": "sold_out_text", "label": "Sold out label", "default": "Sold out" },

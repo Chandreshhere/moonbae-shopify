@@ -75,8 +75,10 @@
 <div class="mb-coll" data-mb-coll data-section="{{ section.id }}">
   <h1 class="mb-visually-hidden">{{ page_title }}</h1>
 
-  {%- if chips.size > 0 or intro_copy != blank -%}
+  {%- if chips.size > 0 or intro_copy != blank or section.settings.headline != blank -%}
     <div class="mb-coll__head">
+      {%- if section.settings.headline != blank -%}<p class="mb-coll__headline">{{ section.settings.headline }}</p>{%- endif -%}
+      {%- if section.settings.lead != blank -%}<p class="mb-coll__lead">{{ section.settings.lead }}</p>{%- endif -%}
       {%- if chips.size > 0 -%}
         <ul class="mb-chips" role="list">
           {%- for block in chips -%}
@@ -162,7 +164,7 @@
     {%- endfor -%}
     {%- if rendered == 0 -%}
       <li class="mb-grid__empty">
-        <p>No products here{% if active_filters > 0 %} with these filters{% endif %}.</p>
+        <p>{% if active_filters > 0 %}No pieces match that view. Try another filter.{% else %}Nothing in this phase yet.{% endif %}</p>
         {%- if active_filters > 0 -%}<a class="mb-link-line" href="{{ collection.url }}{% if template.suffix %}?view={{ template.suffix }}{% endif %}">Clear filters</a>{%- endif -%}
       </li>
     {%- endif -%}
@@ -232,6 +234,8 @@
       { "value": "men", "label": "Men (everything except baby tees)" },
       { "value": "women", "label": "Women (everything)" }
     ] },
+    { "type": "text", "id": "headline", "label": "Headline", "info": "Short line at the top of the page, e.g. A little more to say." },
+    { "type": "text", "id": "lead", "label": "Line under the headline" },
     { "type": "text", "id": "title_override", "label": "Page title", "info": "Used for search engines and screen readers. Leave empty to use the collection's title." },
     { "type": "richtext", "id": "intro_text", "label": "Intro text", "info": "Shown when the collection has no description of its own." },
     { "type": "checkbox", "id": "show_intro", "label": "Show the intro under the chips", "default": true },

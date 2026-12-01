@@ -13,15 +13,10 @@
       "type": "mb-panel-phase",
       "settings": {
         "phase": 1,
-        "kicker": "Phase 01 / The mask",
-        "title": "The self we invent",
-        "statement": "Everyone knows me. Nobody knows me.",
-        "body": "<p>We learn to become legible to others. The right smile. The right opinion. The right image. Somewhere between what we feel and what we perform, a version of ourselves takes shape.</p>",
-        "question": "What part of yourself did you create for someone else?",
-        "cta_label": "Explore the story",
-        "cta_link": "",
-        "cta2_label": "See related pieces",
-        "cta2_link": "",
+        "title": "The Self We Invent",
+        "question": "Who am I pretending to be?",
+        "link": "/pages/the-self-we-invent",
+        "show_products": false,
         "products": [
           "dying-for-something-real-boxy-fit-hoodie",
           "i-am-the-edge-case-oversized-tee",
@@ -29,26 +24,21 @@
           "spit-the-truth-boxy-hoodie"
         ],
         "empty_label": "Coming into focus",
-        "shade": 55,
-        "align": "left",
+        "shade": 45,
         "eager": true,
         "fallback": "moonbae-street-crew-desktop-20261122.jpg",
-        "fallback_mobile": "moonbae-street-crew-mobile-20261122.jpg"
+        "fallback_mobile": "moonbae-street-crew-mobile-20261122.jpg",
+        "seo_heading": "Moonbae. More than one phase."
       }
     },
     "phase_02": {
       "type": "mb-panel-phase",
       "settings": {
         "phase": 2,
-        "kicker": "Phase 02 / The idol",
-        "title": "Ego studies",
-        "statement": "I am my favourite illusion.",
-        "body": "<p>There is a version of ourselves that wants to be admired. It wants to be exceptional, unforgettable and impossible to ignore.</p>",
-        "question": "If nobody was watching, would it still matter?",
-        "cta_label": "Explore the story",
-        "cta_link": "",
-        "cta2_label": "See related pieces",
-        "cta2_link": "",
+        "title": "Ego Studies",
+        "question": "Why do I need to feel extraordinary?",
+        "link": "/pages/ego-studies",
+        "show_products": false,
         "products": [
           "narcissist-boxy-fit-t-shirt",
           "i-call-it-accuracy-baby-tee",
@@ -56,8 +46,7 @@
           "hustler-boxy-hoodie-black"
         ],
         "empty_label": "Coming into focus",
-        "shade": 55,
-        "align": "left",
+        "shade": 45,
         "eager": false,
         "fallback": "moonbae-hoodie-studio-desktop-20261122.jpg",
         "fallback_mobile": "moonbae-hoodie-studio-mobile-20261122.jpg"
@@ -67,15 +56,10 @@
       "type": "mb-panel-phase",
       "settings": {
         "phase": 3,
-        "kicker": "Phase 03 / The void",
-        "title": "The unseen",
-        "statement": "Seen by everyone. Known by none.",
-        "body": "<p>We can be surrounded and still feel absent. Visible to a crowd, invisible to the people who matter.</p>",
-        "question": "When was the last time someone saw more than your image?",
-        "cta_label": "Explore the story",
-        "cta_link": "",
-        "cta2_label": "See related pieces",
-        "cta2_link": "",
+        "title": "The Unseen",
+        "question": "Who am I when nobody notices me?",
+        "link": "/pages/the-unseen",
+        "show_products": false,
         "products": [
           "mind-over-noise-boxy-fit-oversize-tee",
           "i-am-blue-baby-tee",
@@ -83,8 +67,7 @@
           "eyes-of-life-boxy-hoodie"
         ],
         "empty_label": "Coming into focus",
-        "shade": 55,
-        "align": "left",
+        "shade": 45,
         "eager": false,
         "fallback": "moonbae-grocery-babytee-desktop-20261122.jpg",
         "fallback_mobile": "moonbae-grocery-babytee-mobile-20261122.jpg"
@@ -94,15 +77,10 @@
       "type": "mb-panel-phase",
       "settings": {
         "phase": 4,
-        "kicker": "Phase 04 / The afterimage",
         "title": "Becoming",
-        "statement": "Nothing remains what it was.",
-        "body": "<p>Every version of ourselves leaves something behind. A habit. A belief. An image. A person we once needed to be.</p>",
-        "question": "Who are you still trying to outgrow?",
-        "cta_label": "Explore the story",
-        "cta_link": "",
-        "cta2_label": "See related pieces",
-        "cta2_link": "",
+        "question": "What must change for me to become someone new?",
+        "link": "/pages/becoming",
+        "show_products": false,
         "products": [
           "purple-rebirth-boxy-fit-t-shirt",
           "butterfly-effect-baby-tee",
@@ -110,8 +88,7 @@
           "above-boxy-fit-oversized-tee"
         ],
         "empty_label": "Coming into focus",
-        "shade": 55,
-        "align": "left",
+        "shade": 45,
         "eager": false,
         "fallback": "moonbae-roadside-tees-desktop-20261122.jpg",
         "fallback_mobile": "moonbae-roadside-tees-mobile-20261122.jpg"
@@ -121,15 +98,10 @@
       "type": "mb-panel-phase",
       "settings": {
         "phase": 5,
-        "kicker": "Phase 05 / The revolt",
         "title": "Untamed",
-        "statement": "I was free until I asked permission.",
-        "body": "<p>We say we want freedom. Then we look for approval before taking it. We want to be ourselves, provided the world agrees with the result.</p>",
-        "question": "Whose approval did you confuse with permission?",
-        "cta_label": "Explore the story",
-        "cta_link": "",
-        "cta2_label": "See related pieces",
-        "cta2_link": "",
+        "question": "What controls me, and what would freedom cost?",
+        "link": "/pages/untamed",
+        "show_products": false,
         "products": [
           "freedom-waffle-knit-oversize-full-sleeve",
           "dogmatic-boxy-fit-hoodie",
@@ -137,8 +109,7 @@
           "rizz-baby-tee-white"
         ],
         "empty_label": "Coming into focus",
-        "shade": 55,
-        "align": "left",
+        "shade": 45,
         "eager": false,
         "fallback": "moonbae-sofa-babytee-desktop-20261122.jpg",
         "fallback_mobile": "moonbae-sofa-babytee-mobile-20261122.jpg"
@@ -148,15 +119,10 @@
       "type": "mb-panel-phase",
       "settings": {
         "phase": 6,
-        "kicker": "Phase 06 / The release",
-        "title": "The last mirror",
-        "statement": "No audience required.",
-        "body": "<p>After the image, the ego, the loneliness, the change and the rebellion, another question remains: what happens when we stop trying to prove that we are somebody?</p>",
-        "question": "Who are you when nothing needs to be performed?",
-        "cta_label": "Explore the story",
-        "cta_link": "",
-        "cta2_label": "See related pieces",
-        "cta2_link": "",
+        "title": "The Last Mirror",
+        "question": "Who am I without an audience?",
+        "link": "/pages/the-last-mirror",
+        "show_products": false,
         "products": [
           "know-thyself-boxy-fit-hoodie",
           "tat-tvam-asi-boxy-fit-hoodie",
@@ -164,8 +130,7 @@
           "angel-eye-waffle-knit-oversize-full-sleeve"
         ],
         "empty_label": "Coming into focus",
-        "shade": 55,
-        "align": "left",
+        "shade": 45,
         "eager": false,
         "fallback": "moonbae-hero-grocery-previous-desktop-20261122.jpg",
         "fallback_mobile": "moonbae-hero-grocery-previous-mobile-20261122.jpg"

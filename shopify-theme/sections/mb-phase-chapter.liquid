@@ -1,0 +1,122 @@
+{%- comment -%}
+  A phase page (one of the six chapters of The Phases of Self): full-screen
+  opening with the phase's lunar opening, kicker, name and its line; the story;
+  the question; the pieces picked for the phase; then links to the phase before
+  and after and back to all six.
+
+  The previous and next phase names come from the pages themselves
+  (Online Store > Pages), looked up by handle, so renaming a page renames the
+  link too.
+{%- endcomment -%}
+{%- liquid
+  assign phase = section.settings.phase
+  assign products = section.settings.products
+  assign handles = 'the-self-we-invent,ego-studies,the-unseen,becoming,untamed,the-last-mirror' | split: ','
+  assign i = phase | minus: 1
+  assign prev_i = i | minus: 1
+  if prev_i < 0
+    assign prev_i = 5
+  endif
+  assign next_i = i | plus: 1 | modulo: 6
+  assign prev_handle = handles[prev_i]
+  assign next_handle = handles[next_i]
+  assign prev_page = pages[prev_handle]
+  assign next_page = pages[next_handle]
+  assign prev_n = prev_i | plus: 1
+  assign next_n = next_i | plus: 1
+  assign prev_num = prev_n | prepend: '0' | slice: -2, 2
+  assign next_num = next_n | prepend: '0' | slice: -2, 2
+  assign title = section.settings.title | default: page.title
+-%}
+<article class="mb-chapter" style="--mb-shade: {{ section.settings.shade | divided_by: 100.0 }};">
+  <header class="mb-chapter__hero">
+    {% render 'mb-media', desktop: section.settings.image, mobile: section.settings.image_mobile, fb_desktop: section.settings.fallback, fb_mobile: section.settings.fallback_mobile, alt: '', eager: true, class: 'mb-chapter__media' %}
+    <div class="mb-chapter__shade" aria-hidden="true"></div>
+    <div class="mb-chapter__hero-copy">
+      <span class="mb-chapter__moon" aria-hidden="true">{% render 'mb-moon', n: phase %}</span>
+      {%- if section.settings.kicker != blank -%}<p class="mb-chapter__kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+      <h1 class="mb-chapter__title">{{ title }}</h1>
+      {%- if section.settings.truth != blank -%}<p class="mb-chapter__truth">{{ section.settings.truth }}</p>{%- endif -%}
+    </div>
+  </header>
+
+  {%- if section.settings.story != blank -%}
+    <div class="mb-chapter__story mb-rte">{{ section.settings.story }}</div>
+  {%- endif -%}
+
+  {%- if section.settings.question != blank -%}
+    <div class="mb-chapter__question">
+      <p class="mb-chapter__label">{{ section.settings.question_label }}</p>
+      <p class="mb-chapter__q">{{ section.settings.question }}</p>
+    </div>
+  {%- endif -%}
+
+  <section class="mb-chapter__pieces" aria-labelledby="mb-chapter-pieces-{{ section.id }}">
+    <h2 class="mb-chapter__pieces-title" id="mb-chapter-pieces-{{ section.id }}">{{ section.settings.pieces_heading }}</h2>
+    {%- if products.size > 0 -%}
+      <ul class="mb-grid mb-chapter__grid" role="list">
+        {%- for p in products -%}
+          <li class="mb-grid__item">{% render 'mb-card', product: p %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <div class="mb-chapter__empty">
+        <p>{{ section.settings.empty_text }}</p>
+        {%- if section.settings.empty_link_label != blank -%}<a class="mb-link-line" href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}">{{ section.settings.empty_link_label }}</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </section>
+
+  <nav class="mb-chapter__nav" aria-label="Other phases">
+    {%- if prev_page.title != blank -%}
+      <a class="mb-chapter__step mb-chapter__step--prev" href="{{ prev_page.url }}">
+        <span class="mb-chapter__step-moon" aria-hidden="true">{% render 'mb-moon', n: prev_n %}</span>
+        <span class="mb-chapter__step-label">{{ section.settings.prev_label }}</span>
+        <span class="mb-chapter__step-name">{{ prev_num }} {{ prev_page.title }}</span>
+      </a>
+    {%- else -%}<span></span>{%- endif -%}
+    {%- if section.settings.all_label != blank -%}
+      <a class="mb-link-line mb-chapter__all" href="{{ section.settings.all_link | default: '/pages/the-phases-of-self' }}">{{ section.settings.all_label }}</a>
+    {%- endif -%}
+    {%- if next_page.title != blank -%}
+      <a class="mb-chapter__step mb-chapter__step--next" href="{{ next_page.url }}">
+        <span class="mb-chapter__step-moon" aria-hidden="true">{% render 'mb-moon', n: next_n %}</span>
+        <span class="mb-chapter__step-label">{{ section.settings.next_label }}</span>
+        <span class="mb-chapter__step-name">{{ next_num }} {{ next_page.title }}</span>
+      </a>
+    {%- else -%}<span></span>{%- endif -%}
+  </nav>
+</article>
+
+{% schema %}
+{
+  "name": "Phase page",
+  "settings": [
+    { "type": "range", "id": "phase", "label": "Phase", "min": 1, "max": 6, "step": 1, "default": 1, "info": "Sets the lunar opening and the previous and next phase links." },
+    { "type": "text", "id": "kicker", "label": "Small line above the name", "default": "Phase 01 / The mask" },
+    { "type": "text", "id": "title", "label": "Phase name", "info": "Leave empty to use the page title." },
+    { "type": "text", "id": "truth", "label": "Line under the name", "default": "Everyone knows me. Nobody knows me." },
+    { "type": "richtext", "id": "story", "label": "Story" },
+    { "type": "text", "id": "question_label", "label": "Question label", "default": "The question" },
+    { "type": "text", "id": "question", "label": "Question" },
+    { "type": "header", "content": "Pieces" },
+    { "type": "text", "id": "pieces_heading", "label": "Heading", "default": "Pieces in this phase" },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 12 },
+    { "type": "text", "id": "empty_text", "label": "Shown when no products are picked", "default": "Nothing in this phase yet." },
+    { "type": "text", "id": "empty_link_label", "label": "Link when empty", "default": "Explore all pieces" },
+    { "type": "url", "id": "empty_link", "label": "Link to" },
+    { "type": "header", "content": "Picture" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Photo on phones" },
+    { "type": "range", "id": "shade", "label": "Shade over the photo", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 50 },
+    { "type": "text", "id": "fallback", "label": "Bundled photo (desktop)" },
+    { "type": "text", "id": "fallback_mobile", "label": "Bundled photo (phone)" },
+    { "type": "header", "content": "Phase links" },
+    { "type": "text", "id": "prev_label", "label": "Previous label", "default": "Previous phase" },
+    { "type": "text", "id": "next_label", "label": "Next label", "default": "Next phase" },
+    { "type": "text", "id": "all_label", "label": "All phases label", "default": "Return to all six phases" },
+    { "type": "url", "id": "all_link", "label": "All phases page" }
+  ],
+  "presets": [{ "name": "Phase page" }]
+}
+{% endschema %}

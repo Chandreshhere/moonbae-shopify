@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -70,7 +79,7 @@
           "type": "benefit",
           "settings": {
             "title": "Made to order, in India",
-            "text": "Printed and finished after you order — never warehoused"
+            "text": "Printed and finished after you order, never warehoused"
           }
         },
         "benefit-2": {
@@ -91,7 +100,7 @@
           "type": "benefit",
           "settings": {
             "title": "Replaced if it arrives wrong",
-            "text": "Damaged, misprinted or incorrect — tell us within 5 days"
+            "text": "Damaged, misprinted or incorrect? Tell us within 5 days"
           }
         },
         "size-chart-denim": {
@@ -130,7 +139,7 @@
             "title": "Baby tee",
             "match": "baby-tee",
             "columns": "Size, Bust, Length, Waist",
-            "rows": "XS, 26, 18, 26\nS, 29, 19, 28\nM, 31, 19, 30\nL, 33, 20, 32\nXL, 35, 20, 34\nXXL, 36, —, 36",
+            "rows": "XS, 26, 18, 26\nS, 29, 19, 28\nM, 31, 19, 30\nL, 33, 20, 32\nXL, 35, 20, 34\nXXL, 36, -, 36",
             "note": "All measurements in inches. May vary by up to 0.5 inch."
           }
         },
@@ -176,8 +185,9 @@
       ],
       "settings": {
         "buy_now_label": "Buy now",
-        "size_chart_label": "Size chart",
-        "related_count": 8
+        "size_chart_label": "Size guide",
+        "related_count": 8,
+        "add_label": "Add to bag"
       }
     }
   },

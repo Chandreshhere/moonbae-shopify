@@ -18,8 +18,8 @@
 -%}
 <div class="mb-drawer mb-drawer--right mb-cart" id="mb-cart" data-mb-cart aria-hidden="true" role="dialog" aria-label="Cart">
   <div class="mb-drawer__head">
-    <p class="mb-eyebrow">Cart (<span data-mb-cart-count>{{ cart.item_count }}</span>)</p>
-    <button class="mb-drawer__close" type="button" data-mb-cart-close>{% render 'mb-icon', name: 'close' %}<span class="mb-visually-hidden">Close cart</span></button>
+    <p class="mb-eyebrow">Your bag (<span data-mb-cart-count>{{ cart.item_count }}</span>)</p>
+    <button class="mb-drawer__close" type="button" data-mb-cart-close>{% render 'mb-icon', name: 'close' %}<span class="mb-visually-hidden">Close bag</span></button>
   </div>
   <div class="mb-cart__inner" data-mb-cart-inner>
     {%- if cart.item_count > 0 -%}
@@ -58,12 +58,12 @@
         <div class="mb-cart__total"><span>Subtotal</span><span>{{ cart.total_price | money_with_currency }}</span></div>
         <p class="mb-cart__note">Taxes and <a href="/policies/shipping-policy">shipping</a> calculated at checkout.</p>
         <button class="mb-btn mb-btn--block" type="submit" name="checkout">Checkout</button>
-        <a class="mb-cart__view" href="{{ routes.cart_url }}">View cart</a>
+        <a class="mb-cart__view" href="{{ routes.cart_url }}">View bag</a>
       </form>
     {%- else -%}
       <div class="mb-cart__empty">
-        <p>Your cart is empty.</p>
-        <a class="mb-btn" href="{{ routes.all_products_collection_url }}">Continue shopping</a>
+        <p>Nothing here yet. Some things take time.</p>
+        <a class="mb-btn" href="{{ routes.all_products_collection_url }}">Explore pieces</a>
       </div>
     {%- endif -%}
   </div>

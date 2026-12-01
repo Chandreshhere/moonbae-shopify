@@ -14,13 +14,15 @@
       "settings": {
         "image": "shopify://shop_images/moonbae-grocery-babytee-desktop-20261122.jpg",
         "image_mobile": "shopify://shop_images/moonbae-grocery-babytee-mobile-20261122.jpg",
-        "heading": "Contact",
-        "text": "<p>Questions about a size, an order on its way, or something that arrived wrong? Send us a message and we'll get back to you.</p>",
+        "heading": "Say what you need to say.",
+        "text": "<p>A question about a size, order, artwork or collaboration? We are listening.</p>",
         "email": "moonstorepod@gmail.com",
         "social_label": "Instagram",
         "social_url": "https://www.instagram.com/moonbae.stores",
-        "success": "Thanks. We reply within one working day.",
-        "fallback": "moonbae-grocery-babytee-desktop-20261122.jpg"
+        "success": "Message received. We’ll get back to you as soon as we can.",
+        "fallback": "moonbae-grocery-babytee-desktop-20261122.jpg",
+        "topics": "Order, Size, Artwork, Collaboration, Something else",
+        "button": "Send message"
       }
     }
   },

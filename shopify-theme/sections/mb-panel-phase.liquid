@@ -1,73 +1,57 @@
 {%- comment -%}
-  One chapter of The Phases of Self as a full-screen panel: phase kicker,
-  title, statement, a line of story, the chapter's question, links, and the
-  products chosen for this phase. On the home page the six panels stack into
-  the vertical slider and the moon column on the right (assets/mb.js) marks
-  the active phase with that phase's lunar opening from the monogram.
+  One of the six Phases of Self as a full-screen home slide: the phase number,
+  its name and its question, centred over the photo. The name links to the
+  phase page, which carries the story and the pieces. The moon column on the
+  right (assets/mb.js) marks the active phase with that phase's lunar opening
+  from the monogram.
 
-  A phase with no products picked says "Coming into focus" rather than
-  inviting a purchase (copybook rule: no live drop until it is live).
+  Products can also run along the bottom of the slide ("Show products"); it is
+  off by default so the home page stays to the heading alone.
 {%- endcomment -%}
 {%- liquid
   assign phase = section.settings.phase
   assign num = phase | prepend: '0' | slice: -2, 2
   assign products = section.settings.products
+  assign link = section.settings.link
 -%}
-<section class="mb-panel mb-panel--phase mb-phase--{{ section.settings.align }}" data-mb-panel data-tone="dark" data-phase="{{ phase }}" data-phase-title="{{ section.settings.title | escape }}" style="--mb-shade: {{ section.settings.shade | divided_by: 100.0 }};" aria-labelledby="mb-phase-title-{{ section.id }}">
-  {% render 'mb-media', desktop: section.settings.image, mobile: section.settings.image_mobile, fb_desktop: section.settings.fallback, fb_mobile: section.settings.fallback_mobile, alt: section.settings.title, eager: section.settings.eager, class: 'mb-panel__media' %}
+<section class="mb-panel mb-panel--phase" data-mb-panel data-tone="dark" data-phase="{{ phase }}" data-phase-title="{{ section.settings.title | escape }}" style="--mb-shade: {{ section.settings.shade | divided_by: 100.0 }};" aria-labelledby="mb-phase-title-{{ section.id }}">
+  {%- if template.name == 'index' and section.index == 1 and section.settings.seo_heading != blank -%}
+    <h1 class="mb-visually-hidden">{{ section.settings.seo_heading }}</h1>
+  {%- endif -%}
+  {% render 'mb-media', desktop: section.settings.image, mobile: section.settings.image_mobile, fb_desktop: section.settings.fallback, fb_mobile: section.settings.fallback_mobile, alt: '', eager: section.settings.eager, class: 'mb-panel__media' %}
   <div class="mb-phase__shade" aria-hidden="true"></div>
 
   <div class="mb-phase__copy">
-    <p class="mb-phase__kicker">{% if section.settings.kicker != blank %}{{ section.settings.kicker }}{% else %}Phase {{ num }}{% endif %}</p>
-    <h2 class="mb-phase__title" id="mb-phase-title-{{ section.id }}">{{ section.settings.title }}</h2>
-    {%- if section.settings.statement != blank -%}<p class="mb-phase__statement">{{ section.settings.statement }}</p>{%- endif -%}
-    {%- if section.settings.body != blank -%}<div class="mb-phase__body">{{ section.settings.body }}</div>{%- endif -%}
+    <p class="mb-phase__num">{{ num }}</p>
+    <h2 class="mb-phase__title" id="mb-phase-title-{{ section.id }}">
+      {%- if link != blank -%}<a href="{{ link }}">{{ section.settings.title }}</a>{%- else -%}{{ section.settings.title }}{%- endif -%}
+    </h2>
     {%- if section.settings.question != blank -%}<p class="mb-phase__question">{{ section.settings.question }}</p>{%- endif -%}
-    {%- liquid
-      assign story_link = section.settings.cta_link
-      assign pieces_link = section.settings.cta2_link
-      if pieces_link == blank and products.size > 0
-        assign pieces_link = products.first.url
-      endif
-      assign show_story = false
-      if section.settings.cta_label != blank and story_link != blank
-        assign show_story = true
-      endif
-      assign show_pieces = false
-      if section.settings.cta2_label != blank and pieces_link != blank and products.size > 0
-        assign show_pieces = true
-      endif
-    -%}
-    {%- if show_story or show_pieces -%}
-      <div class="mb-phase__links">
-        {%- if show_story -%}<a class="mb-link-line" href="{{ story_link }}">{{ section.settings.cta_label }}</a>{%- endif -%}
-        {%- if show_pieces -%}<a class="mb-link-line mb-link-line--quiet" href="{{ pieces_link }}">{{ section.settings.cta2_label }}</a>{%- endif -%}
-      </div>
-    {%- endif -%}
   </div>
 
-  <div class="mb-phase__shop" data-mb-hscroll>
-    {%- if products.size > 0 -%}
-      <p class="mb-phase__shop-label">Phase {{ num }} pieces</p>
-      <ul class="mb-phase__products" role="list">
-        {%- for p in products limit: 4 -%}
-          <li>
-            <a class="mb-phase__card" href="{{ p.url }}">
-              <span class="mb-phase__card-img">
-                {%- if p.featured_media -%}
-                  {{ p.featured_media | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(max-width: 989px) 34vw, 150px', widths: '240, 360, 480', alt: p.title }}
-                {%- endif -%}
-              </span>
-              <span class="mb-phase__card-title">{{ p.title }}</span>
-              <span class="mb-phase__card-price">{% render 'price', product: p %}</span>
-            </a>
-          </li>
-        {%- endfor -%}
-      </ul>
-    {%- else -%}
-      <p class="mb-phase__soon">{{ section.settings.empty_label }}</p>
-    {%- endif -%}
-  </div>
+  {%- if section.settings.show_products -%}
+    <div class="mb-phase__shop" data-mb-hscroll>
+      {%- if products.size > 0 -%}
+        <ul class="mb-phase__products" role="list">
+          {%- for p in products limit: 4 -%}
+            <li>
+              <a class="mb-phase__card" href="{{ p.url }}">
+                <span class="mb-phase__card-img">
+                  {%- if p.featured_media -%}
+                    {{ p.featured_media | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(max-width: 989px) 34vw, 150px', widths: '240, 360, 480', alt: p.title }}
+                  {%- endif -%}
+                </span>
+                <span class="mb-phase__card-title">{{ p.title }}</span>
+                <span class="mb-phase__card-price">{% render 'price', product: p %}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p class="mb-phase__soon">{{ section.settings.empty_label }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
 
   <template data-mb-phase-moon>{% render 'mb-moon', n: phase %}</template>
 </section>
@@ -77,27 +61,23 @@
   "name": "Phase of Self",
   "class": "mb-panel-section",
   "settings": [
-    { "type": "range", "id": "phase", "label": "Phase", "min": 1, "max": 6, "step": 1, "default": 1, "info": "Also picks the lunar opening from the monogram shown in the moon column." },
-    { "type": "text", "id": "kicker", "label": "Small line above the title", "default": "Phase 01 / The mask" },
-    { "type": "text", "id": "title", "label": "Title", "default": "The self we invent" },
-    { "type": "text", "id": "statement", "label": "Statement", "default": "Everyone knows me. Nobody knows me." },
-    { "type": "richtext", "id": "body", "label": "Story" },
-    { "type": "text", "id": "question", "label": "The question" },
-    { "type": "text", "id": "cta_label", "label": "Link", "default": "Explore the story" },
-    { "type": "url", "id": "cta_link", "label": "Link to", "info": "The link shows once this is set, e.g. the phase's story page." },
-    { "type": "text", "id": "cta2_label", "label": "Second link", "default": "See related pieces" },
-    { "type": "url", "id": "cta2_link", "label": "Second link to", "info": "Empty: goes to the first product below." },
-    { "type": "header", "content": "Products in this phase" },
+    { "type": "range", "id": "phase", "label": "Phase", "min": 1, "max": 6, "step": 1, "default": 1, "info": "Sets the number and the lunar opening shown in the moon column." },
+    { "type": "text", "id": "title", "label": "Phase name", "default": "The Self We Invent" },
+    { "type": "text", "id": "question", "label": "Question", "default": "Who am I pretending to be?" },
+    { "type": "url", "id": "link", "label": "Phase page", "info": "The phase name links here." },
+    { "type": "header", "content": "Products" },
+    { "type": "checkbox", "id": "show_products", "label": "Show products on this slide", "default": false },
     { "type": "product_list", "id": "products", "label": "Products", "limit": 4 },
     { "type": "text", "id": "empty_label", "label": "Shown when no products are picked", "default": "Coming into focus" },
     { "type": "header", "content": "Picture" },
     { "type": "image_picker", "id": "image", "label": "Photo" },
     { "type": "image_picker", "id": "image_mobile", "label": "Photo on phones" },
-    { "type": "range", "id": "shade", "label": "Shade behind the text", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 55 },
-    { "type": "select", "id": "align", "label": "Text position", "default": "left", "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" } ] },
-    { "type": "checkbox", "id": "eager", "label": "Load first (top panel only)", "default": false },
+    { "type": "range", "id": "shade", "label": "Shade over the photo", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 45 },
+    { "type": "checkbox", "id": "eager", "label": "Load first (top slide only)", "default": false },
     { "type": "text", "id": "fallback", "label": "Bundled photo (desktop)" },
-    { "type": "text", "id": "fallback_mobile", "label": "Bundled photo (phone)" }
+    { "type": "text", "id": "fallback_mobile", "label": "Bundled photo (phone)" },
+    { "type": "header", "content": "Search engines" },
+    { "type": "text", "id": "seo_heading", "label": "Hidden page heading", "info": "Read by search engines and screen readers. Only used on the first slide." }
   ],
   "presets": [{ "name": "Phase of Self" }]
 }

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -6,15 +15,15 @@
         "chip_1": {
           "type": "chip",
           "settings": {
-            "label": "Hoodies",
-            "link": "/collections/hoodies"
+            "label": "T-shirts",
+            "link": "/collections/t-shirts"
           }
         },
         "chip_2": {
           "type": "chip",
           "settings": {
-            "label": "T-shirts",
-            "link": "/collections/t-shirts"
+            "label": "Hoodies",
+            "link": "/collections/hoodies"
           }
         },
         "chip_3": {
@@ -27,15 +36,15 @@
         "chip_4": {
           "type": "chip",
           "settings": {
-            "label": "Men",
-            "link": "/collections/all?view=men"
+            "label": "Full sleeves",
+            "link": "/collections/full-sleeves"
           }
         },
         "chip_5": {
           "type": "chip",
           "settings": {
-            "label": "Women",
-            "link": "/collections/all?view=women"
+            "label": "New in",
+            "link": "/collections/all?sort_by=created-descending"
           }
         }
       },
@@ -51,7 +60,9 @@
         "title_override": "Hoodies",
         "intro_text": "<p>Boxy graphic hoodies in 360 GSM cotton fleece. Every design is picked and reworked by Moon, then printed in India after you order. Sizes S to XL; the size chart is on every product.</p>",
         "show_intro": true,
-        "per_page": 24
+        "per_page": 24,
+        "headline": "What you carry.",
+        "lead": "Layers for the things that do not fit into one sentence."
       }
     }
   },

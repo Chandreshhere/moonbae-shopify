@@ -1,0 +1,63 @@
+{%- comment -%}
+  The Phases of Self index: an opening statement, then the six chapters as one
+  list (lunar opening, number, name, question), each linking to its page.
+{%- endcomment -%}
+<section class="mb-pindex">
+  <div class="mb-pindex__head">
+    {%- if section.settings.kicker != blank -%}<p class="mb-pindex__kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+    {%- if section.index == 1 -%}
+      <h1 class="mb-pindex__title">{{ section.settings.heading }}</h1>
+    {%- else -%}
+      <h2 class="mb-pindex__title">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.lead != blank -%}<p class="mb-pindex__lead">{{ section.settings.lead }}</p>{%- endif -%}
+    {%- if section.settings.text != blank -%}<div class="mb-pindex__text mb-rte">{{ section.settings.text }}</div>{%- endif -%}
+  </div>
+
+  <ol class="mb-pindex__list" role="list">
+    {%- for block in section.blocks -%}
+      {%- assign n = block.settings.phase -%}
+      {%- assign num = n | prepend: '0' | slice: -2, 2 -%}
+      <li {{ block.shopify_attributes }}>
+        <a class="mb-pindex__row" href="{{ block.settings.link | default: '#' }}">
+          <span class="mb-pindex__moon" aria-hidden="true">{% render 'mb-moon', n: n %}</span>
+          <span class="mb-pindex__num">{{ num }}</span>
+          <span class="mb-pindex__name">{{ block.settings.title }}</span>
+          <span class="mb-pindex__q">{{ block.settings.question }}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ol>
+
+  {%- if section.settings.note != blank or section.settings.cta_label != blank -%}
+    <div class="mb-pindex__foot">
+      {%- if section.settings.note != blank -%}<div class="mb-pindex__note mb-rte">{{ section.settings.note }}</div>{%- endif -%}
+      {%- if section.settings.cta_label != blank -%}<a class="mb-link-line" href="{{ section.settings.cta_link | default: '#' }}">{{ section.settings.cta_label }}</a>{%- endif -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Phases list",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Small line", "default": "Moonbae" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Phases of Self." },
+    { "type": "text", "id": "lead", "label": "Line under the heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "richtext", "id": "note", "label": "Note under the list" },
+    { "type": "text", "id": "cta_label", "label": "Link label" },
+    { "type": "url", "id": "cta_link", "label": "Link" }
+  ],
+  "blocks": [
+    { "type": "phase", "name": "Phase", "settings": [
+      { "type": "range", "id": "phase", "label": "Phase", "min": 1, "max": 6, "step": 1, "default": 1 },
+      { "type": "text", "id": "title", "label": "Name", "default": "The Self We Invent" },
+      { "type": "text", "id": "question", "label": "Question", "default": "Who am I pretending to be?" },
+      { "type": "url", "id": "link", "label": "Phase page" }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Phases list" }]
+}
+{% endschema %}

@@ -4,7 +4,7 @@
   <h1 class="mb-visually-hidden">Search</h1>
   <form class="mb-searchpage__form" action="{{ routes.search_url }}" method="get" role="search">
     <label class="mb-visually-hidden" for="mb-sp-q">Search</label>
-    <input id="mb-sp-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search" autocomplete="off">
+    <input id="mb-sp-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search pieces, words, phases" autocomplete="off">
     <input type="hidden" name="options[prefix]" value="last">
     <button type="submit" aria-label="Search">{% render 'mb-icon', name: 'search' %}</button>
   </form>
@@ -24,7 +24,7 @@
         {%- for r in articles -%}<li><a href="{{ r.url }}">{{ r.title }}</a></li>{%- endfor -%}
       </ul>
     {%- endif -%}
-    {%- if search.results_count == 0 -%}<p class="mb-searchpage__none">Nothing found. Try a design name, or “hoodie”, “tee” or “baby tee”.</p>{%- endif -%}
+    {%- if search.results_count == 0 -%}<p class="mb-searchpage__none">Nothing matches that thought. Try a design name, a phase, or “hoodie”, “tee” or “baby tee”.</p>{%- endif -%}
     {%- if paginate.next -%}<div class="mb-more"><a class="mb-more__btn" href="{{ paginate.next.url }}">Next page</a></div>{%- endif -%}
   {%- endif -%}
 </section>

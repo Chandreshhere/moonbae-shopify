@@ -56,7 +56,7 @@
     {%- endif -%}
     {%- if product.available -%}
       <div class="mb-quick" data-mb-quick hidden>
-        <p class="mb-quick__label">{% if product.has_only_default_variant %}Add to cart{% else %}Add size{% endif %}</p>
+        <p class="mb-quick__label">{% if product.has_only_default_variant %}Add to bag{% else %}Add size{% endif %}</p>
         <div class="mb-quick__sizes">
           {%- for v in product.variants -%}
             <button class="mb-quick__size" type="button" data-mb-quick-add="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{% if product.has_only_default_variant %}Add{% else %}{{ v.title }}{% endif %}</button>

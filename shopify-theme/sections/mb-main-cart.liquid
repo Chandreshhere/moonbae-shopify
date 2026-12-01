@@ -3,7 +3,7 @@
   Checkout posts name="checkout", which Razorpay Magic Checkout takes over.
 {%- endcomment -%}
 <section class="mb-cartpage">
-  <h1 class="mb-cartpage__title">Cart ({{ cart.item_count }})</h1>
+  <h1 class="mb-cartpage__title">Your bag ({{ cart.item_count }})</h1>
   {%- if cart.item_count > 0 -%}
     <form class="mb-cartpage__grid" action="{{ routes.cart_url }}" method="post">
       <ul class="mb-cartpage__lines" role="list">
@@ -25,13 +25,14 @@
       <aside class="mb-cartpage__sum">
         <div class="mb-cart__total"><span>Subtotal</span><span>{{ cart.total_price | money_with_currency }}</span></div>
         <p class="mb-cart__note">Taxes and <a href="/policies/shipping-policy">shipping</a> calculated at checkout.</p>
+        <p class="mb-cart__note">Review your size, shipping address and order details before placing your order.</p>
         <label class="mb-field"><span>Order note (optional)</span><textarea name="note" rows="3">{{ cart.note }}</textarea></label>
         <button class="mb-btn mb-btn--ghost mb-btn--block" type="submit" name="update">Update</button>
         <button class="mb-btn mb-btn--block" type="submit" name="checkout">Checkout</button>
       </aside>
     </form>
   {%- else -%}
-    <div class="mb-cart__empty"><p>Your cart is empty.</p><a class="mb-btn" href="{{ routes.all_products_collection_url }}">Continue shopping</a></div>
+    <div class="mb-cart__empty"><p>Nothing here yet. Some things take time.</p><a class="mb-btn" href="{{ routes.all_products_collection_url }}">Explore pieces</a></div>
   {%- endif -%}
 </section>
 {% schema %}

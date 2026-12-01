@@ -55,53 +55,53 @@
         "transparent_home": true
       },
       "blocks": {
-        "men": {
+        "shop": {
           "type": "menu_item",
           "settings": {
-            "label": "Men",
-            "link": "/collections/all?view=men",
-            "sub_links": "All clothing | /collections/all?view=men\nHoodies | /collections/hoodies\nT-shirts | /collections/t-shirts"
+            "label": "Shop",
+            "link": "/collections/all",
+            "sub_links": "Shop all | /collections/all\nT-shirts | /collections/t-shirts\nHoodies | /collections/hoodies\nBaby tees | /collections/baby-tees\nFull sleeves | /collections/full-sleeves\nNew in | /collections/all?sort_by=created-descending"
           }
         },
-        "women": {
+        "phases": {
           "type": "menu_item",
           "settings": {
-            "label": "Women",
-            "link": "/collections/all?view=women",
-            "sub_links": "All clothing | /collections/all?view=women\nBaby tees | /collections/baby-tees\nT-shirts | /collections/t-shirts\nHoodies | /collections/hoodies"
+            "label": "The Phases",
+            "link": "/pages/the-phases-of-self",
+            "sub_links": "All six phases | /pages/the-phases-of-self\n01 The Self We Invent | /pages/the-self-we-invent\n02 Ego Studies | /pages/ego-studies\n03 The Unseen | /pages/the-unseen\n04 Becoming | /pages/becoming\n05 Untamed | /pages/untamed\n06 The Last Mirror | /pages/the-last-mirror"
           }
         },
-        "new": {
+        "story": {
           "type": "menu_item",
           "settings": {
-            "label": "New in",
-            "link": "/collections/all?sort_by=created-descending",
-            "sub_links": ""
-          }
-        },
-        "about": {
-          "type": "menu_item",
-          "settings": {
-            "label": "About",
+            "label": "Our Story",
             "link": "/pages/about",
+            "sub_links": "About Moonbae | /pages/about\nHow we make it | /pages/process"
+          }
+        },
+        "monogram": {
+          "type": "menu_item",
+          "settings": {
+            "label": "The Monogram",
+            "link": "/pages/the-monogram",
             "sub_links": ""
           }
         },
-        "contact": {
+        "help": {
           "type": "menu_item",
           "settings": {
-            "label": "Contact",
-            "link": "/pages/contact",
-            "sub_links": ""
+            "label": "Help",
+            "link": "/pages/faq",
+            "sub_links": "FAQ | /pages/faq\nShipping | /policies/shipping-policy\nReturns | /policies/refund-policy\nSize guide | /pages/size-guide\nContact | /pages/contact"
           }
         }
       },
       "block_order": [
-        "men",
-        "women",
-        "new",
-        "about",
-        "contact"
+        "shop",
+        "phases",
+        "story",
+        "monogram",
+        "help"
       ]
     }
   },

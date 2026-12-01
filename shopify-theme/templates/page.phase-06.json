@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mb-phase-chapter",
+      "settings": {
+        "phase": 6,
+        "kicker": "Phase 06 / The release",
+        "title": "The Last Mirror",
+        "truth": "No audience required.",
+        "story": "<p>After the image, the ego, the loneliness, the change and the rebellion, another question remains: what happens when we stop trying to prove that we are somebody?</p><p>Perhaps self-knowledge is not becoming flawless. Perhaps it is being able to face ourselves without needing a flattering story. We can still be ambitious, difficult, vulnerable and unfinished.</p><p>This chapter is not a final level of superiority. It is a moment of self-ownership, and the beginning of another cycle.</p>",
+        "question_label": "The question",
+        "question": "Who are you when nothing needs to be performed?",
+        "pieces_heading": "Phase 06 pieces",
+        "products": [
+          "know-thyself-boxy-fit-hoodie",
+          "tat-tvam-asi-boxy-fit-hoodie",
+          "stoicism-sleeve-print-boxy-hoodie",
+          "angel-eye-waffle-knit-oversize-full-sleeve"
+        ],
+        "empty_text": "Nothing in this phase yet.",
+        "empty_link_label": "Explore all pieces",
+        "empty_link": "/collections/all",
+        "shade": 50,
+        "fallback": "moonbae-hero-grocery-previous-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-hero-grocery-previous-mobile-20261122.jpg",
+        "prev_label": "Previous phase",
+        "next_label": "Next phase",
+        "all_label": "Return to all six phases",
+        "all_link": "/pages/the-phases-of-self"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

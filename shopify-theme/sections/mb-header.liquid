@@ -97,7 +97,7 @@
         </a>
       {%- endif -%}
       <a class="mb-tool mb-tool--cart" href="{{ routes.cart_url }}" data-mb-cart-open>
-        {% render 'mb-icon', name: 'bag' %}<span class="mb-tool__label">Cart</span><span class="mb-tool__count">(<span data-mb-cart-count>{{ cart.item_count }}</span>)</span>
+        {% render 'mb-icon', name: 'bag' %}<span class="mb-tool__label">Bag</span><span class="mb-tool__count">(<span data-mb-cart-count>{{ cart.item_count }}</span>)</span>
       </a>
     </div>
   </div>
@@ -144,7 +144,7 @@
 <div class="mb-search" data-mb-search aria-hidden="true">
   <form class="mb-search__form" action="{{ routes.search_url }}" method="get" role="search">
     <label class="mb-visually-hidden" for="mb-search-input">Search</label>
-    <input id="mb-search-input" class="mb-search__input" type="search" name="q" placeholder="Search" autocomplete="off" data-mb-search-input>
+    <input id="mb-search-input" class="mb-search__input" type="search" name="q" placeholder="Search pieces, words, phases" autocomplete="off" data-mb-search-input>
     <input type="hidden" name="options[prefix]" value="last">
     <button class="mb-search__close" type="button" data-mb-search-close>{% render 'mb-icon', name: 'close' %}<span class="mb-visually-hidden">Close search</span></button>
   </form>

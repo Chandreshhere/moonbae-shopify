@@ -13,10 +13,37 @@
     assign layout = 'panel'
   endif
 -%}
-<footer class="mb-footer mb-footer--{{ layout }}"{% if layout == 'panel' %} data-mb-panel data-tone="light"{% endif %}>
+<footer class="mb-footer mb-footer--{{ layout }}"{% if layout == 'panel' %} data-mb-panel data-mb-scroll data-tone="light"{% endif %}>
   <div class="mb-footer__top">
     {%- if layout == 'page' -%}
       <a class="mb-footer__logo" href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | default: shop.name | escape }}">{% render 'mb-wordmark' %}</a>
+    {%- endif -%}
+    {%- if section.settings.signature != blank or section.settings.news_heading != blank -%}
+      <div class="mb-footer__intro">
+        {%- if section.settings.signature != blank -%}<p class="mb-footer__sig">{{ section.settings.signature }}</p>{%- endif -%}
+        {%- if section.settings.tagline != blank -%}<p class="mb-footer__tagline">{{ section.settings.tagline }}</p>{%- endif -%}
+        {%- if section.settings.news_heading != blank -%}
+          {%- assign news_id = 'mb-news-' | append: section.id -%}
+          <div class="mb-news">
+            <p class="mb-news__heading">{{ section.settings.news_heading }}</p>
+            {%- if section.settings.news_text != blank -%}<p class="mb-news__text">{{ section.settings.news_text }}</p>{%- endif -%}
+            {%- form 'customer', id: news_id, class: 'mb-news__form' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              {%- if form.posted_successfully? -%}
+                <p class="mb-news__ok" role="status">{{ section.settings.news_success }}</p>
+              {%- else -%}
+                {%- if form.errors -%}<p class="mb-news__err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+                <div class="mb-news__row">
+                  <label class="mb-visually-hidden" for="{{ news_id }}-email">Email address</label>
+                  <input id="{{ news_id }}-email" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ section.settings.news_placeholder | escape }}">
+                  <button type="submit">{{ section.settings.news_button }}</button>
+                </div>
+              {%- endif -%}
+            {%- endform -%}
+            {%- if section.settings.news_consent != blank -%}<div class="mb-news__consent mb-rte">{{ section.settings.news_consent }}</div>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
     {%- endif -%}
     <div class="mb-footer__cols">
       {%- for block in section.blocks -%}
@@ -80,7 +107,16 @@
   "name": "Footer",
   "class": "mb-footer-section",
   "settings": [
-    { "type": "text", "id": "copyright", "label": "Copyright name", "default": "Moonbae." }
+    { "type": "text", "id": "copyright", "label": "Copyright name", "default": "Moonbae." },
+    { "type": "text", "id": "signature", "label": "Signature", "default": "More than one phase." },
+    { "type": "text", "id": "tagline", "label": "Line under the signature", "default": "A conceptual clothing label examining the visible and hidden sides of being human." },
+    { "type": "header", "content": "Newsletter" },
+    { "type": "text", "id": "news_heading", "label": "Heading", "default": "The next phase isn't always visible.", "info": "Leave empty to hide the sign-up." },
+    { "type": "text", "id": "news_text", "label": "Text", "default": "New pieces, new chapters, and thoughts worth wearing. Sent occasionally, not constantly." },
+    { "type": "text", "id": "news_placeholder", "label": "Email placeholder", "default": "Enter your email" },
+    { "type": "text", "id": "news_button", "label": "Button", "default": "Subscribe" },
+    { "type": "text", "id": "news_success", "label": "Thank-you message", "default": "You're on the list." },
+    { "type": "richtext", "id": "news_consent", "label": "Consent line", "default": "<p>By subscribing, you agree to receive marketing emails from MOONBAE. You can unsubscribe at any time. See our <a href=\"/policies/privacy-policy\">Privacy Policy</a>.</p>" }
   ],
   "blocks": [
     {

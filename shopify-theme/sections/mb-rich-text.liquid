@@ -1,8 +1,14 @@
 {%- comment -%} A block of text on black or white, centred or left. {%- endcomment -%}
+{%- liquid
+  assign h = 'h2'
+  if section.index == 1 and template.name != 'index'
+    assign h = 'h1'
+  endif
+-%}
 <section class="mb-rt mb-rt--{{ section.settings.scheme }} mb-rt--{{ section.settings.align }}">
   <div class="mb-rt__inner">
     {%- if section.settings.eyebrow != blank -%}<p class="mb-eyebrow mb-rt__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
-    {%- if section.settings.heading != blank -%}<h2 class="mb-rt__heading">{{ section.settings.heading }}</h2>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<{{ h }} class="mb-rt__heading">{{ section.settings.heading }}</{{ h }}>{%- endif -%}
     {%- if section.settings.text != blank -%}<div class="mb-rt__text mb-rte">{{ section.settings.text }}</div>{%- endif -%}
     {%- if section.settings.link_label != blank -%}<a class="mb-link-line" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label }}</a>{%- endif -%}
   </div>

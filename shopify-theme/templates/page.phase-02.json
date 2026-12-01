@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mb-phase-chapter",
+      "settings": {
+        "phase": 2,
+        "kicker": "Phase 02 / The idol",
+        "title": "Ego Studies",
+        "truth": "I am my favourite illusion.",
+        "story": "<p>There is a version of ourselves that wants to be admired. It wants to be exceptional, unforgettable and impossible to ignore.</p><p>The ego can build courage. It can also turn fear into arrogance and attention into a form of reassurance. The hardest question is not whether we love ourselves. It is what we need that love to protect us from.</p><p>This chapter holds a mirror to vanity, ambition, insecurity, performance and the need to be seen.</p>",
+        "question_label": "The question",
+        "question": "If nobody was watching, would it still matter?",
+        "pieces_heading": "Phase 02 pieces",
+        "products": [
+          "narcissist-boxy-fit-t-shirt",
+          "i-call-it-accuracy-baby-tee",
+          "ambitious-oversized-t-shirt",
+          "hustler-boxy-hoodie-black"
+        ],
+        "empty_text": "Nothing in this phase yet.",
+        "empty_link_label": "Explore all pieces",
+        "empty_link": "/collections/all",
+        "shade": 50,
+        "fallback": "moonbae-hoodie-studio-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-hoodie-studio-mobile-20261122.jpg",
+        "prev_label": "Previous phase",
+        "next_label": "Next phase",
+        "all_label": "Return to all six phases",
+        "all_link": "/pages/the-phases-of-self"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
