@@ -1,52 +1,23 @@
-/* Home hero: celestial backgrounds behind the transparent 3D chrome monogram.
-   Layers, back to front: background images (drift + pointer parallax), the
-   light behind the mark (screen-blended, shows through the six moon openings),
-   the mark, the caption, the background controls. */
+/* Home hero: the live moonlit sky (assets/mb-sky.js) behind the transparent
+   3D chrome monogram. Layers, back to front: the poster, the live sky canvas
+   (fades in over the poster), the light behind the mark (screen-blended, it
+   shows through the six moon openings), the mark, the caption, Pause. */
 .mb-panel--mono.mb-panel--celestial {
-  --mark: min(43svh, 420px, 65vw);
-  --mark-y: 52%;
+  --mark: min(60svh, 640px, 84vw);
+  --mark-y: 48%;
   isolation: isolate;
   background: var(--mb-eclipse);
 }
 /* Focus on a low hero button must not scroll the transformed slide stack. */
 .mb-stack:has(.mb-panel--celestial) { overflow: clip; }
 
-.mb-hero-environment,
-.mb-hero-environment__scenes,
-.mb-hero-environment__scene,
-.mb-hero-environment__scene picture,
-.mb-hero-environment__scene img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.mb-hero-environment { display: block; z-index: -1; }
-.mb-hero-environment__scenes {
-  /* --mb-px / --mb-py: pointer position, -1 to 1 (assets/mb-hero.js) */
-  transform: translate3d(calc(var(--mb-px, 0) * -16px), calc(var(--mb-py, 0) * -10px), 0) scale(1.04);
-  will-change: transform;
-}
-.mb-hero-environment__scene { opacity: 0; overflow: hidden; transition: opacity 1.2s var(--mb-ease); }
-.mb-hero-environment__scene.is-active { opacity: 1; }
-.mb-hero-environment__scene img {
-  display: block;
-  object-fit: cover;
-  object-position: 50% 45%;
-  animation: mb-hero-drift 48s ease-in-out infinite alternate;
-}
-/* the clouds breathe: a slow push in and sideways drift */
-@keyframes mb-hero-drift {
-  from { transform: scale(1) translate3d(0, 0, 0); }
-  to { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
-}
-.mb-hero-environment__scenes::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(17, 17, 20, .19) 0%, rgba(17, 17, 20, 0) 28%, rgba(17, 17, 20, 0) 60%, rgba(17, 17, 20, .7) 100%);
-}
+.mb-sky { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--mb-eclipse); }
+.mb-sky__poster,
+.mb-sky__poster img,
+.mb-sky__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.mb-sky__poster img { object-fit: cover; object-position: 50% 48%; }
+.mb-sky__canvas { opacity: 0; transition: opacity .9s var(--mb-ease); }
+.mb-sky.is-live .mb-sky__canvas { opacity: 1; }
 
 .mb-panel--celestial .mb-pmono {
   position: absolute;
@@ -74,8 +45,7 @@
   opacity: var(--mb-light-strength, .7);
   background:
     radial-gradient(ellipse 6% 25% at 50% 50.5%, rgba(255, 250, 240, 1) 0%, rgba(246, 238, 224, .75) 45%, rgba(239, 234, 226, 0) 100%),
-    radial-gradient(ellipse 16% 36% at 50% 50.5%, rgba(239, 234, 226, .38) 0%, rgba(239, 234, 226, 0) 100%),
-    radial-gradient(circle at 50% 50%, rgba(239, 234, 226, .12) 0%, rgba(239, 234, 226, 0) 62%);
+    radial-gradient(ellipse 16% 36% at 50% 50.5%, rgba(239, 234, 226, .3) 0%, rgba(239, 234, 226, 0) 100%);
   animation: mb-hero-glow 7s ease-in-out infinite alternate;
   pointer-events: none;
 }
@@ -99,17 +69,12 @@
 }
 .mb-panel--celestial .mb-pmono__text { max-width: 34rem; }
 
-/* Background picker: small type like the phase labels, no boxes at rest. */
-.mb-hero-environment__controls {
+/* Pause: small type like the phase labels, no box at rest. */
+.mb-sky__pause {
   position: absolute;
   z-index: 2;
   left: var(--mb-pad);
   bottom: 40px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.mb-hero-environment__button {
   min-height: 44px;
   padding: 0 8px;
   color: var(--mb-bone);
@@ -118,48 +83,34 @@
   letter-spacing: .14em;
   text-transform: uppercase;
   opacity: .56;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 8px;
   text-shadow: 0 0 8px rgba(17, 17, 20, .6);
-  transition: opacity .3s var(--mb-ease), text-decoration-color .3s var(--mb-ease);
+  transition: opacity .3s var(--mb-ease);
 }
-.mb-hero-environment__button:hover { opacity: 1; }
-.mb-hero-environment__button[aria-pressed="true"] { opacity: 1; text-decoration-color: currentColor; }
-.mb-hero-environment__button:focus-visible { opacity: 1; outline: 1px solid currentColor; outline-offset: 2px; }
-.mb-hero-environment__pause { margin-left: 8px; }
-.mb-hero-environment__pause[hidden] { display: none; }
+.mb-sky__pause:hover,
+.mb-sky__pause:focus-visible { opacity: 1; }
+.mb-sky__pause:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+.mb-sky__pause[hidden] { display: none; }
 
-/* paused, or not the slide on screen: everything holds still */
-.mb-panel--celestial.is-still .mb-hero-environment__scene img,
+/* paused, or not the slide on screen: the light holds still */
 .mb-panel--celestial.is-still .mb-pmono__light,
-.mb-slide:not(.is-active) .mb-hero-environment__scene img,
 .mb-slide:not(.is-active) .mb-pmono__light { animation-play-state: paused; }
 
 @media (orientation: portrait) {
-  .mb-panel--mono.mb-panel--celestial { --mark: min(40svh, 400px, 78vw); --mark-y: 48%; }
-  .mb-hero-environment__scene img { object-position: 50% 50%; }
+  .mb-panel--mono.mb-panel--celestial { --mark: min(50svh, 96vw); --mark-y: 47%; }
 }
-/* below 1100px the corner would meet the caption: controls go under it */
+/* below 1100px the corner would meet the caption: Pause goes under it */
 @media (max-width: 1099px) {
   .mb-pmono__caption { bottom: 96px; }
-  .mb-hero-environment__controls { left: 0; right: 0; bottom: 24px; justify-content: center; gap: 0; }
-  .mb-hero-environment__pause { margin-left: 0; }
+  .mb-sky__pause { left: 50%; bottom: 24px; transform: translateX(-50%); }
 }
 @media (max-height: 600px) and (orientation: landscape) {
-  .mb-panel--mono.mb-panel--celestial { --mark: min(46svh, 300px); --mark-y: 44%; }
+  .mb-panel--mono.mb-panel--celestial { --mark: min(56svh, 320px); --mark-y: 44%; }
   .mb-pmono__caption { bottom: 56px; gap: 4px; }
   .mb-panel--celestial .mb-pmono__title { font-size: 20px; }
   .mb-panel--celestial .mb-pmono__text { display: none; }
-  .mb-hero-environment__controls { left: 0; right: 0; bottom: 8px; justify-content: center; gap: 0; }
-}
-@media (min-aspect-ratio: 24/9) {
-  .mb-hero-environment__scene img { object-fit: contain; }
+  .mb-sky__pause { left: 50%; bottom: 8px; transform: translateX(-50%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mb-hero-environment__scene { transition: none; }
-  .mb-hero-environment__scenes { transform: none; }
-  .mb-hero-environment__scene img,
+  .mb-sky__canvas { transition: none; }
   .mb-pmono__light { animation: none; }
 }

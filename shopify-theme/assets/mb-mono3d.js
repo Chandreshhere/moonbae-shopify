@@ -1,7 +1,7 @@
 /* The 3D chrome monogram: the home hero and the monogram page.
    Built in the browser from the traced outline (moonbae-mono-outline.svg):
-   extruded with a bevelled edge, mirror chrome lit by a horizon studio, or in
-   the home hero by the background that is showing (see the end of start()).
+   extruded with a bevelled edge, mirror chrome lit by a horizon studio; in
+   the home hero the moonlit sky is mirrored in it too (end of start()).
    The flat SVG stays on screen until the first 3D frame is drawn, and stays
    for good if WebGL or the 3D engine is unavailable.
 
@@ -184,60 +184,42 @@ async function start(box) {
   document.addEventListener('visibilitychange', wake);
   if (wrap) new MutationObserver(wake).observe(wrap, { attributes: true, attributeFilter: ['class'] });
 
-  // In the home hero the chrome reflects the background that is showing, the
-  // way the meadow scene lit it with its own sky. The picture is wrapped round
-  // the mark: as seen behind it, and mirrored on the viewer's side, so the
-  // flat faces catch its central light and the edges pick up clouds and moons.
-  const hero = box.closest('.mb-panel')?.querySelector('mb-hero-environment');
-  if (hero) {
-    const envs = new Map();
-    let want = '', swap = 0, applied = false;
-    hold = true;   // the flat mark stays until the scene's own light is ready (or 2.5 s)
+  // In the home hero the chrome is a mirror in the moonlit sky: the bright
+  // horizon studio that makes chrome read as chrome, with the sky's poster
+  // (data-env on the panel) wrapped round it, so the faces catch the light
+  // behind the emblem and the edges pick up the clouds.
+  const envSrc = box.closest('.mb-panel')?.dataset.env;
+  if (envSrc) {
+    hold = true;   // the flat mark stays until those reflections are ready (or 2.5 s)
     const release = () => { if (hold) { hold = false; wake(); } };
     setTimeout(release, 2500);
-    const build = (src) => new THREE.TextureLoader().loadAsync(src).then((tex) => {
+    new THREE.TextureLoader().loadAsync(envSrc).then((tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
       const set = new THREE.Scene();
       const geo = new THREE.SphereGeometry(20, 64, 32);
       const mat = new THREE.ShaderMaterial({
         side: THREE.BackSide, depthWrite: false, uniforms: { map: { value: tex } },
         vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-        // a dim horizon studio, tinted with the picture's overall colour, keeps
-        // the bright-and-dark banding that makes chrome read as chrome; the
-        // picture itself lies on top of it
+        // the picture as seen behind the mark, mirrored on the viewer's side
         fragmentShader: `uniform sampler2D map; varying vec3 vP;
           void main(){
             vec3 d = normalize(vP);
             vec2 uv = vec2(0.5 + atan(d.x, abs(d.z) + 1e-4) / 3.14159265, 0.5 + asin(clamp(d.y, -1.0, 1.0)) / 3.14159265);
             vec3 img = texture2D(map, uv).rgb;
-            vec3 tint = texture2D(map, vec2(0.5), 12.0).rgb;
-            tint = mix(vec3(1.0), tint / max(max(tint.r, max(tint.g, tint.b)), 1e-3), 0.6);
-            vec3 ground = mix(vec3(0.03), vec3(0.004), clamp(-d.y * 2.5, 0.0, 1.0));
-            vec3 sky = mix(vec3(0.46), vec3(0.08), smoothstep(0.02, 0.85, d.y));
-            vec3 studio = mix(ground, sky, smoothstep(-0.02, 0.02, d.y)) * tint;
-            gl_FragColor = vec4(studio + img * mix(2.6, 1.8, smoothstep(-0.3, 0.5, d.z)), 1.0);
+            vec3 ground = mix(vec3(0.035), vec3(0.005), clamp(-d.y * 2.5, 0.0, 1.0));
+            vec3 sky = mix(vec3(1.1), vec3(0.2), smoothstep(0.02, 0.85, d.y));
+            vec3 studio = mix(ground, sky, smoothstep(-0.015, 0.015, d.y)) * vec3(0.95, 0.96, 1.0);
+            gl_FragColor = vec4(studio + img * mix(1.7, 1.1, smoothstep(-0.3, 0.5, d.z)), 1.0);
           }`
       });
       set.add(new THREE.Mesh(geo, mat));
-      strips(set, 0.55);
-      const rt = pmrem.fromScene(set, 0.015);
+      strips(set, 1);
+      const rt = pmrem.fromScene(set, 0.012);
       tex.dispose(); geo.dispose(); mat.dispose();
-      return rt.texture;
-    }).catch(() => null);
-    const use = (src) => {
-      if (!src || src === want) return;
-      want = src;
-      if (!envs.has(src)) envs.set(src, build(src));
-      envs.get(src).then((t) => {
-        if (want !== src) return;
-        clearTimeout(swap);
-        // later changes land halfway through the background cross-fade
-        swap = setTimeout(() => { scene.environment = t || studioEnv; release(); wake(); }, applied ? 500 : 0);
-        applied = true;
-      });
-    };
-    hero.addEventListener('mb:environment', (e) => use(e.detail && e.detail.env));
-    use(hero.querySelector('[data-hero-scene].is-active')?.dataset.env);
+      scene.environment = rt.texture;
+      mono.material.roughness = 0.03;
+      mono.material.clearcoatRoughness = 0.02;
+    }).catch(() => {}).finally(release);
   }
   wake();
 }

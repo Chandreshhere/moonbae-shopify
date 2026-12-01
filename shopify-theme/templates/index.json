@@ -14,29 +14,12 @@
       "settings": {
         "heading": "More than one phase.",
         "text": "The person they see is not the whole story.",
-        "environment_interval": 9,
-        "light": 70
-      },
-      "blocks": {
-        "bg_moonlight": {
-          "type": "environment",
-          "settings": {
-            "label": "Moonlight",
-            "art": "lunar"
-          }
-        },
-        "bg_consciousness": {
-          "type": "environment",
-          "settings": {
-            "label": "Consciousness",
-            "art": "consciousness"
-          }
-        }
-      },
-      "block_order": [
-        "bg_moonlight",
-        "bg_consciousness"
-      ]
+        "light": 70,
+        "background": "live",
+        "cover": 60,
+        "wind": 4,
+        "moons": true
+      }
     },
     "phase_01": {
       "type": "mb-panel-phase",

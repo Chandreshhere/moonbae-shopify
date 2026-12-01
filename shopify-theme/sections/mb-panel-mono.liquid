@@ -1,74 +1,48 @@
 {%- comment -%}
-  Home intro slide: the 3D chrome monogram (assets/mb-mono3d.js) in front of
-  one or more celestial backgrounds (blocks). The canvas is transparent, so
-  the light behind the mark shows through its six moon openings, and the
-  chrome reflects whichever background is showing. Backgrounds change on
-  their own (assets/mb-hero.js); visitors can pick one or pause. Each
-  background has a separate phone composition. Without backgrounds the
-  slide falls back to the plain oxblood panel. As the first slide its
-  heading is the page's H1.
+  Home intro slide: the 3D chrome monogram (assets/mb-mono3d.js) floating
+  over a live moonlit sea of cloud (assets/mb-sky.js): clouds drift and
+  change shape, lit from behind by the light the emblem stands in front of,
+  with the six moon phases in an arc over it. The chrome reflects that sky,
+  and the light shows through the mark's six moon openings.
+  A still poster of the same sky shows until the live one is ready, and
+  stays where WebGL is unavailable. "Image" swaps the live sky for your own
+  picture. As the first slide its heading is the page's H1.
 {%- endcomment -%}
 {%- liquid
   assign h = 'h2'
   if template.name == 'index' and section.index == 1
     assign h = 'h1'
   endif
-  assign scenes = section.blocks | where: 'type', 'environment'
-  assign celestial = false
-  if scenes.size > 0
-    assign celestial = true
+  assign d = section.settings.image
+  assign m = section.settings.mobile_image
+  assign live = true
+  if section.settings.background == 'image' and d != blank
+    assign live = false
+  endif
+  if live
+    assign env = 'mb-sky-poster-desktop-960.webp' | asset_url
+  else
+    assign env = d | image_url: width: 960
   endif
 -%}
-{%- if celestial -%}{{ 'mb-hero.css' | asset_url | stylesheet_tag }}{%- endif -%}
-<section class="mb-panel mb-panel--mono{% if celestial %} mb-panel--celestial{% endif %}" data-mb-panel data-tone="dark" aria-labelledby="mb-pmono-title-{{ section.id }}" style="--mb-light-strength: {{ section.settings.light | default: 70 | divided_by: 100.0 }};">
-  {%- if celestial -%}
-    <mb-hero-environment class="mb-hero-environment" data-interval="{{ section.settings.environment_interval }}">
-      <div class="mb-hero-environment__scenes" aria-hidden="true">
-        {%- for block in scenes -%}
-          {%- liquid
-            assign art = block.settings.art | default: 'lunar'
-            assign prefix = 'moonbae-hero-' | append: art | append: '-20261201-'
-            assign d = block.settings.image
-            assign m = block.settings.mobile_image
-            if d != blank
-              assign env = d | image_url: width: 960
-            else
-              assign env = prefix | append: 'desktop-960.webp' | asset_url
-            endif
-            if forloop.first
-              assign load = 'loading="eager" fetchpriority="high"'
-            else
-              assign load = 'loading="lazy" fetchpriority="low"'
-            endif
-          -%}
-          <div class="mb-hero-environment__scene{% if forloop.first %} is-active{% endif %}" data-hero-scene data-env="{{ env }}" {{ block.shopify_attributes }}>
-            <picture>
-              {%- if m != blank -%}
-                <source media="(max-width: 1024px) and (orientation: portrait)" srcset="{{ m | image_url: width: 480 }} 480w, {{ m | image_url: width: 750 }} 750w, {{ m | image_url: width: 1080 }} 1080w, {{ m | image_url: width: 1440 }} 1440w" sizes="100vw">
-              {%- elsif d == blank -%}
-                <source media="(max-width: 1024px) and (orientation: portrait)" srcset="{{ prefix | append: 'mobile-480.webp' | asset_url }} 480w, {{ prefix | append: 'mobile-750.webp' | asset_url }} 750w, {{ prefix | append: 'mobile-941.webp' | asset_url }} 941w" sizes="100vw" width="941" height="1672">
-              {%- endif -%}
-              {%- if d != blank -%}
-                <img src="{{ d | image_url: width: 1920 }}" srcset="{{ d | image_url: width: 960 }} 960w, {{ d | image_url: width: 1280 }} 1280w, {{ d | image_url: width: 1920 }} 1920w, {{ d | image_url: width: 2560 }} 2560w, {{ d | image_url: width: 3840 }} 3840w" sizes="100vw" width="{{ d.width }}" height="{{ d.height }}" alt="" decoding="async" {{ load }}{% if d.presentation.focal_point %} style="object-position: {{ d.presentation.focal_point }};"{% endif %}>
-              {%- else -%}
-                <img src="{{ prefix | append: 'desktop-1672.webp' | asset_url }}" srcset="{{ prefix | append: 'desktop-960.webp' | asset_url }} 960w, {{ prefix | append: 'desktop-1280.webp' | asset_url }} 1280w, {{ prefix | append: 'desktop-1672.webp' | asset_url }} 1672w" sizes="100vw" width="1672" height="941" alt="" decoding="async" {{ load }}>
-              {%- endif -%}
-            </picture>
-          </div>
-        {%- endfor -%}
-      </div>
-      <div class="mb-hero-environment__controls" role="group" aria-label="Background">
-        {%- if scenes.size > 1 -%}
-          {%- for block in scenes -%}
-            <button type="button" class="mb-hero-environment__button" data-hero-select="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ block.settings.label | default: block.settings.art | escape }}</button>
-          {%- endfor -%}
+{{ 'mb-hero.css' | asset_url | stylesheet_tag }}
+<section class="mb-panel mb-panel--mono mb-panel--celestial" data-mb-panel data-tone="dark" data-env="{{ env }}" aria-labelledby="mb-pmono-title-{{ section.id }}" style="--mb-light-strength: {{ section.settings.light | divided_by: 100.0 }};">
+  <div class="mb-sky"{% if live %} data-mb-sky data-moon="{{ 'mb-moon-surface.webp' | asset_url }}" data-cover="{{ section.settings.cover }}" data-wind="{{ section.settings.wind }}" data-light="{{ section.settings.light }}" data-moons="{{ section.settings.moons }}"{% endif %} aria-hidden="true">
+    <picture class="mb-sky__poster">
+      {%- if live -%}
+        <source media="(max-aspect-ratio: 4/5)" srcset="{{ 'mb-sky-poster-mobile-540.webp' | asset_url }} 540w, {{ 'mb-sky-poster-mobile-828.webp' | asset_url }} 828w, {{ 'mb-sky-poster-mobile-1080.webp' | asset_url }} 1080w" sizes="100vw" width="1080" height="2261">
+        <img src="{{ 'mb-sky-poster-desktop-1600.webp' | asset_url }}" srcset="{{ 'mb-sky-poster-desktop-960.webp' | asset_url }} 960w, {{ 'mb-sky-poster-desktop-1600.webp' | asset_url }} 1600w, {{ 'mb-sky-poster-desktop-2560.webp' | asset_url }} 2560w" sizes="100vw" width="2560" height="1387" alt="" loading="eager" fetchpriority="high" decoding="async">
+      {%- else -%}
+        {%- if m != blank -%}
+          <source media="(max-aspect-ratio: 4/5)" srcset="{{ m | image_url: width: 540 }} 540w, {{ m | image_url: width: 828 }} 828w, {{ m | image_url: width: 1080 }} 1080w, {{ m | image_url: width: 1440 }} 1440w" sizes="100vw">
         {%- endif -%}
-        <button type="button" class="mb-hero-environment__button mb-hero-environment__pause" data-hero-pause hidden>Pause</button>
-      </div>
-    </mb-hero-environment>
-  {%- endif -%}
+        <img src="{{ d | image_url: width: 1920 }}" srcset="{{ d | image_url: width: 960 }} 960w, {{ d | image_url: width: 1600 }} 1600w, {{ d | image_url: width: 2560 }} 2560w, {{ d | image_url: width: 3840 }} 3840w" sizes="100vw" width="{{ d.width }}" height="{{ d.height }}" alt="" loading="eager" fetchpriority="high" decoding="async" style="object-position: {{ d.presentation.focal_point }};">
+      {%- endif -%}
+    </picture>
+    {%- if live -%}<canvas class="mb-sky__canvas"></canvas>{%- endif -%}
+  </div>
   <div class="mb-pmono">
-    {%- if celestial and section.settings.light > 0 -%}<div class="mb-pmono__light" aria-hidden="true"></div>{%- endif -%}
+    {%- if section.settings.light > 0 -%}<div class="mb-pmono__light" aria-hidden="true"></div>{%- endif -%}
     <div class="mb-mono__mark mb-mono__mark--3d mb-pmono__mark" data-mb-mono3d data-svg="{{ 'moonbae-mono-outline.svg' | asset_url }}">
       {% render 'mb-monogram' %}
       <canvas class="mb-mono__canvas" tabindex="0" aria-label="Moonbae chrome monogram. Drag or use the arrow keys to turn it."></canvas>
@@ -82,7 +56,10 @@
       {%- if section.settings.text != blank -%}<p class="mb-pmono__text">{{ section.settings.text | escape }}</p>{%- endif -%}
     </div>
   </div>
-  {%- if celestial -%}<script src="{{ 'mb-hero.js' | asset_url }}" defer></script>{%- endif -%}
+  {%- if live -%}
+    <button type="button" class="mb-sky__pause" data-mb-sky-pause hidden>Pause</button>
+    <script type="module" src="{{ 'mb-sky.js' | asset_url }}"></script>
+  {%- endif -%}
   <script type="module" src="{{ 'mb-mono3d.js' | asset_url }}"></script>
 </section>
 
@@ -93,31 +70,19 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "More than one phase." },
     { "type": "text", "id": "text", "label": "Line under the heading", "default": "The person they see is not the whole story." },
-    { "type": "range", "id": "environment_interval", "label": "Change background every", "min": 0, "max": 15, "step": 1, "unit": "s", "default": 9, "info": "0 keeps one background. Visitors can always pick one." },
-    { "type": "range", "id": "light", "label": "Light through the moons", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 70 }
+    { "type": "select", "id": "background", "label": "Background", "default": "live", "options": [
+      { "value": "live", "label": "Live moonlit sky" },
+      { "value": "image", "label": "Image" }
+    ] },
+    { "type": "header", "content": "Live moonlit sky" },
+    { "type": "range", "id": "cover", "label": "Cloud cover", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 60 },
+    { "type": "range", "id": "wind", "label": "Cloud speed", "min": 0, "max": 10, "step": 1, "default": 4, "info": "0 holds the clouds still." },
+    { "type": "checkbox", "id": "moons", "label": "Six moon phases over the emblem", "default": true },
+    { "type": "range", "id": "light", "label": "Light behind the emblem", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 70 },
+    { "type": "header", "content": "Image background" },
+    { "type": "image_picker", "id": "image", "label": "Desktop image", "info": "Used when Background is Image. 16:9, at least 2560 px wide. Keep the centre bright: it shows through the moons." },
+    { "type": "image_picker", "id": "mobile_image", "label": "Phone image", "info": "9:16 portrait. Without one, phones crop the desktop image." }
   ],
-  "blocks": [
-    {
-      "type": "environment",
-      "name": "Background",
-      "settings": [
-        { "type": "text", "id": "label", "label": "Name on the button", "default": "Moonlight" },
-        { "type": "select", "id": "art", "label": "Built-in art", "default": "lunar", "options": [
-          { "value": "lunar", "label": "Moonlight" },
-          { "value": "consciousness", "label": "Consciousness" }
-        ], "info": "Used when no image is chosen below." },
-        { "type": "image_picker", "id": "image", "label": "Desktop image", "info": "16:9, at least 2560 px wide. Keep the centre bright: it shows through the moons." },
-        { "type": "image_picker", "id": "mobile_image", "label": "Phone image", "info": "9:16 portrait. Without one, phones crop the desktop image." }
-      ]
-    }
-  ],
-  "max_blocks": 4,
-  "presets": [{
-    "name": "3D monogram",
-    "blocks": [
-      { "type": "environment", "settings": { "label": "Moonlight", "art": "lunar" } },
-      { "type": "environment", "settings": { "label": "Consciousness", "art": "consciousness" } }
-    ]
-  }]
+  "presets": [{ "name": "3D monogram" }]
 }
 {% endschema %}
