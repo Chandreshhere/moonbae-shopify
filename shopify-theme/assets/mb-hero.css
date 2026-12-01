@@ -68,6 +68,20 @@
   text-shadow: 0 2px 16px rgba(17, 17, 20, .8);
 }
 .mb-panel--celestial .mb-pmono__text { max-width: 34rem; }
+/* the light lays a bright path over the clouds right below it: a soft dark
+   scrim keeps the caption readable whatever the sky is doing */
+.mb-panel--celestial .mb-pmono__caption::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: min(720px, 130%);
+  height: 260%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(17, 17, 20, .7), rgba(17, 17, 20, .45) 55%, rgba(17, 17, 20, 0));
+  pointer-events: none;
+}
 
 /* Pause: small type like the phase labels, no box at rest. */
 .mb-sky__pause {
