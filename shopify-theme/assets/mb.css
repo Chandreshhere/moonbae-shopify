@@ -86,6 +86,12 @@ summary::-webkit-details-marker { display: none; }
 .mb-header__burger .mb-icon { width: 18px; height: 18px; }
 .mb-header__logo { display: block; width: var(--mb-logo-w); justify-self: center; }
 .mb-header__logo-img { width: 100%; height: auto; }
+/* Monogram in front of the wordmark (or alone), centred as one lock-up */
+.mb-header__logo.has-mono { display: flex; align-items: center; justify-content: center; gap: 12px; width: auto; }
+.mb-header__word { display: block; width: var(--mb-logo-w); }
+.mb-header__mono { display: block; flex: none; height: var(--mb-mono-h); width: auto; }
+.mb-header__mono .mb-monogram { width: auto; height: 100%; }
+.mb-header__logo.is-mono-only .mb-header__mono { height: calc(var(--mb-mono-h) + 6px); }
 
 .mb-nav__list { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
 .mb-nav__link {
@@ -284,6 +290,9 @@ html.mb-lock, html.mb-lock body { overflow: hidden; }
   .mb-header__burger { display: inline-flex; }
   .mb-nav, .mb-tool--account { display: none; }
   .mb-header__logo { width: var(--mb-logo-w-m); justify-self: center; }
+  .mb-header__logo.has-mono { gap: 8px; width: auto; }
+  .mb-header__word { width: var(--mb-logo-w-m); }
+  .mb-header__mono { height: var(--mb-mono-h-m); }
   .mb-tools { gap: 12px; }
   .mb-tool__label { display: none; }
   .mb-tool__icon-m { display: block; }
@@ -846,4 +855,18 @@ body:not(.mb-home) .mb-panel { height: calc(100svh - var(--mb-head-h)); }
   .mb-footer--panel .mb-footer__top, .mb-footer--page .mb-footer__top { flex-direction: column; align-items: stretch; gap: 32px; }
   .mb-footer__intro { max-width: none; }
   .mb-footer--page .mb-footer__logo { align-self: flex-start; }
+}
+
+/* 3D chrome monogram (monogram page): flat mark until the first 3D frame */
+.mb-mono__mark--3d { position: relative; width: min(56svh, 520px, 82vw); aspect-ratio: 1; margin-bottom: 40px; }
+.mb-mono__mark--3d .mb-monogram { position: absolute; inset: 12%; width: 76%; height: 76%; transition: opacity .6s var(--mb-ease); }
+.mb-mono__canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: grab; touch-action: none; transition: opacity .6s var(--mb-ease); outline: none; }
+.mb-mono__mark--3d.is-dragging .mb-mono__canvas { cursor: grabbing; }
+.mb-mono__mark--3d.is-3d .mb-mono__canvas { opacity: 1; }
+.mb-mono__mark--3d.is-3d .mb-monogram { opacity: 0; }
+.mb-mono__hint { position: absolute; left: 0; right: 0; bottom: -8px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--mb-ash); opacity: 0; transition: opacity .6s var(--mb-ease); pointer-events: none; }
+.mb-mono__mark--3d.is-3d .mb-mono__hint { opacity: 1; }
+.mb-mono__mark--3d.is-touched .mb-mono__hint { opacity: 0; }
+@media (max-width: 989px) {
+  .mb-mono__canvas { touch-action: pan-y; }
 }

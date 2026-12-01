@@ -1,11 +1,22 @@
 {%- comment -%}
   The monogram page: the interlaced M large on Eclipse Black, the page title
   and lines under it, then each part of the mark explained in order, and a
-  closing line.
+  closing line. With "3D chrome" on, the mark becomes the chrome monogram you
+  can turn by dragging (assets/mb-mono3d.js); the flat mark shows until it is
+  ready, and stays if the device cannot draw 3D.
 {%- endcomment -%}
 <section class="mb-mono">
   <div class="mb-mono__hero">
-    <div class="mb-mono__mark">{% render 'mb-monogram' %}</div>
+    {%- if section.settings.three_d -%}
+      <div class="mb-mono__mark mb-mono__mark--3d" data-mb-mono3d data-svg="{{ 'moonbae-mono-outline.svg' | asset_url }}">
+        {% render 'mb-monogram' %}
+        <canvas class="mb-mono__canvas" tabindex="0" aria-label="Moonbae chrome monogram. Drag or use the arrow keys to turn it."></canvas>
+        {%- if section.settings.hint != blank -%}<p class="mb-mono__hint">{{ section.settings.hint }}</p>{%- endif -%}
+      </div>
+      <script type="module" src="{{ 'mb-mono3d.js' | asset_url }}"></script>
+    {%- else -%}
+      <div class="mb-mono__mark">{% render 'mb-monogram' %}</div>
+    {%- endif -%}
     {%- if section.settings.kicker != blank -%}<p class="mb-mono__kicker">{{ section.settings.kicker }}</p>{%- endif -%}
     <h1 class="mb-mono__title">{{ section.settings.heading | default: page.title }}</h1>
     {%- if section.settings.lead != blank -%}<p class="mb-mono__lead">{{ section.settings.lead }}</p>{%- endif -%}
@@ -36,6 +47,8 @@
 {
   "name": "Monogram story",
   "settings": [
+    { "type": "checkbox", "id": "three_d", "label": "3D chrome monogram", "default": true, "info": "Turns when dragged. Shows the flat mark on devices that cannot draw 3D." },
+    { "type": "text", "id": "hint", "label": "Hint under the 3D mark", "default": "Drag to turn" },
     { "type": "text", "id": "kicker", "label": "Small line", "default": "The monogram" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "The interlaced self." },
     { "type": "text", "id": "lead", "label": "Line under the heading", "default": "One M. Six phases. One self." },

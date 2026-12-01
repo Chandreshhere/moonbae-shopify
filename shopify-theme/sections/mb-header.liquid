@@ -11,8 +11,13 @@
 {%- liquid
   assign logo_w = section.settings.logo_width
   assign logo_w_m = section.settings.logo_width_mobile
+  assign mono_style = section.settings.mono_style | default: 'none'
+  assign mono_only = false
+  if section.settings.mono_only and mono_style != 'none'
+    assign mono_only = true
+  endif
 -%}
-<header class="mb-header{% if section.settings.transparent_home %} mb-header--overlay-home{% endif %}" data-mb-header style="--mb-logo-w: {{ logo_w }}px; --mb-logo-w-m: {{ logo_w_m }}px;">
+<header class="mb-header{% if section.settings.transparent_home %} mb-header--overlay-home{% endif %}" data-mb-header style="--mb-logo-w: {{ logo_w }}px; --mb-logo-w-m: {{ logo_w_m }}px; --mb-mono-h: {{ section.settings.mono_size }}px; --mb-mono-h-m: {{ section.settings.mono_size_mobile }}px;">
   <div class="mb-header__bar">
     <button class="mb-header__burger" type="button" data-mb-drawer-open aria-controls="mb-drawer" aria-expanded="false">
       {% render 'mb-icon', name: 'menu' %}<span class="mb-visually-hidden">Menu</span>
@@ -76,12 +81,21 @@
       </ul>
     </nav>
 
-    <a class="mb-header__logo" href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | default: shop.name | escape }}">
-      {%- if section.settings.logo != blank -%}
-        {{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, class: 'mb-header__logo-img', loading: 'eager' }}
-      {%- else -%}
-        {% render 'mb-wordmark' %}
+    <a class="mb-header__logo{% if mono_style != 'none' %} has-mono{% endif %}{% if mono_only %} is-mono-only{% endif %}" href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | default: shop.name | escape }}">
+      {%- if mono_style == 'chrome' -%}
+        <img class="mb-header__mono" src="{{ 'moonbae-mono-chrome.png' | asset_url }}" width="135" height="132" alt="" loading="eager" fetchpriority="high">
+      {%- elsif mono_style == 'flat' -%}
+        <span class="mb-header__mono" aria-hidden="true">{% render 'mb-monogram' %}</span>
       {%- endif -%}
+      {%- unless mono_only -%}
+        <span class="mb-header__word">
+          {%- if section.settings.logo != blank -%}
+            {{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, class: 'mb-header__logo-img', loading: 'eager' }}
+          {%- else -%}
+            {% render 'mb-wordmark' %}
+          {%- endif -%}
+        </span>
+      {%- endunless -%}
     </a>
 
     <div class="mb-tools">
@@ -160,7 +174,16 @@
     { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to use the MOONBAE wordmark, which turns white over photos and black on white pages." },
     { "type": "range", "id": "logo_width", "label": "Logo width (desktop)", "min": 100, "max": 320, "step": 4, "unit": "px", "default": 176 },
     { "type": "range", "id": "logo_width_mobile", "label": "Logo width (phone)", "min": 80, "max": 220, "step": 4, "unit": "px", "default": 128 },
-    { "type": "checkbox", "id": "transparent_home", "label": "Transparent over the home page panels", "default": true }
+    { "type": "checkbox", "id": "transparent_home", "label": "Transparent over the home page panels", "default": true },
+    { "type": "header", "content": "Monogram" },
+    { "type": "select", "id": "mono_style", "label": "Monogram in front of the name", "default": "chrome", "options": [
+      { "value": "chrome", "label": "Chrome (3D)" },
+      { "value": "flat", "label": "Flat, follows the header colour" },
+      { "value": "none", "label": "None" }
+    ] },
+    { "type": "checkbox", "id": "mono_only", "label": "Show the monogram only, without the name", "default": false },
+    { "type": "range", "id": "mono_size", "label": "Monogram height (desktop)", "min": 24, "max": 48, "step": 2, "unit": "px", "default": 38 },
+    { "type": "range", "id": "mono_size_mobile", "label": "Monogram height (phone)", "min": 20, "max": 40, "step": 2, "unit": "px", "default": 30 }
   ],
   "blocks": [
     {
