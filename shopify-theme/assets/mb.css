@@ -292,8 +292,25 @@ html.mb-lock, html.mb-lock body { overflow: hidden; }
 
 /* ---------- Phones and tablets ---------- */
 @media (max-width: 989px) {
-  .mb-header__bar { grid-template-columns: auto 1fr auto; gap: 8px; }
-  .mb-header__burger { display: inline-flex; }
+  /* equal side columns, so the wordmark sits at the true centre of the screen
+     whatever the icons on either side take */
+  .mb-header__bar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
+  .mb-header__burger { display: inline-flex; justify-self: start; }
+  .mb-header__bar > .mb-tools { justify-self: end; min-width: 0; }
+}
+/* narrow phones: tighter icons and a slightly smaller wordmark keep a clear
+   gap round the centred name */
+@media (max-width: 420px) {
+  .mb-header .mb-tools { gap: 8px; }
+}
+@media (max-width: 380px) {
+  .mb-tool--wishlist .mb-tool__count { display: none; }
+  .mb-header .mb-header__logo, .mb-header .mb-header__word { width: min(var(--mb-logo-w-m), 30vw); }
+}
+@media (max-width: 340px) {
+  .mb-header .mb-header__logo, .mb-header .mb-header__word { width: min(var(--mb-logo-w-m), 27vw); }
+}
+@media (max-width: 989px) {
   .mb-nav, .mb-tool--account { display: none; }
   .mb-header__logo { width: var(--mb-logo-w-m); justify-self: center; }
   .mb-header__logo.has-mono { gap: 8px; width: auto; }

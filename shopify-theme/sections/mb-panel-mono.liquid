@@ -27,7 +27,7 @@
 -%}
 {{ 'mb-hero.css' | asset_url | stylesheet_tag }}
 <section class="mb-panel mb-panel--mono mb-panel--celestial" data-mb-panel data-tone="dark" data-env="{{ env }}" aria-labelledby="mb-pmono-title-{{ section.id }}" style="--mb-light-strength: {{ section.settings.light | divided_by: 100.0 }};">
-  <div class="mb-sky"{% if live %} data-mb-sky data-moon="{{ 'mb-moon-surface.webp' | asset_url }}" data-cover="{{ section.settings.cover }}" data-wind="{{ section.settings.wind }}" data-light="{{ section.settings.light }}" data-moons="{{ section.settings.moons }}"{% endif %} aria-hidden="true">
+  <div class="mb-sky"{% if live %} data-mb-sky data-moon="{{ 'mb-moon-surface.webp' | asset_url }}" data-moon-height="{{ 'mb-moon-height.webp' | asset_url }}" data-cover="{{ section.settings.cover }}" data-wind="{{ section.settings.wind }}" data-light="{{ section.settings.light }}" data-moons="{{ section.settings.moons }}"{% endif %} aria-hidden="true">
     <picture class="mb-sky__poster">
       {%- if live -%}
         <source media="(max-aspect-ratio: 4/5)" srcset="{{ 'mb-sky-poster-mobile-540.webp' | asset_url }} 540w, {{ 'mb-sky-poster-mobile-828.webp' | asset_url }} 828w, {{ 'mb-sky-poster-mobile-1080.webp' | asset_url }} 1080w" sizes="100vw" width="1080" height="2261">
@@ -57,7 +57,6 @@
     </div>
   </div>
   {%- if live -%}
-    <button type="button" class="mb-sky__pause" data-mb-sky-pause hidden>Pause</button>
     <script type="module" src="{{ 'mb-sky.js' | asset_url }}"></script>
   {%- endif -%}
   <script type="module" src="{{ 'mb-mono3d.js' | asset_url }}"></script>

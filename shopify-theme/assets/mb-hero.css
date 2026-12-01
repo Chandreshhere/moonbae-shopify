@@ -1,7 +1,7 @@
 /* Home hero: the live moonlit sky (assets/mb-sky.js) behind the transparent
    3D chrome monogram. Layers, back to front: the poster, the live sky canvas
    (fades in over the poster), the light behind the mark (screen-blended, it
-   shows through the six moon openings), the mark, the caption, Pause. */
+   shows through the six moon openings), the mark, the caption. */
 .mb-panel--mono.mb-panel--celestial {
   --mark: min(60svh, 640px, 84vw);
   --mark-y: 48%;
@@ -83,46 +83,21 @@
   pointer-events: none;
 }
 
-/* Pause: small type like the phase labels, no box at rest. */
-.mb-sky__pause {
-  position: absolute;
-  z-index: 2;
-  left: var(--mb-pad);
-  bottom: 40px;
-  min-height: 44px;
-  padding: 0 8px;
-  color: var(--mb-bone);
-  font-size: 12px;
-  line-height: 1;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  opacity: .56;
-  text-shadow: 0 0 8px rgba(17, 17, 20, .6);
-  transition: opacity .3s var(--mb-ease);
-}
-.mb-sky__pause:hover,
-.mb-sky__pause:focus-visible { opacity: 1; }
-.mb-sky__pause:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
-.mb-sky__pause[hidden] { display: none; }
-
-/* paused, or not the slide on screen: the light holds still */
+/* reduced motion, or not the slide on screen: the light holds still */
 .mb-panel--celestial.is-still .mb-pmono__light,
 .mb-slide:not(.is-active) .mb-pmono__light { animation-play-state: paused; }
 
 @media (orientation: portrait) {
   .mb-panel--mono.mb-panel--celestial { --mark: min(50svh, 96vw); --mark-y: 47%; }
 }
-/* below 1100px the corner would meet the caption: Pause goes under it */
 @media (max-width: 1099px) {
   .mb-pmono__caption { bottom: 96px; }
-  .mb-sky__pause { left: 50%; bottom: 24px; transform: translateX(-50%); }
 }
 @media (max-height: 600px) and (orientation: landscape) {
   .mb-panel--mono.mb-panel--celestial { --mark: min(56svh, 320px); --mark-y: 44%; }
   .mb-pmono__caption { bottom: 56px; gap: 4px; }
   .mb-panel--celestial .mb-pmono__title { font-size: 20px; }
   .mb-panel--celestial .mb-pmono__text { display: none; }
-  .mb-sky__pause { left: 50%; bottom: 8px; transform: translateX(-50%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .mb-sky__canvas { transition: none; }
