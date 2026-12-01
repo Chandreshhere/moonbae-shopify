@@ -9,110 +9,175 @@
  */
 {
   "sections": {
-    "promo": {
-      "type": "mb-panel-promo",
+    "phase_01": {
+      "type": "mb-panel-phase",
       "settings": {
-        "left_text": "<p>Wearable<br>art</p>",
-        "right_text": "<p>Curated<br>by Moon</p>",
-        "ends_at": "",
-        "timer_label": "Access ends in",
-        "signup": "email",
-        "placeholder": "Enter your email",
-        "button": "Get early access",
-        "tag": "early-access",
-        "success": "You're on the list.",
-        "explore_label": "Scroll to explore",
-        "tone": "dark",
-        "shade": 45,
+        "phase": 1,
+        "kicker": "Phase 01 / The mask",
+        "title": "The self we invent",
+        "statement": "Everyone knows me. Nobody knows me.",
+        "body": "<p>We learn to become legible to others. The right smile. The right opinion. The right image. Somewhere between what we feel and what we perform, a version of ourselves takes shape.</p>",
+        "question": "What part of yourself did you create for someone else?",
+        "cta_label": "Explore the story",
+        "cta_link": "",
+        "cta2_label": "See related pieces",
+        "cta2_link": "",
+        "products": [
+          "dying-for-something-real-boxy-fit-hoodie",
+          "i-am-the-edge-case-oversized-tee",
+          "i-was-happy-oversized-tee",
+          "spit-the-truth-boxy-hoodie"
+        ],
+        "empty_label": "Coming into focus",
+        "shade": 55,
+        "align": "left",
+        "eager": true,
         "fallback": "moonbae-street-crew-desktop-20261122.jpg",
         "fallback_mobile": "moonbae-street-crew-mobile-20261122.jpg"
       }
     },
-    "campaign": {
-      "type": "mb-panel-media",
+    "phase_02": {
+      "type": "mb-panel-phase",
       "settings": {
-        "eyebrow": "Hoodies / tees / baby tees",
-        "title": "Wearable art, curated by Moon",
-        "link_label": "Discover",
-        "link": "/collections/all",
-        "text": "<p>Scroll to explore</p>",
-        "position": "bottom",
-        "tone": "dark",
-        "shade": 35,
+        "phase": 2,
+        "kicker": "Phase 02 / The idol",
+        "title": "Ego studies",
+        "statement": "I am my favourite illusion.",
+        "body": "<p>There is a version of ourselves that wants to be admired. It wants to be exceptional, unforgettable and impossible to ignore.</p>",
+        "question": "If nobody was watching, would it still matter?",
+        "cta_label": "Explore the story",
+        "cta_link": "",
+        "cta2_label": "See related pieces",
+        "cta2_link": "",
+        "products": [
+          "narcissist-boxy-fit-t-shirt",
+          "i-call-it-accuracy-baby-tee",
+          "ambitious-oversized-t-shirt",
+          "hustler-boxy-hoodie-black"
+        ],
+        "empty_label": "Coming into focus",
+        "shade": 55,
+        "align": "left",
+        "eager": false,
+        "fallback": "moonbae-hoodie-studio-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-hoodie-studio-mobile-20261122.jpg"
+      }
+    },
+    "phase_03": {
+      "type": "mb-panel-phase",
+      "settings": {
+        "phase": 3,
+        "kicker": "Phase 03 / The void",
+        "title": "The unseen",
+        "statement": "Seen by everyone. Known by none.",
+        "body": "<p>We can be surrounded and still feel absent. Visible to a crowd, invisible to the people who matter.</p>",
+        "question": "When was the last time someone saw more than your image?",
+        "cta_label": "Explore the story",
+        "cta_link": "",
+        "cta2_label": "See related pieces",
+        "cta2_link": "",
+        "products": [
+          "mind-over-noise-boxy-fit-oversize-tee",
+          "i-am-blue-baby-tee",
+          "nevermind-boxy-fit-oversized-t-shirt",
+          "eyes-of-life-boxy-hoodie"
+        ],
+        "empty_label": "Coming into focus",
+        "shade": 55,
+        "align": "left",
+        "eager": false,
+        "fallback": "moonbae-grocery-babytee-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-grocery-babytee-mobile-20261122.jpg"
+      }
+    },
+    "phase_04": {
+      "type": "mb-panel-phase",
+      "settings": {
+        "phase": 4,
+        "kicker": "Phase 04 / The afterimage",
+        "title": "Becoming",
+        "statement": "Nothing remains what it was.",
+        "body": "<p>Every version of ourselves leaves something behind. A habit. A belief. An image. A person we once needed to be.</p>",
+        "question": "Who are you still trying to outgrow?",
+        "cta_label": "Explore the story",
+        "cta_link": "",
+        "cta2_label": "See related pieces",
+        "cta2_link": "",
+        "products": [
+          "purple-rebirth-boxy-fit-t-shirt",
+          "butterfly-effect-baby-tee",
+          "what-goes-around-comes-around-waffle-knit-oversize-full-sleeve",
+          "above-boxy-fit-oversized-tee"
+        ],
+        "empty_label": "Coming into focus",
+        "shade": 55,
+        "align": "left",
         "eager": false,
         "fallback": "moonbae-roadside-tees-desktop-20261122.jpg",
         "fallback_mobile": "moonbae-roadside-tees-mobile-20261122.jpg"
       }
     },
-    "split": {
-      "type": "mb-panel-split",
+    "phase_05": {
+      "type": "mb-panel-phase",
       "settings": {
-        "tone": "dark",
-        "shade": 20
-      },
-      "blocks": {
-        "men": {
-          "type": "half",
-          "settings": {
-            "title": "Men",
-            "link_label": "Shop",
-            "link": "/collections/all?view=men",
-            "fallback": "moonbae-hoodie-studio-desktop-20261122.jpg",
-            "fallback_mobile": "moonbae-hoodie-studio-mobile-20261122.jpg"
-          }
-        },
-        "women": {
-          "type": "half",
-          "settings": {
-            "title": "Women",
-            "link_label": "Shop",
-            "link": "/collections/all?view=women",
-            "fallback": "moonbae-sofa-babytee-desktop-20261122.jpg",
-            "fallback_mobile": "moonbae-sofa-babytee-mobile-20261122.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "men",
-        "women"
-      ]
-    },
-    "category": {
-      "type": "mb-panel-media",
-      "settings": {
-        "eyebrow": "",
-        "title": "Baby tees",
-        "link_label": "Shop",
-        "link": "/collections/baby-tees",
-        "text": "<p>Fitted Y2K baby tees in 220 GSM cotton with a little stretch.</p>",
-        "position": "bottom",
-        "tone": "dark",
-        "shade": 40,
-        "fallback": "moonbae-grocery-babytee-desktop-20261122.jpg",
-        "fallback_mobile": "moonbae-grocery-babytee-mobile-20261122.jpg"
+        "phase": 5,
+        "kicker": "Phase 05 / The revolt",
+        "title": "Untamed",
+        "statement": "I was free until I asked permission.",
+        "body": "<p>We say we want freedom. Then we look for approval before taking it. We want to be ourselves, provided the world agrees with the result.</p>",
+        "question": "Whose approval did you confuse with permission?",
+        "cta_label": "Explore the story",
+        "cta_link": "",
+        "cta2_label": "See related pieces",
+        "cta2_link": "",
+        "products": [
+          "freedom-waffle-knit-oversize-full-sleeve",
+          "dogmatic-boxy-fit-hoodie",
+          "artist-baby-tee-red",
+          "rizz-baby-tee-white"
+        ],
+        "empty_label": "Coming into focus",
+        "shade": 55,
+        "align": "left",
+        "eager": false,
+        "fallback": "moonbae-sofa-babytee-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-sofa-babytee-mobile-20261122.jpg"
       }
     },
-    "about": {
-      "type": "mb-panel-media",
+    "phase_06": {
+      "type": "mb-panel-phase",
       "settings": {
-        "eyebrow": "Printed to order in India",
-        "title": "About Moonbae",
-        "link_label": "Discover",
-        "link": "/pages/about",
-        "text": "<p>Every design is picked and reworked by Moon.</p>",
-        "position": "bottom",
-        "tone": "dark",
-        "shade": 40,
+        "phase": 6,
+        "kicker": "Phase 06 / The release",
+        "title": "The last mirror",
+        "statement": "No audience required.",
+        "body": "<p>After the image, the ego, the loneliness, the change and the rebellion, another question remains: what happens when we stop trying to prove that we are somebody?</p>",
+        "question": "Who are you when nothing needs to be performed?",
+        "cta_label": "Explore the story",
+        "cta_link": "",
+        "cta2_label": "See related pieces",
+        "cta2_link": "",
+        "products": [
+          "know-thyself-boxy-fit-hoodie",
+          "tat-tvam-asi-boxy-fit-hoodie",
+          "stoicism-sleeve-print-boxy-hoodie",
+          "angel-eye-waffle-knit-oversize-full-sleeve"
+        ],
+        "empty_label": "Coming into focus",
+        "shade": 55,
+        "align": "left",
+        "eager": false,
         "fallback": "moonbae-hero-grocery-previous-desktop-20261122.jpg",
         "fallback_mobile": "moonbae-hero-grocery-previous-mobile-20261122.jpg"
       }
     }
   },
   "order": [
-    "promo",
-    "campaign",
-    "split",
-    "category",
-    "about"
+    "phase_01",
+    "phase_02",
+    "phase_03",
+    "phase_04",
+    "phase_05",
+    "phase_06"
   ]
 }

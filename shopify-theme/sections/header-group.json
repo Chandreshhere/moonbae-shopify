@@ -22,21 +22,21 @@
         "m1": {
           "type": "message",
           "settings": {
-            "text": "Free shipping over ₹1,599",
+            "text": "A different phase. The same self.",
             "link": ""
           }
         },
         "m2": {
           "type": "message",
           "settings": {
-            "text": "Printed to order in India",
-            "link": ""
+            "text": "Made to order in India. Explore the pieces.",
+            "link": "/collections/all"
           }
         },
         "m3": {
           "type": "message",
           "settings": {
-            "text": "Dispatched in 2–4 business days",
+            "text": "Free shipping on orders above ₹1,599.",
             "link": ""
           }
         }

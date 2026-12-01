@@ -159,9 +159,50 @@
       stack.appendChild(s);
     });
     stack._slides = sections;
+    buildPhaseNav();
     if (typeof stack._index !== 'number') stack._index = 0;
     goTo(Math.min(stack._index, sections.length - 1), true);
     if (!stack._wired) wireStack();
+  }
+
+  /* The six moons on the right: one per phase slide, drawn with that phase's
+     lunar opening from the monogram. Click a moon to go to its phase. */
+  function buildPhaseNav() {
+    var old = $('[data-mb-phases]');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    stack._phaseNav = null;
+    var items = [];
+    stack._slides.forEach(function (s, i) {
+      var panel = s.querySelector('[data-phase]');
+      if (panel) items.push({ index: i, panel: panel });
+    });
+    if (!items.length) return;
+    var nav = document.createElement('nav');
+    nav.className = 'mb-phases';
+    nav.setAttribute('data-mb-phases', '');
+    nav.setAttribute('aria-label', 'The Phases of Self');
+    items.forEach(function (it) {
+      var n = it.panel.getAttribute('data-phase');
+      var title = it.panel.getAttribute('data-phase-title') || '';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mb-phases__btn';
+      btn.setAttribute('data-index', it.index);
+      btn.setAttribute('aria-label', 'Phase ' + n + ': ' + title);
+      var label = document.createElement('span');
+      label.className = 'mb-phases__label';
+      label.textContent = ('0' + n).slice(-2) + ' — ' + title;
+      var moon = document.createElement('span');
+      moon.className = 'mb-phases__moon';
+      var tpl = it.panel.querySelector('template[data-mb-phase-moon]');
+      if (tpl) moon.innerHTML = tpl.innerHTML;
+      btn.appendChild(label);
+      btn.appendChild(moon);
+      btn.addEventListener('click', function () { goTo(it.index); });
+      nav.appendChild(btn);
+    });
+    document.body.appendChild(nav);
+    stack._phaseNav = nav;
   }
 
   function goTo(n, instant) {
@@ -180,7 +221,17 @@
     var panel = slides[n].querySelector('[data-mb-panel]');
     document.body.setAttribute('data-tone', panel ? (panel.getAttribute('data-tone') || 'dark') : 'light');
     var top = $('[data-mb-totop]');
-    if (top) top.classList.toggle('is-on', n > 0);
+    // on phase slides the moon column is the way back up, so the button waits for the footer
+    var onPhase = !!(stack._phaseNav && slides[n].querySelector('[data-phase]'));
+    if (top) top.classList.toggle('is-on', n > 0 && !onPhase);
+    if (stack._phaseNav) {
+      stack._phaseNav.classList.toggle('is-hidden', !onPhase);
+      $$('.mb-phases__btn', stack._phaseNav).forEach(function (b) {
+        var on = +b.getAttribute('data-index') === n;
+        b.classList.toggle('is-active', on);
+        if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
+    }
     // play only the visible video
     slides.forEach(function (s, i) { $$('video', s).forEach(function (v) { if (i === n) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); });
   }
@@ -215,18 +266,20 @@
       if (Math.abs(acc) >= 20) { step(acc > 0 ? 1 : -1); acc = 0; }
     }, { passive: false });
 
-    var y0 = null, t0 = 0;
-    window.addEventListener('touchstart', function (e) { if (openOverlay) return; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+    var y0 = null, x0 = 0, t0 = 0;
+    window.addEventListener('touchstart', function (e) { if (openOverlay) return; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now(); }, { passive: true });
     window.addEventListener('touchmove', function (e) {
       if (y0 === null || openOverlay) return;
-      var dy = y0 - e.touches[0].clientY;
+      var dy = y0 - e.touches[0].clientY, dx = x0 - e.touches[0].clientX;
+      // a sideways swipe on a product row scrolls the row, not the page
+      if (Math.abs(dx) > Math.abs(dy) && e.target.closest && e.target.closest('[data-mb-hscroll]')) return;
       if (!canScrollInside(e.target, dy > 0 ? 1 : -1)) e.preventDefault();
     }, { passive: false });
     window.addEventListener('touchend', function (e) {
       if (y0 === null || openOverlay) return;
-      var dy = y0 - e.changedTouches[0].clientY;
+      var dy = y0 - e.changedTouches[0].clientY, dx = x0 - e.changedTouches[0].clientX;
       var fast = Date.now() - t0 < 600;
-      if (Math.abs(dy) > (fast ? 40 : 90) && !canScrollInside(e.target, dy > 0 ? 1 : -1)) step(dy > 0 ? 1 : -1);
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > (fast ? 40 : 90) && !canScrollInside(e.target, dy > 0 ? 1 : -1)) step(dy > 0 ? 1 : -1);
       y0 = null;
     });
 
