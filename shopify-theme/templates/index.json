@@ -9,6 +9,13 @@
  */
 {
   "sections": {
+    "intro": {
+      "type": "mb-panel-mono",
+      "settings": {
+        "heading": "More than one phase.",
+        "text": "The person they see is not the whole story."
+      }
+    },
     "phase_01": {
       "type": "mb-panel-phase",
       "settings": {
@@ -138,6 +145,7 @@
     }
   },
   "order": [
+    "intro",
     "phase_01",
     "phase_02",
     "phase_03",

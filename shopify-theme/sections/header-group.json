@@ -53,7 +53,7 @@
         "logo_width": 176,
         "logo_width_mobile": 112,
         "transparent_home": true,
-        "mono_style": "chrome",
+        "mono_style": "flat",
         "mono_only": false,
         "mono_size": 38,
         "mono_size_mobile": 28

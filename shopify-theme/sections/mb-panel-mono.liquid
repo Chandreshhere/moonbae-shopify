@@ -1,0 +1,38 @@
+{%- comment -%}
+  Home intro slide: the 3D chrome monogram on Eclipse Black with one line
+  under it. Drag turns the mark (assets/mb-mono3d.js); the mouse wheel, arrow
+  keys elsewhere on the page, and vertical swipes move on to the phases. The
+  flat mark shows until the 3D one is ready, and stays if 3D is unavailable.
+  As the first slide its heading is the page's H1.
+{%- endcomment -%}
+{%- liquid
+  assign h = 'h2'
+  if template.name == 'index' and section.index == 1
+    assign h = 'h1'
+  endif
+-%}
+<section class="mb-panel mb-panel--mono" data-mb-panel data-tone="dark" aria-labelledby="mb-pmono-title-{{ section.id }}">
+  <div class="mb-pmono">
+    <div class="mb-mono__mark mb-mono__mark--3d mb-pmono__mark" data-mb-mono3d data-svg="{{ 'moonbae-mono-outline.svg' | asset_url }}">
+      {% render 'mb-monogram' %}
+      <canvas class="mb-mono__canvas" tabindex="0" aria-label="Moonbae chrome monogram. Drag or use the arrow keys to turn it."></canvas>
+    </div>
+    {%- if section.settings.heading != blank -%}
+      <{{ h }} class="mb-pmono__title" id="mb-pmono-title-{{ section.id }}">{{ section.settings.heading }}</{{ h }}>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}<p class="mb-pmono__text">{{ section.settings.text }}</p>{%- endif -%}
+  </div>
+  <script type="module" src="{{ 'mb-mono3d.js' | asset_url }}"></script>
+</section>
+
+{% schema %}
+{
+  "name": "3D monogram",
+  "class": "mb-panel-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "More than one phase." },
+    { "type": "text", "id": "text", "label": "Line under the heading", "default": "The person they see is not the whole story." }
+  ],
+  "presets": [{ "name": "3D monogram" }]
+}
+{% endschema %}

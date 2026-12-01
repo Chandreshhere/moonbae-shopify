@@ -146,13 +146,15 @@ async function start(box) {
   canvas.addEventListener('pointercancel', endDrag);
   canvas.addEventListener('keydown', (e) => {
     const kick = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
-    if (kick) { e.preventDefault(); settling = false; omega.x += kick[0] * 3; omega.y += kick[1] * 3; wake(); }
+    if (kick) { e.preventDefault(); e.stopPropagation(); settling = false; omega.x += kick[0] * 3; omega.y += kick[1] * 3; wake(); }
   });
 
   // render only while on screen and the tab is visible; at most 60 fps
   let onScreen = true, running = false, prev = 0, first = true;
+  const wrap = box.closest('.shopify-section');   // becomes a slide on the home page
+  const visible = () => onScreen && !document.hidden && (!wrap || !wrap.classList.contains('mb-slide') || wrap.classList.contains('is-active'));
   function tick(now) {
-    if (!onScreen || document.hidden) { running = false; return; }
+    if (!visible()) { running = false; return; }
     if (now - prev < 1000 / 61) { requestAnimationFrame(tick); return; }
     const dt = Math.min(0.05, (now - prev) / 1000 || 0.016); prev = now;
     if (!dragging) {
@@ -170,9 +172,10 @@ async function start(box) {
     if (reduceMotion && settling && !dragging && q.angleTo(baseQ(autoYaw)) < 1e-3) { running = false; return; }
     requestAnimationFrame(tick);
   }
-  function wake() { if (!running && onScreen && !document.hidden) { running = true; prev = performance.now(); requestAnimationFrame(tick); } }
+  function wake() { if (!running && visible()) { running = true; prev = performance.now(); requestAnimationFrame(tick); } }
   new IntersectionObserver((entries) => { onScreen = entries[0].isIntersecting; wake(); }).observe(box);
   document.addEventListener('visibilitychange', wake);
+  if (wrap) new MutationObserver(wake).observe(wrap, { attributes: true, attributeFilter: ['class'] });
   wake();
 }
 

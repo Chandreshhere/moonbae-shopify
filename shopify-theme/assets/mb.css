@@ -194,7 +194,7 @@ html.mb-lock, html.mb-lock body { overflow: hidden; }
   padding: 0 var(--mb-pad); text-align: center;
 }
 .mb-panel--center .mb-panel__content { bottom: auto; top: 50%; transform: translateY(-50%); }
-.mb-panel__title { font-size: clamp(36px, 5vw, 80px); font-weight: 700; line-height: .95; letter-spacing: -.035em; text-transform: uppercase; text-wrap: balance; }
+.mb-panel__title { font-size: 26px; font-weight: 400; line-height: 1.15; letter-spacing: -.03em; }
 .mb-panel__text { max-width: 520px; font-size: 18px; line-height: 1.5; }
 .mb-panel__text p { margin: 0; }
 .mb-panel__content .mb-link-line { margin-top: 4px; }
@@ -685,17 +685,11 @@ body:not(.mb-home) .mb-panel { height: calc(100svh - var(--mb-head-h)); }
 
 /* Home: one slide per phase, the number, name and question centred */
 .mb-panel--phase { background: var(--mb-eclipse); color: var(--mb-bone); }
-.mb-phase__shade {
-  position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(17, 17, 20, calc(var(--mb-shade, .45) + .15)) 0%, rgba(17, 17, 20, var(--mb-shade, .45)) 60%, rgba(17, 17, 20, calc(var(--mb-shade, .45) + .1)) 100%);
-}
-.mb-phase__copy {
-  position: absolute; z-index: 2; left: 50%; top: 64%; transform: translate(-50%, -50%);
-  width: max-content; max-width: calc(100% - 2 * var(--mb-pad)); display: grid; justify-items: center; gap: 16px; text-align: center;
-}
-.mb-phase__num { font-size: 14px; letter-spacing: .24em; color: var(--mb-silver); }
-.mb-phase__title { font-size: clamp(32px, 5.2vw, 96px); font-weight: 700; line-height: .92; letter-spacing: -.035em; text-transform: uppercase; color: var(--mb-bone); white-space: nowrap; }
-.mb-phase__question { font-size: clamp(18px, 1.6vw, 24px); line-height: 1.4; color: var(--mb-bone-80); text-wrap: balance; }
+.mb-phase__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(17, 17, 20, calc(var(--mb-shade, .45) + .15)) 0%, rgba(17, 17, 20, calc(var(--mb-shade, .45) * .35)) 45%, rgba(17, 17, 20, 0) 70%); }
+.mb-phase__copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 56px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 var(--mb-pad); text-align: center; }
+.mb-phase__num { font-size: 12px; letter-spacing: .2em; color: var(--mb-silver); }
+.mb-phase__title { font-size: 26px; font-weight: 400; line-height: 1.15; letter-spacing: -.03em; color: var(--mb-bone); white-space: nowrap; }
+.mb-phase__question { font-size: 16px; line-height: 1.5; color: var(--mb-bone-80); }
 
 .mb-phase__shop { position: absolute; z-index: 2; left: 50%; bottom: 40px; transform: translateX(-50%); max-width: calc(100% - 2 * var(--mb-pad)); }
 .mb-phase__products { display: flex; gap: 8px; }
@@ -783,7 +777,8 @@ body:not(.mb-home) .mb-panel { height: calc(100svh - var(--mb-head-h)); }
 .mb-pindex__foot .mb-link-line { color: var(--mb-bone); }
 
 /* The monogram */
-.mb-mono { background: var(--mb-eclipse); color: var(--mb-bone); }
+.mb-mono { background: var(--mb-oxblood); color: var(--mb-bone); }
+.mb-mono__hero { background: radial-gradient(ellipse 55% 50% at 50% 38%, #a3293f 0%, var(--mb-oxblood) 55%, #6c1927 100%); }
 .mb-mono__hero { display: grid; justify-items: center; align-content: center; gap: 16px; min-height: calc(100svh - var(--mb-head-h)); padding: 80px var(--mb-pad); text-align: center; }
 .mb-mono__mark { width: min(44svh, 420px, 70vw); margin-bottom: 32px; }
 .mb-monogram { display: block; width: 100%; height: auto; }
@@ -820,9 +815,9 @@ body:not(.mb-home) .mb-panel { height: calc(100svh - var(--mb-head-h)); }
 .mb-404__text { max-width: 40ch; font-size: 17px; line-height: 1.5; color: var(--mb-grey); }
 
 @media (max-width: 989px) {
-  .mb-phase__copy { left: var(--mb-pad); right: 56px; width: auto; max-width: none; top: 64%; transform: translateY(-50%); gap: 12px; }
-  .mb-phase__title { font-size: 7.4vw; }
-  .mb-phase__question { font-size: 17px; }
+  .mb-phase__copy { bottom: 96px; gap: 8px; }
+  .mb-phase__title { font-size: 26px; }
+  .mb-phase__question { font-size: 16px; }
   .mb-phase__shop { left: 0; right: 0; bottom: calc(24px + env(safe-area-inset-bottom)); transform: none; max-width: none; padding-left: var(--mb-pad); overflow-x: auto; scrollbar-width: none; }
   .mb-phase__shop::-webkit-scrollbar { display: none; }
   .mb-phase__products { padding-right: var(--mb-pad); }
@@ -864,9 +859,17 @@ body:not(.mb-home) .mb-panel { height: calc(100svh - var(--mb-head-h)); }
 .mb-mono__mark--3d.is-dragging .mb-mono__canvas { cursor: grabbing; }
 .mb-mono__mark--3d.is-3d .mb-mono__canvas { opacity: 1; }
 .mb-mono__mark--3d.is-3d .mb-monogram { opacity: 0; }
-.mb-mono__hint { position: absolute; left: 0; right: 0; bottom: -8px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--mb-ash); opacity: 0; transition: opacity .6s var(--mb-ease); pointer-events: none; }
-.mb-mono__mark--3d.is-3d .mb-mono__hint { opacity: 1; }
-.mb-mono__mark--3d.is-touched .mb-mono__hint { opacity: 0; }
 @media (max-width: 989px) {
   .mb-mono__canvas { touch-action: pan-y; }
 }
+
+/* Home intro slide: the 3D chrome monogram */
+.mb-panel--mono { display: grid; place-items: center; background: radial-gradient(ellipse 60% 55% at 50% 42%, #a3293f 0%, var(--mb-oxblood) 50%, #6c1927 100%); color: var(--mb-bone); }
+.mb-pmono { display: grid; justify-items: center; gap: 16px; padding: calc(var(--mb-ann-h) + var(--mb-head-h)) var(--mb-pad) 24px; text-align: center; }
+.mb-pmono__mark { width: min(48svh, 460px, 78vw); margin-bottom: 32px; }
+.mb-pmono__title { font-size: 26px; font-weight: 400; line-height: 1.15; letter-spacing: -.03em; }
+.mb-pmono__text { font-size: 16px; line-height: 1.5; color: var(--mb-bone-80); }
+@media (max-width: 989px) {
+  .mb-pmono__title { font-size: 26px; }
+}
+
