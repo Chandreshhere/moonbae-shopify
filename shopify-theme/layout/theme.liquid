@@ -125,7 +125,9 @@
         {{ page_title }}
         {%- if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags | join: ', ' }}{% endif -%}
         {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
-        {%- unless page_title contains site_name %} &ndash; {{ site_name }}{% endunless -%}
+        {%- assign pt_down = page_title | downcase -%}
+        {%- assign sn_down = site_name | downcase -%}
+        {%- unless pt_down contains sn_down %} &ndash; {{ site_name }}{% endunless -%}
       {%- endif -%}
     {%- endcapture -%}
     {%- comment -%}
