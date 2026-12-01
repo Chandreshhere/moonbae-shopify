@@ -94,6 +94,12 @@ summary::-webkit-details-marker { display: none; }
 .mb-header__logo.is-mono-only .mb-header__mono { height: calc(var(--mb-mono-h) + 6px); }
 
 .mb-nav__list { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.mb-header .mb-nav__link { white-space: nowrap; }
+/* small laptops and iPad landscape: five items beside the logo only fit tighter */
+@media (min-width: 990px) and (max-width: 1199px) {
+  .mb-header .mb-nav__list { gap: 12px; }
+  .mb-header .mb-nav__link { font-size: 11px; letter-spacing: .06em; }
+}
 .mb-nav__link {
   position: relative; display: flex; align-items: center; height: var(--mb-head-h);
   font-size: 12px; letter-spacing: .1em; text-transform: uppercase;

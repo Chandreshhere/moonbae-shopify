@@ -1,0 +1,165 @@
+/* Home hero: celestial backgrounds behind the transparent 3D chrome monogram.
+   Layers, back to front: background images (drift + pointer parallax), the
+   light behind the mark (screen-blended, shows through the six moon openings),
+   the mark, the caption, the background controls. */
+.mb-panel--mono.mb-panel--celestial {
+  --mark: min(43svh, 420px, 65vw);
+  --mark-y: 52%;
+  isolation: isolate;
+  background: var(--mb-eclipse);
+}
+/* Focus on a low hero button must not scroll the transformed slide stack. */
+.mb-stack:has(.mb-panel--celestial) { overflow: clip; }
+
+.mb-hero-environment,
+.mb-hero-environment__scenes,
+.mb-hero-environment__scene,
+.mb-hero-environment__scene picture,
+.mb-hero-environment__scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mb-hero-environment { display: block; z-index: -1; }
+.mb-hero-environment__scenes {
+  /* --mb-px / --mb-py: pointer position, -1 to 1 (assets/mb-hero.js) */
+  transform: translate3d(calc(var(--mb-px, 0) * -16px), calc(var(--mb-py, 0) * -10px), 0) scale(1.04);
+  will-change: transform;
+}
+.mb-hero-environment__scene { opacity: 0; overflow: hidden; transition: opacity 1.2s var(--mb-ease); }
+.mb-hero-environment__scene.is-active { opacity: 1; }
+.mb-hero-environment__scene img {
+  display: block;
+  object-fit: cover;
+  object-position: 50% 45%;
+  animation: mb-hero-drift 48s ease-in-out infinite alternate;
+}
+/* the clouds breathe: a slow push in and sideways drift */
+@keyframes mb-hero-drift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
+}
+.mb-hero-environment__scenes::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(17, 17, 20, .19) 0%, rgba(17, 17, 20, 0) 28%, rgba(17, 17, 20, 0) 60%, rgba(17, 17, 20, .7) 100%);
+}
+
+.mb-panel--celestial .mb-pmono {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  pointer-events: none;
+}
+.mb-panel--celestial .mb-pmono__mark,
+.mb-pmono__light {
+  position: absolute;
+  top: var(--mark-y);
+  left: 50%;
+  width: var(--mark);
+  aspect-ratio: 1;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+.mb-panel--celestial .mb-pmono__mark { color: var(--mb-bone); pointer-events: auto; }
+/* The light inside the mark. The six openings sit in the centre bar, 30% to
+   71% of the canvas height and about 6% of its width; the narrow core lights
+   them, the wide halo backlights the chrome. */
+.mb-pmono__light {
+  mix-blend-mode: screen;
+  opacity: var(--mb-light-strength, .7);
+  background:
+    radial-gradient(ellipse 6% 25% at 50% 50.5%, rgba(255, 250, 240, 1) 0%, rgba(246, 238, 224, .75) 45%, rgba(239, 234, 226, 0) 100%),
+    radial-gradient(ellipse 16% 36% at 50% 50.5%, rgba(239, 234, 226, .38) 0%, rgba(239, 234, 226, 0) 100%),
+    radial-gradient(circle at 50% 50%, rgba(239, 234, 226, .12) 0%, rgba(239, 234, 226, 0) 62%);
+  animation: mb-hero-glow 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes mb-hero-glow {
+  from { filter: brightness(.82); }
+  to { filter: brightness(1.08); }
+}
+
+.mb-pmono__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 var(--mb-pad);
+  text-align: center;
+  text-shadow: 0 2px 16px rgba(17, 17, 20, .8);
+}
+.mb-panel--celestial .mb-pmono__text { max-width: 34rem; }
+
+/* Background picker: small type like the phase labels, no boxes at rest. */
+.mb-hero-environment__controls {
+  position: absolute;
+  z-index: 2;
+  left: var(--mb-pad);
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mb-hero-environment__button {
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--mb-bone);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .56;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 8px;
+  text-shadow: 0 0 8px rgba(17, 17, 20, .6);
+  transition: opacity .3s var(--mb-ease), text-decoration-color .3s var(--mb-ease);
+}
+.mb-hero-environment__button:hover { opacity: 1; }
+.mb-hero-environment__button[aria-pressed="true"] { opacity: 1; text-decoration-color: currentColor; }
+.mb-hero-environment__button:focus-visible { opacity: 1; outline: 1px solid currentColor; outline-offset: 2px; }
+.mb-hero-environment__pause { margin-left: 8px; }
+.mb-hero-environment__pause[hidden] { display: none; }
+
+/* paused, or not the slide on screen: everything holds still */
+.mb-panel--celestial.is-still .mb-hero-environment__scene img,
+.mb-panel--celestial.is-still .mb-pmono__light,
+.mb-slide:not(.is-active) .mb-hero-environment__scene img,
+.mb-slide:not(.is-active) .mb-pmono__light { animation-play-state: paused; }
+
+@media (orientation: portrait) {
+  .mb-panel--mono.mb-panel--celestial { --mark: min(40svh, 400px, 78vw); --mark-y: 48%; }
+  .mb-hero-environment__scene img { object-position: 50% 50%; }
+}
+/* below 1100px the corner would meet the caption: controls go under it */
+@media (max-width: 1099px) {
+  .mb-pmono__caption { bottom: 96px; }
+  .mb-hero-environment__controls { left: 0; right: 0; bottom: 24px; justify-content: center; gap: 0; }
+  .mb-hero-environment__pause { margin-left: 0; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .mb-panel--mono.mb-panel--celestial { --mark: min(46svh, 300px); --mark-y: 44%; }
+  .mb-pmono__caption { bottom: 56px; gap: 4px; }
+  .mb-panel--celestial .mb-pmono__title { font-size: 20px; }
+  .mb-panel--celestial .mb-pmono__text { display: none; }
+  .mb-hero-environment__controls { left: 0; right: 0; bottom: 8px; justify-content: center; gap: 0; }
+}
+@media (min-aspect-ratio: 24/9) {
+  .mb-hero-environment__scene img { object-fit: contain; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mb-hero-environment__scene { transition: none; }
+  .mb-hero-environment__scenes { transform: none; }
+  .mb-hero-environment__scene img,
+  .mb-pmono__light { animation: none; }
+}

@@ -1,6 +1,7 @@
-/* The 3D chrome monogram on the monogram page.
+/* The 3D chrome monogram: the home hero and the monogram page.
    Built in the browser from the traced outline (moonbae-mono-outline.svg):
-   extruded with a bevelled edge, mirror chrome lit by a horizon studio.
+   extruded with a bevelled edge, mirror chrome lit by a horizon studio, or in
+   the home hero by the background that is showing (see the end of start()).
    The flat SVG stays on screen until the first 3D frame is drawn, and stays
    for good if WebGL or the 3D engine is unavailable.
 
@@ -55,14 +56,18 @@ async function start(box) {
         gl_FragColor = vec4(mix(ground, sky, smoothstep(-0.015, 0.015, y)), 1.0);
       }`
   })));
-  const strip = (w, h, x, y, z, k) => {
+  const strip = (to, w, h, x, y, z, k) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide }));
-    m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m);
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); to.add(m);
   };
-  strip(0.5, 9, -6, 1, 3, 2.4);   // left edge light
-  strip(0.4, 9, 6, 0.5, -2, 1.8); // right rim
-  strip(8, 0.35, 0, 6, -1, 1.4);  // thin overhead line
-  scene.environment = pmrem.fromScene(studio, 0.02).texture;
+  const strips = (to, k) => {
+    strip(to, 0.5, 9, -6, 1, 3, 2.4 * k);   // left edge light
+    strip(to, 0.4, 9, 6, 0.5, -2, 1.8 * k); // right rim
+    strip(to, 8, 0.35, 0, 6, -1, 1.4 * k);  // thin overhead line
+  };
+  strips(studio, 1);
+  const studioEnv = pmrem.fromScene(studio, 0.02).texture;
+  scene.environment = studioEnv;
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
   camera.position.set(0, 0, 4.6);
 
@@ -100,6 +105,8 @@ async function start(box) {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
+    // Resizing clears the canvas even when reduced motion has stopped the loop.
+    requestAnimationFrame(wake);
   };
   new ResizeObserver(resize).observe(canvas);
   resize();
@@ -150,9 +157,9 @@ async function start(box) {
   });
 
   // render only while on screen and the tab is visible; at most 60 fps
-  let onScreen = true, running = false, prev = 0, first = true;
+  let onScreen = true, running = false, prev = 0, first = true, hold = false;
   const wrap = box.closest('.shopify-section');   // becomes a slide on the home page
-  const visible = () => onScreen && !document.hidden && (!wrap || !wrap.classList.contains('mb-slide') || wrap.classList.contains('is-active'));
+  const visible = () => !hold && onScreen && !document.hidden && (!wrap || !wrap.classList.contains('mb-slide') || wrap.classList.contains('is-active'));
   function tick(now) {
     if (!visible()) { running = false; return; }
     if (now - prev < 1000 / 61) { requestAnimationFrame(tick); return; }
@@ -176,6 +183,62 @@ async function start(box) {
   new IntersectionObserver((entries) => { onScreen = entries[0].isIntersecting; wake(); }).observe(box);
   document.addEventListener('visibilitychange', wake);
   if (wrap) new MutationObserver(wake).observe(wrap, { attributes: true, attributeFilter: ['class'] });
+
+  // In the home hero the chrome reflects the background that is showing, the
+  // way the meadow scene lit it with its own sky. The picture is wrapped round
+  // the mark: as seen behind it, and mirrored on the viewer's side, so the
+  // flat faces catch its central light and the edges pick up clouds and moons.
+  const hero = box.closest('.mb-panel')?.querySelector('mb-hero-environment');
+  if (hero) {
+    const envs = new Map();
+    let want = '', swap = 0, applied = false;
+    hold = true;   // the flat mark stays until the scene's own light is ready (or 2.5 s)
+    const release = () => { if (hold) { hold = false; wake(); } };
+    setTimeout(release, 2500);
+    const build = (src) => new THREE.TextureLoader().loadAsync(src).then((tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const set = new THREE.Scene();
+      const geo = new THREE.SphereGeometry(20, 64, 32);
+      const mat = new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false, uniforms: { map: { value: tex } },
+        vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        // a dim horizon studio, tinted with the picture's overall colour, keeps
+        // the bright-and-dark banding that makes chrome read as chrome; the
+        // picture itself lies on top of it
+        fragmentShader: `uniform sampler2D map; varying vec3 vP;
+          void main(){
+            vec3 d = normalize(vP);
+            vec2 uv = vec2(0.5 + atan(d.x, abs(d.z) + 1e-4) / 3.14159265, 0.5 + asin(clamp(d.y, -1.0, 1.0)) / 3.14159265);
+            vec3 img = texture2D(map, uv).rgb;
+            vec3 tint = texture2D(map, vec2(0.5), 12.0).rgb;
+            tint = mix(vec3(1.0), tint / max(max(tint.r, max(tint.g, tint.b)), 1e-3), 0.6);
+            vec3 ground = mix(vec3(0.03), vec3(0.004), clamp(-d.y * 2.5, 0.0, 1.0));
+            vec3 sky = mix(vec3(0.46), vec3(0.08), smoothstep(0.02, 0.85, d.y));
+            vec3 studio = mix(ground, sky, smoothstep(-0.02, 0.02, d.y)) * tint;
+            gl_FragColor = vec4(studio + img * mix(2.6, 1.8, smoothstep(-0.3, 0.5, d.z)), 1.0);
+          }`
+      });
+      set.add(new THREE.Mesh(geo, mat));
+      strips(set, 0.55);
+      const rt = pmrem.fromScene(set, 0.015);
+      tex.dispose(); geo.dispose(); mat.dispose();
+      return rt.texture;
+    }).catch(() => null);
+    const use = (src) => {
+      if (!src || src === want) return;
+      want = src;
+      if (!envs.has(src)) envs.set(src, build(src));
+      envs.get(src).then((t) => {
+        if (want !== src) return;
+        clearTimeout(swap);
+        // later changes land halfway through the background cross-fade
+        swap = setTimeout(() => { scene.environment = t || studioEnv; release(); wake(); }, applied ? 500 : 0);
+        applied = true;
+      });
+    };
+    hero.addEventListener('mb:environment', (e) => use(e.detail && e.detail.env));
+    use(hero.querySelector('[data-hero-scene].is-active')?.dataset.env);
+  }
   wake();
 }
 
