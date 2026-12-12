@@ -30,12 +30,14 @@
         "empty_link_label": "Explore all pieces",
         "empty_link": "/collections/all",
         "shade": 50,
-        "fallback": "moonbae-street-crew-desktop-20261122.jpg",
-        "fallback_mobile": "moonbae-street-crew-mobile-20261122.jpg",
+        "fallback": "moonbae-self-we-invent-chains-desktop-20261212.jpg",
+        "fallback_mobile": "moonbae-self-we-invent-chains-mobile-20261212.jpg",
         "prev_label": "Previous phase",
         "next_label": "Next phase",
         "all_label": "Return to all six phases",
-        "all_link": "/pages/the-phases-of-self"
+        "all_link": "/pages/the-phases-of-self",
+        "image": "",
+        "image_mobile": ""
       }
     }
   },
