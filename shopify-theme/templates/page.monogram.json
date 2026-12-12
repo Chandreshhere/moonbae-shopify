@@ -1,0 +1,72 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mb-monogram-story",
+      "settings": {
+        "kicker": "The monogram",
+        "heading": "The interlaced self.",
+        "lead": "One M. Six phases. One self.",
+        "text": "<p>Our monogram is not a picture of perfection. It is a picture of complexity.</p><p>At the centre of MOONBAE is an interlaced M: a mark shaped by overlap, contradiction and change. Six lunar openings sit within it, because every visible version leaves something unseen.</p>",
+        "closing": "The self is whole, even when only parts of it are visible.",
+        "cta_label": "Discover the phases",
+        "cta_link": "/pages/the-phases-of-self"
+      },
+      "blocks": {
+        "part_1": {
+          "type": "part",
+          "settings": {
+            "title": "The M",
+            "text": "<p>The custom gothic-inspired M stands for MOONBAE and the identity we present. Bold in structure, it gives the mark confidence before its details reveal a less straightforward story.</p>"
+          }
+        },
+        "part_2": {
+          "type": "part",
+          "settings": {
+            "title": "The interwoven orbit",
+            "text": "<p>The outer form loops, overlaps and passes in front of and behind the letter. We use it to symbolize the different versions of ourselves (public, private, aspirational and abandoned) that continually shape one another.</p>"
+          }
+        },
+        "part_3": {
+          "type": "part",
+          "settings": {
+            "title": "The six openings",
+            "text": "<p>Six stylized lunar spaces run through the centre. They represent six chapters of the self, from the identity we invent to the realization that our worth does not depend on an audience.</p>"
+          }
+        },
+        "part_4": {
+          "type": "part",
+          "settings": {
+            "title": "The negative space",
+            "text": "<p>Much of what makes the mark recognizable is what is missing. The cutouts reflect the truths we do not always say aloud: the insecurity behind confidence, the longing behind independence, the fear beneath the need to be extraordinary.</p>"
+          }
+        },
+        "part_5": {
+          "type": "part",
+          "settings": {
+            "title": "The terminals",
+            "text": "<p>The strong, pointed ends create a feeling of defiance and intent. The balanced structure around them prevents that attitude from becoming mere aggression.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "part_1",
+        "part_2",
+        "part_3",
+        "part_4",
+        "part_5"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

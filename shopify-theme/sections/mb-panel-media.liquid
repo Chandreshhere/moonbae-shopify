@@ -1,0 +1,57 @@
+{%- comment -%}
+  Full-screen photo panel: small eyebrow, title, an underlined link and a line
+  of text, set over the photo. On the home page the panels stack into one
+  vertical slider (assets/mb.js); anywhere else each is one screen tall.
+{%- endcomment -%}
+<section class="mb-panel mb-panel--media mb-panel--{{ section.settings.position }}" data-mb-panel data-tone="{{ section.settings.tone }}" style="--mb-shade: {{ section.settings.shade | divided_by: 100.0 }};">
+  {%- if section.settings.video != blank -%}
+    <video class="mb-panel__media" autoplay muted loop playsinline preload="metadata"{% if section.settings.image != blank %} poster="{{ section.settings.image | image_url: width: 1920 }}"{% endif %}>
+      {%- for source in section.settings.video.sources -%}
+        {%- if source.format == 'mp4' -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endif -%}
+      {%- endfor -%}
+    </video>
+  {%- else -%}
+    {% render 'mb-media', desktop: section.settings.image, mobile: section.settings.image_mobile, fb_desktop: section.settings.fallback, fb_mobile: section.settings.fallback_mobile, alt: section.settings.title, eager: section.settings.eager, class: 'mb-panel__media' %}
+  {%- endif -%}
+  <div class="mb-panel__shade" aria-hidden="true"></div>
+  <div class="mb-panel__content">
+    {%- if section.settings.eyebrow != blank -%}<p class="mb-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    {%- if section.settings.title != blank -%}
+      {%- if template.name != 'index' and section.index == 1 -%}<h1 class="mb-panel__title">{{ section.settings.title }}</h1>{%- else -%}<h2 class="mb-panel__title">{{ section.settings.title }}</h2>{%- endif -%}
+    {%- endif -%}
+    {%- if section.settings.link_label != blank -%}
+      <a class="mb-link-line" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label }}</a>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}<div class="mb-panel__text">{{ section.settings.text }}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Full-screen photo",
+  "class": "mb-panel-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Photo on phones", "info": "Portrait crop. Uses the main photo when empty." },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop instead of the photo. The photo becomes its poster frame." },
+    { "type": "text", "id": "eyebrow", "label": "Small line above the title" },
+    { "type": "text", "id": "title", "label": "Title", "default": "New season" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Discover" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "richtext", "id": "text", "label": "Text under the link" },
+    { "type": "select", "id": "position", "label": "Text position", "default": "bottom", "options": [
+      { "value": "bottom", "label": "Bottom" },
+      { "value": "center", "label": "Middle" }
+    ] },
+    { "type": "select", "id": "tone", "label": "Header colour over this photo", "default": "dark", "options": [
+      { "value": "dark", "label": "White (dark photo)" },
+      { "value": "light", "label": "Black (light photo)" }
+    ] },
+    { "type": "range", "id": "shade", "label": "Shade behind the text", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 35 },
+    { "type": "checkbox", "id": "eager", "label": "Load first (use on the top panel only)", "default": false },
+    { "type": "text", "id": "fallback", "label": "Bundled photo (desktop)", "info": "Theme file shown until a photo is picked." },
+    { "type": "text", "id": "fallback_mobile", "label": "Bundled photo (phone)" }
+  ],
+  "presets": [{ "name": "Full-screen photo" }]
+}
+{% endschema %}

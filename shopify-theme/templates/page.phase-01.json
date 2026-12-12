@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mb-phase-chapter",
+      "settings": {
+        "phase": 1,
+        "kicker": "Phase 01 / The mask",
+        "title": "The Self We Invent",
+        "truth": "Everyone knows me. Nobody knows me.",
+        "story": "<p>We learn to become legible to others. The right smile. The right opinion. The right image. Somewhere between what we feel and what we perform, a version of ourselves takes shape.</p><p>Not every performance is a lie. Sometimes it protects us. Sometimes it helps us belong. But when the performance becomes automatic, we can forget which parts we chose and which parts were chosen for us.</p><p>This chapter studies the identities we manufacture, the approval we seek, and the difference between being recognized and being understood.</p>",
+        "question_label": "The question",
+        "question": "What part of yourself did you create for someone else?",
+        "pieces_heading": "Phase 01 pieces",
+        "products": [
+          "dying-for-something-real-boxy-fit-hoodie",
+          "i-am-the-edge-case-oversized-tee",
+          "i-was-happy-oversized-tee",
+          "spit-the-truth-boxy-hoodie"
+        ],
+        "empty_text": "Nothing in this phase yet.",
+        "empty_link_label": "Explore all pieces",
+        "empty_link": "/collections/all",
+        "shade": 50,
+        "fallback": "moonbae-street-crew-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-street-crew-mobile-20261122.jpg",
+        "prev_label": "Previous phase",
+        "next_label": "Next phase",
+        "all_label": "Return to all six phases",
+        "all_link": "/pages/the-phases-of-self"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

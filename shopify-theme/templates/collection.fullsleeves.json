@@ -1,0 +1,72 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mb-main-collection",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "T-shirts",
+            "link": "/collections/t-shirts"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Hoodies",
+            "link": "/collections/hoodies"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Baby tees",
+            "link": "/collections/baby-tees"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Full sleeves",
+            "link": "/collections/full-sleeves"
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "New in",
+            "link": "/collections/all?sort_by=created-descending"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5"
+      ],
+      "settings": {
+        "category": "all",
+        "title_override": "Full sleeves",
+        "intro_text": "",
+        "show_intro": true,
+        "per_page": 24,
+        "headline": "Another layer of self.",
+        "lead": "A space for bigger compositions, longer stories and the details that reveal themselves slowly."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

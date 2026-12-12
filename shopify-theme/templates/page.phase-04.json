@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mb-phase-chapter",
+      "settings": {
+        "phase": 4,
+        "kicker": "Phase 04 / The afterimage",
+        "title": "Becoming",
+        "truth": "Nothing remains what it was.",
+        "story": "<p>Every version of ourselves leaves something behind. A habit. A belief. An image. A person we once needed to be.</p><p>Change is rarely clean. We grow out of identities before we understand what replaces them. Sometimes the person we are becoming appears only as an afterimage of the person we were.</p><p>This chapter explores motion, uncertainty, reinvention and the unfinished process of self-knowledge.</p>",
+        "question_label": "The question",
+        "question": "Who are you still trying to outgrow?",
+        "pieces_heading": "Phase 04 pieces",
+        "products": [
+          "purple-rebirth-boxy-fit-t-shirt",
+          "butterfly-effect-baby-tee",
+          "what-goes-around-comes-around-waffle-knit-oversize-full-sleeve",
+          "above-boxy-fit-oversized-tee"
+        ],
+        "empty_text": "Nothing in this phase yet.",
+        "empty_link_label": "Explore all pieces",
+        "empty_link": "/collections/all",
+        "shade": 50,
+        "fallback": "moonbae-roadside-tees-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-roadside-tees-mobile-20261122.jpg",
+        "prev_label": "Previous phase",
+        "next_label": "Next phase",
+        "all_label": "Return to all six phases",
+        "all_link": "/pages/the-phases-of-self"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

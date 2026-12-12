@@ -1,0 +1,92 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mb-phase-index",
+      "settings": {
+        "kicker": "Moonbae",
+        "heading": "The Phases of Self.",
+        "lead": "Six chapters. Six confrontations. One human experience.",
+        "text": "<p>We make identities. We defend them. We disappear inside them. We change. We resist. And sometimes we stop needing the world to tell us who we are.</p>",
+        "note": "<p>A chapter is an artistic lens, not a status level. You do not need to follow the phases in order, own each collection or become a different kind of person to belong here.</p>",
+        "cta_label": "Begin with Phase 01",
+        "cta_link": "/pages/the-self-we-invent"
+      },
+      "blocks": {
+        "phase_01": {
+          "type": "phase",
+          "settings": {
+            "phase": 1,
+            "title": "The Self We Invent",
+            "question": "Who am I pretending to be?",
+            "link": "/pages/the-self-we-invent"
+          }
+        },
+        "phase_02": {
+          "type": "phase",
+          "settings": {
+            "phase": 2,
+            "title": "Ego Studies",
+            "question": "Why do I need to feel extraordinary?",
+            "link": "/pages/ego-studies"
+          }
+        },
+        "phase_03": {
+          "type": "phase",
+          "settings": {
+            "phase": 3,
+            "title": "The Unseen",
+            "question": "Who am I when nobody notices me?",
+            "link": "/pages/the-unseen"
+          }
+        },
+        "phase_04": {
+          "type": "phase",
+          "settings": {
+            "phase": 4,
+            "title": "Becoming",
+            "question": "What must change for me to become someone new?",
+            "link": "/pages/becoming"
+          }
+        },
+        "phase_05": {
+          "type": "phase",
+          "settings": {
+            "phase": 5,
+            "title": "Untamed",
+            "question": "What controls me, and what would freedom cost?",
+            "link": "/pages/untamed"
+          }
+        },
+        "phase_06": {
+          "type": "phase",
+          "settings": {
+            "phase": 6,
+            "title": "The Last Mirror",
+            "question": "Who am I without an audience?",
+            "link": "/pages/the-last-mirror"
+          }
+        }
+      },
+      "block_order": [
+        "phase_01",
+        "phase_02",
+        "phase_03",
+        "phase_04",
+        "phase_05",
+        "phase_06"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

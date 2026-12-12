@@ -1,0 +1,139 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mb-faq",
+      "settings": {
+        "heading": "FAQ",
+        "intro": "<p>Orders, sizing, shipping and the Phases of Self. Can’t find your answer? <a href=\"/pages/contact\">Say what you need to say</a>.</p>"
+      },
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "What is Moonbae?",
+            "answer": "<p>MOONBAE is a conceptual clothing label exploring identity, ego, contradiction and the different phases of being human through graphic apparel.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "What does “The Phases of Self” mean?",
+            "answer": "<p>It is our six-part creative universe: The Self We Invent, Ego Studies, The Unseen, Becoming, Untamed and The Last Mirror. Each chapter explores a different question about the self. <a href=\"/pages/the-phases-of-self\">See all six phases</a>.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Are all six phases already available to buy?",
+            "answer": "<p>Not necessarily. A phase may exist first as a story, then become a collection. Only products shown as available can be purchased.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Are your products made to order?",
+            "answer": "<p>Many of our pieces are printed in India after you place an order. Check the product page for the item you choose.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "How long does dispatch take?",
+            "answer": "<p>Our current estimate is 2–4 business days for dispatch. It is an estimate, so contact us before you order if timing matters.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "When should my order arrive?",
+            "answer": "<p>Our current estimate for delivery in India is 5–11 business days. Actual delivery can vary by destination and courier conditions.</p>"
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer free shipping?",
+            "answer": "<p>Yes, on orders above ₹1,599. Any shipping charge is shown at checkout before you pay.</p>"
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose the right size?",
+            "answer": "<p>Use the size chart on the product page and compare it with a piece you already own. Measurements matter more than the letter on a size tag. Our <a href=\"/pages/size-guide\">size guide</a> shows how to measure.</p>"
+          }
+        },
+        "q_9": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel an order?",
+            "answer": "<p>Contact us as soon as possible with your order number. Whether a change or cancellation is possible depends on the item’s production status and our cancellation policy.</p>"
+          }
+        },
+        "q_10": {
+          "type": "question",
+          "settings": {
+            "question": "What if I receive the wrong or a damaged item?",
+            "answer": "<p>Contact us with your order number and clear photos of the item and packaging. Wrong, damaged or misprinted items may be replaced or refunded; our <a href=\"/policies/refund-policy\">refund policy</a> sets out the process.</p>"
+          }
+        },
+        "q_11": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return a garment because I changed my mind?",
+            "answer": "<p>Please read our <a href=\"/policies/refund-policy\">refund policy</a> for eligibility, timelines and exclusions before ordering.</p>"
+          }
+        },
+        "q_12": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>When tracking is available, we’ll send it to the contact details given at checkout. You can also <a href=\"/pages/contact\">contact us</a> with your order number.</p>"
+          }
+        },
+        "q_13": {
+          "type": "question",
+          "settings": {
+            "question": "Can I contact Moonbae about a design or collaboration?",
+            "answer": "<p>Yes. Use the <a href=\"/pages/contact\">contact form</a> with your proposal and any relevant links. We review messages as capacity allows.</p>"
+          }
+        },
+        "q_14": {
+          "type": "question",
+          "settings": {
+            "question": "Does buying a phase mean I have completed it?",
+            "answer": "<p>No. The phases are artistic themes, not personal achievements or purchase milestones.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8",
+        "q_9",
+        "q_10",
+        "q_11",
+        "q_12",
+        "q_13",
+        "q_14"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,46 @@
+{%- comment -%}
+  Line icons for the redesign, drawn on a 16px grid with a 1.2px stroke so they
+  sit with 10px uppercase labels. They take the text colour.
+  Params: name, class (optional)
+{%- endcomment -%}
+{%- capture cls -%}mb-icon mb-icon--{{ name }}{% if class %} {{ class }}{% endif %}{%- endcapture -%}
+{%- case name -%}
+  {%- when 'search' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.6 3.6"/></svg>
+  {%- when 'bookmark' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg>
+  {%- when 'bookmark-filled' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg>
+  {%- when 'bag' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M2.8 5.5h10.4l-.8 8H3.6z"/><path d="M5.6 5.5V4.4a2.4 2.4 0 0 1 4.8 0v1.1"/></svg>
+  {%- when 'user' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><circle cx="8" cy="5.4" r="2.8"/><path d="M2.6 14c.6-2.8 2.7-4.3 5.4-4.3s4.8 1.5 5.4 4.3"/></svg>
+  {%- when 'menu' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M1.5 4.5h13M1.5 8h13M1.5 11.5h13"/></svg>
+  {%- when 'close' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg>
+  {%- when 'arrow-up' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M8 14V2.5M3.5 7 8 2.5 12.5 7"/></svg>
+  {%- when 'arrow-right' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M1.5 8h12.5M9.5 3.5 14 8l-4.5 4.5"/></svg>
+  {%- when 'arrow-up-right' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+  {%- when 'chevron-down' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg>
+  {%- when 'plus' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M8 2.5v11M2.5 8h11"/></svg>
+  {%- when 'minus' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M2.5 8h11"/></svg>
+  {%- when 'check' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="m3 8.4 3.2 3.1L13 4.6"/></svg>
+  {%- when 'filter' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M1.5 4.5h13M1.5 11.5h13"/><circle cx="5" cy="4.5" r="1.6" fill="#fff"/><circle cx="11" cy="11.5" r="1.6" fill="#fff"/></svg>
+  {%- when 'grid-2' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><rect x="2" y="2" width="5.4" height="12"/><rect x="8.6" y="2" width="5.4" height="12"/></svg>
+  {%- when 'grid-4' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><rect x="2" y="2" width="2.4" height="12"/><rect x="5.2" y="2" width="2.4" height="12"/><rect x="8.4" y="2" width="2.4" height="12"/><rect x="11.6" y="2" width="2.4" height="12"/></svg>
+  {%- when 'instagram' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="11" height="11" rx="3"/><circle cx="8" cy="8" r="2.6"/><circle cx="11.4" cy="4.6" r=".5" fill="currentColor"/></svg>
+  {%- when 'facebook' -%}
+    <svg class="{{ cls }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M9.6 14V8.6h1.8l.3-2.1H9.6V5.2c0-.6.2-1 1-1h1.1V2.3c-.2 0-.9-.1-1.6-.1-1.6 0-2.6 1-2.6 2.7v1.6H5.7v2.1h1.8V14"/></svg>
+{%- endcase -%}

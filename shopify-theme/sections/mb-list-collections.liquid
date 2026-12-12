@@ -1,0 +1,19 @@
+{%- comment -%} All collections, as photos with their names. {%- endcomment -%}
+<section class="mb-lc">
+  <h1 class="mb-visually-hidden">Collections</h1>
+  <ul class="mb-lc__grid" role="list">
+    {%- for c in collections -%}
+      {%- if c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+      {%- assign img = c.image | default: c.products.first.featured_image -%}
+      <li>
+        <a class="mb-lc__item" href="{{ c.url }}">
+          <span class="mb-lc__img">{%- if img -%}{{ img | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(max-width: 989px) 50vw, 33vw', widths: '450, 700, 900', alt: c.title }}{%- endif -%}</span>
+          <span class="mb-lc__name">{{ c.title }} <small>({{ c.products_count }})</small></span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{ "name": "Collections list", "settings": [] }
+{% endschema %}

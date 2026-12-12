@@ -1,0 +1,28 @@
+{%- comment -%}
+  Results for the search overlay, fetched by assets/mb.js from
+  /search/suggest?section_id=mb-predictive as the visitor types.
+{%- endcomment -%}
+<div data-mb-predictive>
+  {%- if predictive_search.performed -%}
+    {%- assign products = predictive_search.resources.products -%}
+    {%- if products.size > 0 -%}
+      <p class="mb-eyebrow mb-pred__label">Products</p>
+      <ul class="mb-pred__grid" role="list">
+        {%- for product in products -%}
+          <li>
+            <a class="mb-pred__item" href="{{ product.url }}">
+              <span class="mb-pred__img">
+                {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 360 | image_tag: loading: 'lazy', alt: product.title, sizes: '160px' }}{%- endif -%}
+              </span>
+              <span class="mb-pred__title">{{ product.title }}</span>
+              <span class="mb-pred__price">{{ product.price | money }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <a class="mb-link-line" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last">See all results</a>
+    {%- else -%}
+      <p class="mb-pred__none">Nothing found for “{{ predictive_search.terms | escape }}”.</p>
+    {%- endif -%}
+  {%- endif -%}
+</div>

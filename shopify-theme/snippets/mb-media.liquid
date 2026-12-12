@@ -1,0 +1,33 @@
+{%- comment -%}
+  A full-bleed photo with a separate crop for phones. Uses the image picked in
+  the theme editor, or a bundled theme asset until one is picked, so a new
+  section never renders empty.
+  Params:
+    desktop, mobile       image_picker values (may be blank)
+    fb_desktop, fb_mobile bundled asset file names used while they are blank
+    fallback_width, fallback_height optional fallback display dimensions
+    alt                   alt text (falls back to the image's own alt)
+    eager                 true for the first thing on the page
+    sizes                 default 100vw
+    class                 class for the <picture>
+{%- endcomment -%}
+{%- liquid
+  assign img_sizes = sizes | default: '100vw'
+  assign img_alt = alt | default: desktop.alt | default: ''
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+-%}
+<picture class="mb-media{% if class %} {{ class }}{% endif %}">
+  {%- if mobile != blank -%}
+    <source media="(max-width: 749px)" srcset="{{ mobile | image_url: width: 640 }} 640w, {{ mobile | image_url: width: 960 }} 960w, {{ mobile | image_url: width: 1280 }} 1280w" sizes="100vw">
+  {%- elsif desktop == blank and fb_mobile != blank -%}
+    <source media="(max-width: 749px)" srcset="{{ fb_mobile | asset_img_url: '640x' }} 640w, {{ fb_mobile | asset_img_url: '960x' }} 960w, {{ fb_mobile | asset_img_url: '1280x' }} 1280w" sizes="100vw">
+  {%- endif -%}
+  {%- if desktop != blank -%}
+    <img src="{{ desktop | image_url: width: 1920 }}" srcset="{{ desktop | image_url: width: 960 }} 960w, {{ desktop | image_url: width: 1440 }} 1440w, {{ desktop | image_url: width: 1920 }} 1920w, {{ desktop | image_url: width: 2560 }} 2560w" sizes="{{ img_sizes }}" alt="{{ img_alt | escape }}" width="{{ desktop.width }}" height="{{ desktop.height }}" loading="{{ loading }}"{% if eager %} fetchpriority="high"{% endif %} decoding="async">
+  {%- elsif fb_desktop != blank -%}
+    <img src="{{ fb_desktop | asset_img_url: '1920x' }}" srcset="{{ fb_desktop | asset_img_url: '960x' }} 960w, {{ fb_desktop | asset_img_url: '1440x' }} 1440w, {{ fb_desktop | asset_img_url: '1920x' }} 1920w" sizes="{{ img_sizes }}" alt="{{ img_alt | escape }}" width="{{ fallback_width | default: 1920 }}" height="{{ fallback_height | default: 1080 }}" loading="{{ loading }}"{% if eager %} fetchpriority="high"{% endif %} decoding="async">
+  {%- endif -%}
+</picture>

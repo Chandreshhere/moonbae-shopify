@@ -1,0 +1,13 @@
+{%- comment -%} A blog post. {%- endcomment -%}
+<article class="mb-page mb-article">
+  <p class="mb-eyebrow">{{ article.published_at | date: '%d %b %Y' }}</p>
+  <h1 class="mb-page__title">{{ article.title }}</h1>
+  {%- if article.image -%}
+    <div class="mb-article__img">{{ article.image | image_url: width: 1600 | image_tag: sizes: '(max-width: 989px) 100vw, 720px', widths: '700, 1100, 1600', alt: article.title }}</div>
+  {%- endif -%}
+  <div class="mb-page__body mb-rte">{{ article.content }}</div>
+  <a class="mb-link-line" href="{{ blog.url }}">Back to {{ blog.title }}</a>
+</article>
+{% schema %}
+{ "name": "Blog post", "settings": [] }
+{% endschema %}

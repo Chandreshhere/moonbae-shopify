@@ -1,0 +1,337 @@
+{%- comment -%}
+  Product page: photos on the left (two columns on desktop, a swipe strip on
+  phones, with an "02 – 05" counter), and on the right a column that stays in
+  view: name, wishlist, price, description, fit and fabric, size guide, sizes,
+  stock note, Add to cart, Buy now, then the accordions and the delivery
+  notes. "You may also like" follows.
+
+  Kept from the previous product page, with the same block types and settings
+  so saved content carries over:
+  - garment facts read off the Unitee SKU (snippets/garment-facts) fill Fit,
+    Composition and Weight, and stand in for a description that is only the
+    product's name;
+  - Size chart blocks match the SKU or title ("hood", "boxy-tee"…) and list
+    only the sizes the product is sold in;
+  - Buy now carries Shopify's Buy it now classes, which Razorpay Magic
+    Checkout takes over; without it assets/mb.js adds the size and opens
+    checkout;
+  - "Only 2 left in M" follows the chosen size (Theme settings › Stock).
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'mb-pform-' | append: section.id
+  capture gf
+    render 'garment-facts', product: product
+  endcapture
+  assign gf = gf | split: '|'
+  assign fact_weight = ''
+  if gf[3] != blank
+    assign fact_weight = gf[3] | append: ' GSM'
+  endif
+  assign fact_comp = gf[4]
+  assign fact_fit = gf[5]
+
+  assign pdesc_text = product.description | strip_html | strip_newlines | strip
+  assign pdesc_extra = pdesc_text | remove: product.title | strip
+  assign d_garment = gf[1]
+  assign d_fit = gf[5] | downcase
+  if d_fit != blank
+    unless d_garment contains d_fit
+      assign d_garment = d_fit | append: ' ' | append: d_garment
+    endunless
+  endif
+
+  assign size_chart = nil
+  assign chart_hay = current_variant.sku | append: ' ' | append: product.title | downcase
+  for block in section.blocks
+    if block.type != 'size_chart' or block.settings.match == blank
+      continue
+    endif
+    assign chart_keys = block.settings.match | downcase | split: ','
+    for k in chart_keys
+      assign k = k | strip
+      if k != blank and chart_hay contains k
+        assign size_chart = block
+        break
+      endif
+    endfor
+    if size_chart
+      break
+    endif
+  endfor
+
+  assign low_at = settings.low_stock_threshold | default: 0
+  assign cv_qty = 0
+  if current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny'
+    assign cv_qty = current_variant.inventory_quantity
+  endif
+  assign show_low = false
+  if low_at > 0 and current_variant.available and cv_qty > 0 and cv_qty <= low_at
+    assign show_low = true
+  endif
+  assign images = product.media | where: 'media_type', 'image'
+  assign media_count = product.media.size
+-%}
+<div class="mb-product" data-mb-product data-section="{{ section.id }}" data-low-at="{{ low_at }}">
+  <div class="mb-gallery" data-mb-gallery>
+    <div class="mb-gallery__track" data-mb-gallery-track>
+      {%- for media in product.media -%}
+        <figure class="mb-gallery__item" data-media-id="{{ media.id }}" data-index="{{ forloop.index }}">
+          {%- case media.media_type -%}
+            {%- when 'image' -%}
+              {%- capture m_alt -%}{% render 'media-alt', product: product, media: media %}{%- endcapture -%}
+              <img src="{{ media | image_url: width: 1400 }}" srcset="{{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 900 }} 900w, {{ media | image_url: width: 1400 }} 1400w, {{ media | image_url: width: 2000 }} 2000w" sizes="(max-width: 989px) 100vw, 29vw" alt="{{ m_alt | strip | escape }}" width="{{ media.width }}" height="{{ media.height }}" loading="{% if forloop.index <= 2 %}eager{% else %}lazy{% endif %}"{% if forloop.first %} fetchpriority="high"{% endif %} decoding="async">
+            {%- when 'video' -%}
+              {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, image_size: '1400x' }}
+            {%- when 'external_video' -%}
+              {{ media | external_video_tag }}
+            {%- else -%}
+              {{ media | media_tag }}
+          {%- endcase -%}
+        </figure>
+      {%- else -%}
+        <figure class="mb-gallery__item">{{ 'product-1' | placeholder_svg_tag: 'mb-card__ph' }}</figure>
+      {%- endfor -%}
+    </div>
+    {%- if media_count > 1 -%}
+      <p class="mb-gallery__count" aria-hidden="true"><span data-mb-gallery-now>01</span> – {% if media_count < 10 %}0{% endif %}{{ media_count }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="mb-pinfo">
+    <div class="mb-pinfo__inner">
+      <div class="mb-pinfo__top">
+        <h1 class="mb-pinfo__title">{{ product.title }}</h1>
+        {%- if settings.mb_wishlist -%}
+          <button class="mb-pinfo__wish" type="button" data-mb-wish="{{ product.handle }}" aria-pressed="false" aria-label="Save to wishlist">{% render 'mb-icon', name: 'bookmark', class: 'mb-wish-off' %}{% render 'mb-icon', name: 'bookmark-filled', class: 'mb-wish-on' %}</button>
+        {%- endif -%}
+      </div>
+      <div class="mb-pinfo__price" data-mb-price>{% render 'price', product: product, variant: current_variant, percent: true %}</div>
+
+      <div class="mb-pinfo__desc mb-rte">
+        {%- if pdesc_extra.size >= 40 or gf[0] == blank -%}
+          {{ product.description }}
+        {%- else -%}
+          <p>{{ product.title }} is a {{ d_garment }}{% if gf[6] != blank %} in {{ gf[6] | downcase }}{% endif %}, made from {% if gf[3] != blank %}{{ gf[3] }} GSM {% endif %}{{ gf[4] | downcase }}. The design is curated by Moon and printed in India after you order, then dispatched in 2–4 business days.</p>
+        {%- endif -%}
+      </div>
+
+      {%- assign specs = section.blocks | where: 'type', 'spec' -%}
+      {%- if specs.size > 0 -%}
+        <dl class="mb-specs">
+          {%- for block in specs -%}
+            {%- liquid
+              assign mf = product.metafields[block.settings.metafield_namespace][block.settings.metafield_key]
+              assign fact = ''
+              assign spec_label = block.settings.label | downcase | strip
+              case spec_label
+                when 'composition', 'fabric', 'material'
+                  assign fact = fact_comp
+                when 'weight', 'gsm'
+                  assign fact = fact_weight
+                when 'fit'
+                  assign fact = fact_fit
+              endcase
+              assign value = mf | default: fact | default: block.settings.value
+            -%}
+            {%- if value != blank -%}
+              <div {{ block.shopify_attributes }}><dt>{{ block.settings.label }}</dt><dd>{{ value }}</dd></div>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+
+      {%- if size_chart -%}
+        <button class="mb-pinfo__guide" type="button" data-mb-chart-open>{{ section.settings.size_chart_label | default: 'Size guide' }}</button>
+      {%- endif -%}
+
+      <form method="post" action="{{ routes.cart_add_url }}" id="{{ form_id }}" class="mb-pform" accept-charset="UTF-8" enctype="multipart/form-data" data-mb-pform>
+        <input type="hidden" name="form_type" value="product">
+        <input type="hidden" name="utf8" value="✓">
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-mb-variant-id>
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            {%- assign opt_index = option.position | minus: 1 -%}
+            <fieldset class="mb-opt" data-mb-opt="{{ forloop.index0 }}">
+              <legend class="mb-opt__label">{{ option.name }}<span class="mb-opt__chosen" data-mb-opt-chosen>{{ option.selected_value }}</span></legend>
+              <div class="mb-opt__values">
+                {%- for value in option.values -%}
+                  {%- liquid
+                    assign opt_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0
+                    assign value_available = false
+                    for v in product.variants
+                      if v.options[opt_index] == value and v.available
+                        assign value_available = true
+                        break
+                      endif
+                    endfor
+                  -%}
+                  <input class="mb-visually-hidden" type="radio" id="o-{{ opt_id }}" name="mb-opt-{{ section.id }}-{{ option.position }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}>
+                  <label class="mb-opt__value{% unless value_available %} is-out{% endunless %}" for="o-{{ opt_id }}">{{ value }}</label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <p class="mb-stock" data-mb-stock{% unless show_low %} hidden{% endunless %}>
+          {%- if show_low -%}Only {{ cv_qty }} left{% unless product.has_only_default_variant %} in {{ current_variant.title }}{% endunless %}{%- endif -%}
+        </p>
+
+        <div class="mb-pform__buttons">
+          <button class="mb-btn mb-btn--block" type="submit" name="add" data-mb-add{% unless current_variant.available %} disabled{% endunless %}>
+            <span data-mb-add-label>{% if current_variant.available %}{{ section.settings.add_label | default: 'Add to bag' }}{% else %}{{ section.settings.sold_out_text | default: 'Sold out' }}{% endif %}</span>
+          </button>
+          {%- if section.settings.buy_now_label != blank -%}
+            <button class="mb-btn mb-btn--block shopify-payment-button__button shopify-payment-button__button--unbranded" type="button" data-buy-now{% unless current_variant.available %} disabled{% endunless %}>{{ section.settings.buy_now_label }}</button>
+          {%- endif -%}
+        </div>
+        <p class="mb-pform__error" data-mb-pform-error role="alert" hidden></p>
+      </form>
+
+      {%- assign accordions = section.blocks | where: 'type', 'accordion' -%}
+      {%- if accordions.size > 0 -%}
+        <div class="mb-acc">
+          {%- for block in accordions -%}
+            {%- liquid
+              assign mf = product.metafields[block.settings.metafield_namespace][block.settings.metafield_key]
+              assign content = block.settings.text
+              if mf != blank
+                assign content = mf | metafield_tag
+              endif
+            -%}
+            {%- if content != blank -%}
+              <details class="mb-acc__item" {{ block.shopify_attributes }}>
+                <summary class="mb-acc__title"><span>{{ block.settings.title }}</span></summary>
+                <div class="mb-acc__body mb-rte">{{ content }}</div>
+              </details>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- assign benefits = section.blocks | where: 'type', 'benefit' -%}
+      {%- if benefits.size > 0 -%}
+        <ul class="mb-benefits" role="list">
+          {%- for block in benefits -%}
+            <li {{ block.shopify_attributes }}>{% render 'mb-icon', name: 'check' %}<span><b>{{ block.settings.title }}</b>{% if block.settings.text != blank %} <small>{{ block.settings.text }}</small>{% endif %}</span></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if size_chart -%}
+    {%- liquid
+      assign chart_cols = size_chart.settings.columns | split: ','
+      assign chart_rows = size_chart.settings.rows | newline_to_br | split: '<br />'
+      assign sold_sizes = ''
+      for v in product.options_with_values.first.values
+        assign vv = v | upcase | replace: '2XL', 'XXL' | strip
+        assign sold_sizes = sold_sizes | append: '|' | append: vv | append: '|'
+      endfor
+    -%}
+    <dialog class="mb-chart" data-mb-chart aria-labelledby="mb-chart-title-{{ section.id }}" {{ size_chart.shopify_attributes }}>
+      <div class="mb-chart__head">
+        <h2 class="mb-eyebrow" id="mb-chart-title-{{ section.id }}">{{ size_chart.settings.title }}</h2>
+        <button type="button" data-mb-chart-close aria-label="Close size guide">{% render 'mb-icon', name: 'close' %}</button>
+      </div>
+      <div class="mb-chart__scroll">
+        <table class="mb-chart__table">
+          <thead><tr>{%- for c in chart_cols -%}<th scope="col">{{ c | strip }}</th>{%- endfor -%}</tr></thead>
+          <tbody>
+            {%- for row in chart_rows -%}
+              {%- assign cells = row | strip | split: ',' -%}
+              {%- if cells.size == 0 -%}{%- continue -%}{%- endif -%}
+              {%- assign key = cells.first | strip | upcase | replace: '2XL', 'XXL' -%}
+              {%- assign needle = '|' | append: key | append: '|' -%}
+              {%- unless sold_sizes contains needle -%}{%- continue -%}{%- endunless -%}
+              <tr>{%- for cell in cells -%}{%- if forloop.first -%}<th scope="row">{{ cell | strip }}</th>{%- else -%}<td>{{ cell | strip }}</td>{%- endif -%}{%- endfor -%}</tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      {%- if size_chart.settings.note != blank -%}<p class="mb-chart__note">{{ size_chart.settings.note }}</p>{%- endif -%}
+    </dialog>
+  {%- endif -%}
+
+  <script type="application/json" data-mb-variants>
+    [
+    {%- for v in product.variants -%}
+      {%- liquid
+        assign q = 0
+        if v.inventory_management == 'shopify' and v.inventory_policy == 'deny'
+          assign q = v.inventory_quantity
+        endif
+      -%}
+      {"id": {{ v.id }}, "available": {{ v.available | json }}, "options": {{ v.options | json }}, "title": {{ v.title | json }}, "price": {{ v.price }}, "compare": {{ v.compare_at_price | default: 0 }}, "qty": {{ q }}, "media": {% if v.featured_media %}{{ v.featured_media.id }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+    ]
+  </script>
+</div>
+
+{%- liquid
+  assign related = blank
+  if section.settings.related_collection != blank
+    assign related = collections[section.settings.related_collection].products
+  elsif product.collections.size > 0
+    assign related = product.collections.first.products
+  endif
+-%}
+{%- if related != blank and section.settings.related_count > 0 -%}
+  <section class="mb-related" aria-labelledby="mb-related-{{ section.id }}">
+    <h2 class="mb-related__title" id="mb-related-{{ section.id }}">{{ section.settings.related_heading | default: 'You may also like' }}</h2>
+    <ul class="mb-grid" role="list">
+      {%- assign shown = 0 -%}
+      {%- for p in related -%}
+        {%- if p.id == product.id or p.available == false -%}{%- continue -%}{%- endif -%}
+        <li class="mb-grid__item">{% render 'mb-card', product: p %}</li>
+        {%- assign shown = shown | plus: 1 -%}
+        {%- if shown >= section.settings.related_count -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product",
+  "class": "mb-product-section",
+  "settings": [
+    { "type": "text", "id": "add_label", "label": "Add to bag label", "default": "Add to bag" },
+    { "type": "text", "id": "buy_now_label", "label": "Buy now label", "default": "Buy it now", "info": "Leave empty to hide the button." },
+    { "type": "text", "id": "size_chart_label", "label": "Size guide link", "default": "Size guide" },
+    { "type": "text", "id": "sold_out_text", "label": "Sold out label", "default": "Sold out" },
+    { "type": "header", "content": "You may also like" },
+    { "type": "text", "id": "related_heading", "label": "Heading", "default": "You may also like" },
+    { "type": "collection", "id": "related_collection", "label": "Collection", "info": "Leave empty to use the product's first collection." },
+    { "type": "range", "id": "related_count", "label": "Products", "min": 0, "max": 12, "step": 2, "default": 8 }
+  ],
+  "blocks": [
+    { "type": "accordion", "name": "Accordion", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Details" },
+      { "type": "richtext", "id": "text", "label": "Text" },
+      { "type": "text", "id": "metafield_namespace", "label": "Metafield namespace", "info": "Optional: a product metafield's content replaces the text." },
+      { "type": "text", "id": "metafield_key", "label": "Metafield key" }
+    ] },
+    { "type": "spec", "name": "Fact (fit, fabric…)", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Fit" },
+      { "type": "text", "id": "value", "label": "Value", "info": "Fit, Composition and Weight fill themselves from the SKU; this is the fallback." },
+      { "type": "text", "id": "metafield_namespace", "label": "Metafield namespace" },
+      { "type": "text", "id": "metafield_key", "label": "Metafield key" }
+    ] },
+    { "type": "benefit", "name": "Delivery note", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Free shipping over ₹1,599" },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] },
+    { "type": "size_chart", "name": "Size chart", "settings": [
+      { "type": "paragraph", "content": "Shown on products whose SKU or title contains one of the Match words." },
+      { "type": "text", "id": "title", "label": "Title", "default": "Size chart (inches)" },
+      { "type": "text", "id": "match", "label": "Match", "info": "Comma separated, e.g. hood or boxy-tee" },
+      { "type": "text", "id": "columns", "label": "Columns", "default": "Size, Chest, Length" },
+      { "type": "textarea", "id": "rows", "label": "Rows", "info": "One size per line: S, 42, 27" },
+      { "type": "text", "id": "note", "label": "Note" }
+    ] }
+  ]
+}
+{% endschema %}

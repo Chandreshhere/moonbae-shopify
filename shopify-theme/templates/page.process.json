@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "mb-panel-media",
+      "settings": {
+        "image": "shopify://shop_images/moonbae-roadside-tees-desktop-20261122.jpg",
+        "image_mobile": "shopify://shop_images/moonbae-roadside-tees-mobile-20261122.jpg",
+        "eyebrow": "Process",
+        "title": "A thought becomes an object.",
+        "link_label": "Explore the pieces",
+        "link": "/collections/all",
+        "text": "<p>Every piece begins somewhere: a feeling, a contradiction, a line, a photograph, a symbol. We shape that idea for the garment it will live on.</p>",
+        "position": "bottom",
+        "tone": "dark",
+        "shade": 45,
+        "eager": true,
+        "fallback": "moonbae-roadside-tees-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-roadside-tees-mobile-20261122.jpg"
+      }
+    },
+    "made": {
+      "type": "mb-rich-text",
+      "settings": {
+        "eyebrow": "How it is made",
+        "heading": "Thought first. Garment next.",
+        "text": "<p>Moonbae currently selects and reworks imagery for garment use, paying attention to placement, scale and color. For made-to-order pieces, printing happens in India after a customer places an order.</p><p>The goal is not to fill a warehouse with the same graphic. It is to make a specific idea wearable.</p>",
+        "link_label": "",
+        "link": "",
+        "scheme": "dark",
+        "align": "left"
+      }
+    },
+    "earn": {
+      "type": "mb-rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "How a design earns its place",
+        "text": "<ul><li>It begins with a human truth, contradiction or question.</li><li>The artwork must communicate an idea even before the explanation is read.</li><li>The placement and scale are chosen for the garment, not simply pasted onto it.</li></ul>",
+        "link_label": "See the phases",
+        "link": "/pages/the-phases-of-self",
+        "scheme": "light",
+        "align": "left"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "made",
+    "earn"
+  ]
+}

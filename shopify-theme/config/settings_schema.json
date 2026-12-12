@@ -8,6 +8,40 @@
     "theme_support_url": "https://shopify.dev/docs/themes"
   },
   {
+    "name": "Redesign",
+    "settings": [
+      {
+        "type": "select",
+        "id": "mb_font",
+        "label": "Font",
+        "default": "helvetica",
+        "options": [
+          {
+            "value": "helvetica",
+            "label": "Helvetica (brand font)"
+          },
+          {
+            "value": "inter",
+            "label": "Inter"
+          }
+        ],
+        "info": "Helvetica is the brand font. Phones and PCs without it show Arial, which has the same widths."
+      },
+      {
+        "type": "color",
+        "id": "mb_card_bg",
+        "label": "Product photo background",
+        "default": "#ececec"
+      },
+      {
+        "type": "checkbox",
+        "id": "mb_wishlist",
+        "label": "Wishlist",
+        "default": true
+      }
+    ]
+  },
+  {
     "name": "Branding",
     "settings": [
       {

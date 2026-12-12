@@ -1,0 +1,22 @@
+{%- comment -%} A row of photos that scrolls sideways. {%- endcomment -%}
+<section class="mb-strip">
+  {%- if section.settings.label != blank -%}<p class="mb-eyebrow mb-strip__label">{{ section.settings.label }}</p>{%- endif -%}
+  <ul class="mb-strip__list" role="list">
+    {%- for block in section.blocks -%}
+      {%- if block.settings.image != blank -%}
+        <li {{ block.shopify_attributes }}>{{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(max-width: 989px) 80vw, 30vw', widths: '500, 750, 1000', alt: block.settings.alt }}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{
+  "name": "Photo strip",
+  "settings": [ { "type": "text", "id": "label", "label": "Label" } ],
+  "blocks": [ { "type": "slide", "name": "Photo", "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "alt", "label": "Description" }
+  ] } ],
+  "presets": [{ "name": "Photo strip" }]
+}
+{% endschema %}

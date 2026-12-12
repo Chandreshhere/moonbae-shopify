@@ -9,413 +9,149 @@
  */
 {
   "sections": {
-    "home-hero": {
-      "type": "home-hero",
-      "blocks": {
-        "slide-1": {
-          "type": "slide",
-          "settings": {
-            "title": "<p>Wearable art, curated by Moon</p>",
-            "link_label": "Shop now",
-            "link_url": "/collections/all",
-            "new_tab": false,
-            "image": "shopify://shop_images/moonbae-hero-grocery-previous-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-hero-grocery-previous-mobile-20261122.jpg",
-            "nav_image": "shopify://shop_images/moonbae-hero-grocery-previous-mobile-20261122.jpg"
-          }
-        },
-        "slide-2": {
-          "type": "slide",
-          "settings": {
-            "title": "<p>Made for artists and creative people</p>",
-            "link_label": "About us",
-            "link_url": "/pages/about",
-            "new_tab": false,
-            "image": "shopify://shop_images/moonbae-hoodie-studio-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg",
-            "nav_image": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg"
-          }
-        },
-        "slide-3": {
-          "type": "slide",
-          "settings": {
-            "title": "<p>Follow us on Instagram</p>",
-            "link_label": "Instagram",
-            "link_url": "https://www.instagram.com/moonbae.stores",
-            "new_tab": true,
-            "image": "shopify://shop_images/moonbae-street-crew-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-street-crew-mobile-20261122.jpg",
-            "nav_image": "shopify://shop_images/moonbae-street-crew-mobile-20261122.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "slide-1",
-        "slide-2",
-        "slide-3"
-      ],
-      "settings": {
-        "scroll_label": "Scroll",
-        "next_label": "Next",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "intro": {
-      "type": "intro-section",
+      "type": "mb-panel-mono",
       "settings": {
-        "mark_size": 0,
-        "text": "<p>moonbae is a small label from India. Moon picks every design, reworks it for the garment and decides how it sits: the size, the placement, the colour. It goes on hoodies, tees and baby tees made for artists and creative people. It isn't meant to be for everyone.</p>",
-        "padding_top": 20,
-        "padding_bottom": 0
+        "heading": "More than one phase.",
+        "text": "The person they see is not the whole story."
       }
     },
-    "featured-products": {
-      "type": "featured-products",
+    "phase_01": {
+      "type": "mb-panel-phase",
       "settings": {
-        "collection": "",
-        "products_limit": 38,
-        "eyebrow": "<p>( Featured pieces )</p>",
-        "link_label": "View all",
-        "link_url": "/collections/all",
-        "padding_top": 160,
-        "padding_bottom": 0
+        "phase": 1,
+        "title": "The Self We Invent",
+        "question": "Who am I pretending to be?",
+        "link": "/pages/the-self-we-invent",
+        "show_products": false,
+        "products": [
+          "dying-for-something-real-boxy-fit-hoodie",
+          "i-am-the-edge-case-oversized-tee",
+          "i-was-happy-oversized-tee",
+          "spit-the-truth-boxy-hoodie"
+        ],
+        "empty_label": "Coming into focus",
+        "shade": 45,
+        "eager": true,
+        "fallback": "moonbae-self-we-invent-chains-desktop-20261212.jpg",
+        "fallback_mobile": "moonbae-self-we-invent-chains-mobile-20261212.jpg",
+        "seo_heading": "Moonbae. More than one phase."
       }
     },
-    "image-ctas": {
-      "type": "home-image-section",
-      "blocks": {
-        "cta-1": {
-          "type": "cta",
-          "settings": {
-            "eyebrow": "Shop men",
-            "hover_title": "",
-            "hover_link_label": "",
-            "link_url": "/collections/all?view=men",
-            "new_tab": false,
-            "width": "6",
-            "focus": "center top",
-            "full_height": true,
-            "image": "shopify://shop_images/moonbae-denim-washed-t-shirt-reference-front-v2-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-denim-washed-t-shirt-reference-front-v2-20261122.jpg"
-          }
-        },
-        "cta-2": {
-          "type": "cta",
-          "settings": {
-            "eyebrow": "Shop women",
-            "hover_title": "",
-            "hover_link_label": "",
-            "link_url": "/collections/all?view=women",
-            "new_tab": false,
-            "width": "6",
-            "focus": "center center",
-            "full_height": true,
-            "image": "shopify://shop_images/moonbae-sofa-babytee-mobile-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-sofa-babytee-mobile-20261122.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "cta-1",
-        "cta-2"
-      ],
+    "phase_02": {
+      "type": "mb-panel-phase",
       "settings": {
-        "title_style": "condensed",
-        "title_font": "oswald_n4",
-        "tile_height": 100,
-        "mobile_height": 70,
-        "padding_top": 32,
-        "padding_bottom": 0
+        "phase": 2,
+        "title": "Ego Studies",
+        "question": "Why do I need to feel extraordinary?",
+        "link": "/pages/ego-studies",
+        "show_products": false,
+        "products": [
+          "narcissist-boxy-fit-t-shirt",
+          "i-call-it-accuracy-baby-tee",
+          "ambitious-oversized-t-shirt",
+          "hustler-boxy-hoodie-black"
+        ],
+        "empty_label": "Coming into focus",
+        "shade": 45,
+        "eager": false,
+        "fallback": "moonbae-ego-studies-mirror-desktop-20261212.jpg",
+        "fallback_mobile": "moonbae-ego-studies-mirror-mobile-20261212.jpg"
       }
     },
-    "made-locally": {
-      "type": "or-text-section",
+    "phase_03": {
+      "type": "mb-panel-phase",
       "settings": {
-        "mark_size": 0,
-        "eyebrow": "<p>moonbae ©2026<br/>Curated by Moon, printed in India</p>",
-        "left_label": "moonbae",
-        "right_label": "India",
-        "text": "<p>Every design is customised by Moon before it goes on sale. Each piece is then printed in India after you order it and shipped straight to you. We don't hold stock or print in bulk.</p>",
-        "padding_top": 160,
-        "padding_bottom": 0
+        "phase": 3,
+        "title": "The Unseen",
+        "question": "Who am I when nobody notices me?",
+        "link": "/pages/the-unseen",
+        "show_products": false,
+        "products": [
+          "mind-over-noise-boxy-fit-oversize-tee",
+          "i-am-blue-baby-tee",
+          "nevermind-boxy-fit-oversized-t-shirt",
+          "eyes-of-life-boxy-hoodie"
+        ],
+        "empty_label": "Coming into focus",
+        "shade": 45,
+        "eager": false,
+        "fallback": "moonbae-unseen-imprint-desktop-20261212.jpg",
+        "fallback_mobile": "moonbae-unseen-imprint-mobile-20261212.jpg"
       }
     },
-    "gallery": {
-      "type": "home-slider",
-      "blocks": {
-        "slide-1": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-roadside-tees-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-roadside-tees-mobile-20261122.jpg"
-          }
-        },
-        "slide-2": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-grocery-babytee-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-grocery-babytee-mobile-20261122.jpg"
-          }
-        },
-        "slide-3": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-hoodie-studio-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg"
-          }
-        },
-        "slide-4": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-street-crew-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-street-crew-mobile-20261122.jpg"
-          }
-        },
-        "slide-5": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/moonbae-sofa-babytee-desktop-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-sofa-babytee-mobile-20261122.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "slide-1",
-        "slide-2",
-        "slide-3",
-        "slide-4",
-        "slide-5"
-      ],
+    "phase_04": {
+      "type": "mb-panel-phase",
       "settings": {
-        "label": "MOONBAE_26",
-        "swipe_label": "Swipe",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "phase": 4,
+        "title": "Becoming",
+        "question": "What must change for me to become someone new?",
+        "tone": "light",
+        "link": "/pages/becoming",
+        "show_products": false,
+        "products": [
+          "purple-rebirth-boxy-fit-t-shirt",
+          "butterfly-effect-baby-tee",
+          "what-goes-around-comes-around-waffle-knit-oversize-full-sleeve",
+          "above-boxy-fit-oversized-tee"
+        ],
+        "empty_label": "Coming into focus",
+        "shade": 45,
+        "eager": false,
+        "fallback": "moonbae-becoming-white-desktop-20261212.jpg",
+        "fallback_mobile": "moonbae-becoming-white-mobile-20261212.jpg"
       }
     },
-    "community": {
-      "type": "community-section",
-      "blocks": {
-        "partner-1": {
-          "type": "partner",
-          "settings": {
-            "title": "Curated by Moon",
-            "text": "<p>Every design is chosen and adjusted by hand before it is added to the shop.</p>",
-            "url": "",
-            "link_label": "",
-            "image": "shopify://shop_images/moonbae-roadside-tees-desktop-20261122.jpg"
-          }
-        },
-        "partner-2": {
-          "type": "partner",
-          "settings": {
-            "title": "Made to order",
-            "text": "<p>Each piece is printed in India after you order it. We don't hold stock.</p>",
-            "url": "",
-            "link_label": "",
-            "image": "shopify://shop_images/moonbae-sofa-babytee-desktop-20261122.jpg"
-          }
-        },
-        "partner-3": {
-          "type": "partner",
-          "settings": {
-            "title": "Shipped across India",
-            "text": "<p>Dispatched in 2–4 business days and delivered in 5–11 business days.</p>",
-            "url": "",
-            "link_label": "",
-            "image": "shopify://shop_images/moonbae-street-crew-desktop-20261122.jpg"
-          }
-        },
-        "partner-4": {
-          "type": "partner",
-          "settings": {
-            "title": "If it arrives wrong",
-            "text": "<p>Damaged, misprinted or incorrect items are replaced or refunded. Details are in the FAQ.</p>",
-            "url": "",
-            "link_label": "",
-            "image": "shopify://shop_images/moonbae-grocery-babytee-desktop-20261122.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "partner-1",
-        "partner-2",
-        "partner-3",
-        "partner-4"
-      ],
+    "phase_05": {
+      "type": "mb-panel-phase",
       "settings": {
-        "giving_title": "<p>How a piece gets made</p>",
-        "giving_text": "<p>Moon finds or draws the art, then reworks it for the garment it goes on. Only then is it added to the shop, and nothing is printed until someone orders it.</p>",
-        "list_heading": "The basics",
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "giving_image": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg"
+        "phase": 5,
+        "title": "Untamed",
+        "question": "What controls me, and what would freedom cost?",
+        "link": "/pages/untamed",
+        "show_products": false,
+        "products": [
+          "freedom-waffle-knit-oversize-full-sleeve",
+          "dogmatic-boxy-fit-hoodie",
+          "artist-baby-tee-red",
+          "rizz-baby-tee-white"
+        ],
+        "empty_label": "Coming into focus",
+        "shade": 45,
+        "eager": false,
+        "fallback": "moonbae-sofa-babytee-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-sofa-babytee-mobile-20261122.jpg"
       }
     },
-    "footer": {
-      "type": "footer-light",
-      "blocks": {
-        "column-1": {
-          "type": "column",
-          "settings": {
-            "heading": "Shop",
-            "menu": "",
-            "hover_images": true,
-            "link_1_label": "All products",
-            "link_1_url": "/collections/all",
-            "link_2_label": "Home",
-            "link_2_url": "/",
-            "link_3_label": "About",
-            "link_3_url": "/pages/about",
-            "link_4_label": "Contact",
-            "link_4_url": "/pages/contact"
-          }
-        },
-        "column-2": {
-          "type": "column",
-          "settings": {
-            "heading": "Social",
-            "menu": "",
-            "hover_images": false,
-            "link_1_label": "Instagram",
-            "link_1_url": "https://www.instagram.com/moonbae.stores",
-            "link_2_label": "Facebook",
-            "link_2_url": "https://www.facebook.com/profile.php?id=61596114446777",
-            "link_3_label": "",
-            "link_3_url": "",
-            "link_4_label": "",
-            "link_4_url": ""
-          }
-        },
-        "column-3": {
-          "type": "column",
-          "settings": {
-            "heading": "Get in touch",
-            "menu": "",
-            "hover_images": false,
-            "link_1_label": "moonstorepod@gmail.com",
-            "link_1_url": "mailto:moonstorepod@gmail.com?subject=moonbae%20-%20Customer%20Support",
-            "link_2_label": "",
-            "link_2_url": "",
-            "link_3_label": "",
-            "link_3_url": "",
-            "link_4_label": "",
-            "link_4_url": ""
-          }
-        },
-        "column-4": {
-          "type": "column",
-          "settings": {
-            "heading": "Legal",
-            "menu": "",
-            "hover_images": false,
-            "link_1_label": "Privacy Policy",
-            "link_1_url": "/policies/privacy-policy",
-            "link_2_label": "Refunds",
-            "link_2_url": "/policies/refund-policy",
-            "link_3_label": "Shipping",
-            "link_3_url": "/policies/shipping-policy",
-            "link_4_label": "Terms of service",
-            "link_4_url": "/policies/terms-of-service"
-          }
-        }
-      },
-      "block_order": [
-        "column-1",
-        "column-2",
-        "column-3",
-        "column-4"
-      ],
+    "phase_06": {
+      "type": "mb-panel-phase",
       "settings": {
-        "logo_size": 0,
-        "tagline": "<p>moonbae<br/>wearable art, curated by Moon</p>",
-        "copyright": "© 2026 moonbae. All rights reserved.",
-        "credit_label": "Website by malvah",
-        "credit_url": ""
-      }
-    },
-    "explore": {
-      "type": "explore-collection",
-      "blocks": {
-        "tile-1": {
-          "type": "tile",
-          "settings": {
-            "title": "Hoodies",
-            "category": "hoodies",
-            "focus": "center top",
-            "cta": "Explore",
-            "image": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-hoodie-studio-mobile-20261122.jpg"
-          }
-        },
-        "tile-2": {
-          "type": "tile",
-          "settings": {
-            "title": "T-shirts",
-            "category": "tshirts",
-            "focus": "center top",
-            "cta": "Explore",
-            "image": "shopify://shop_images/moonbae-street-crew-mobile-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-street-crew-mobile-20261122.jpg"
-          }
-        },
-        "tile-3": {
-          "type": "tile",
-          "settings": {
-            "title": "Baby tees",
-            "category": "babytees",
-            "focus": "center top",
-            "cta": "Explore",
-            "image": "shopify://shop_images/moonbae-grocery-babytee-mobile-20261122.jpg",
-            "image_mobile": "shopify://shop_images/moonbae-grocery-babytee-mobile-20261122.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "tile-1",
-        "tile-2",
-        "tile-3"
-      ],
-      "settings": {
-        "eyebrow": "Curated by Moon",
-        "heading": "Explore the collection",
-        "show_count": true,
-        "desktop_shape": "fit",
-        "tile_height": 100,
-        "mobile_shape": "stack",
-        "mobile_height": 85,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "new-in": {
-      "type": "new-in",
-      "settings": {
-        "heading": "New in",
-        "subheading": "The latest pieces in the shop, newest first.",
-        "link_label": "Shop new arrivals",
-        "products_limit": 12,
-        "show_sold_out": false,
-        "image_ratio": "4 / 5",
-        "show_second_image": true,
-        "quick_add": true,
-        "show_rule": true,
-        "padding_top": 0,
-        "padding_bottom": 0
+        "phase": 6,
+        "title": "The Last Mirror",
+        "question": "Who am I without an audience?",
+        "link": "/pages/the-last-mirror",
+        "show_products": false,
+        "products": [
+          "know-thyself-boxy-fit-hoodie",
+          "tat-tvam-asi-boxy-fit-hoodie",
+          "stoicism-sleeve-print-boxy-hoodie",
+          "angel-eye-waffle-knit-oversize-full-sleeve"
+        ],
+        "empty_label": "Coming into focus",
+        "shade": 45,
+        "eager": false,
+        "fallback": "moonbae-hero-grocery-previous-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-hero-grocery-previous-mobile-20261122.jpg"
       }
     }
   },
   "order": [
-    "home-hero",
     "intro",
-    "featured-products",
-    "explore",
-    "made-locally",
-    "image-ctas",
-    "new-in",
-    "gallery",
-    "community",
-    "footer"
+    "phase_01",
+    "phase_02",
+    "phase_03",
+    "phase_04",
+    "phase_05",
+    "phase_06"
   ]
 }

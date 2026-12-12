@@ -1,103 +1,72 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
-      "type": "main-collection",
-      "settings": {
-        "hero_height": 60,
-        "hero_fit": "native",
-        "show_hero": false,
-        "category": "babytees",
-        "title_override": "Baby tees",
-        "intro_text": "<p>Fitted Y2K baby tees for women in 220 GSM cotton with a little stretch (95% cotton, 5% lycra). Sizes XS to XXL, each design curated by Moon and printed to order in India.</p>"
-      }
-    },
-    "footer": {
-      "type": "footer-dark",
+      "type": "mb-main-collection",
       "blocks": {
-        "column-1": {
-          "type": "column",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "heading": "Shop",
-            "hover_images": true,
-            "link_1_label": "All products",
-            "link_1_url": "/collections/all",
-            "link_2_label": "Home",
-            "link_2_url": "/",
-            "link_3_label": "About",
-            "link_3_url": "/pages/about",
-            "link_4_label": "Contact",
-            "link_4_url": "/pages/contact"
+            "label": "T-shirts",
+            "link": "/collections/t-shirts"
           }
         },
-        "column-2": {
-          "type": "column",
+        "chip_2": {
+          "type": "chip",
           "settings": {
-            "heading": "Social",
-            "link_1_label": "Instagram",
-            "link_1_url": "https://www.instagram.com/moonbae.stores",
-            "link_2_label": "Facebook",
-            "link_2_url": "https://www.facebook.com/profile.php?id=61596114446777"
+            "label": "Hoodies",
+            "link": "/collections/hoodies"
           }
         },
-        "column-3": {
-          "type": "column",
+        "chip_3": {
+          "type": "chip",
           "settings": {
-            "heading": "Get in touch",
-            "link_1_label": "moonstorepod@gmail.com",
-            "link_1_url": "mailto:moonstorepod@gmail.com?subject=moonbae%20-%20Customer%20Support",
-            "link_2_label": "",
-            "link_2_url": ""
+            "label": "Baby tees",
+            "link": "/collections/baby-tees"
           }
         },
-        "column-4": {
-          "type": "column",
+        "chip_4": {
+          "type": "chip",
           "settings": {
-            "heading": "Legal",
-            "link_1_label": "Privacy Policy",
-            "link_1_url": "/policies/privacy-policy",
-            "link_2_label": "Refunds",
-            "link_2_url": "/policies/refund-policy",
-            "link_3_label": "Shipping",
-            "link_3_url": "/policies/shipping-policy",
-            "link_4_label": "Terms of service",
-            "link_4_url": "/policies/terms-of-service"
+            "label": "Full sleeves",
+            "link": "/collections/full-sleeves"
           }
         },
-        "hover_image-1": {
-          "type": "hover_image",
-          "settings": {}
-        },
-        "hover_image-2": {
-          "type": "hover_image",
-          "settings": {}
-        },
-        "hover_image-3": {
-          "type": "hover_image",
-          "settings": {}
-        },
-        "hover_image-4": {
-          "type": "hover_image",
-          "settings": {}
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "New in",
+            "link": "/collections/all?sort_by=created-descending"
+          }
         }
       },
       "block_order": [
-        "column-1",
-        "column-2",
-        "column-3",
-        "column-4",
-        "hover_image-1",
-        "hover_image-2",
-        "hover_image-3",
-        "hover_image-4"
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5"
       ],
       "settings": {
-        "tagline": "<p>moonbae<br/>wearable art, curated by Moon</p>",
-        "copyright": "© 2026 moonbae. All rights reserved."
+        "category": "babytees",
+        "title_override": "Baby tees",
+        "intro_text": "<p>Fitted Y2K baby tees for women in 220 GSM cotton with a little stretch (95% cotton, 5% lycra). Sizes XS to XXL, each design curated by Moon and printed to order in India.</p>",
+        "show_intro": true,
+        "per_page": 24,
+        "headline": "Small frame. Full expression.",
+        "lead": "Close-fitting forms, expressive ideas. The silhouette can be simple. The thought does not have to be."
       }
     }
   },
   "order": [
-    "main",
-    "footer"
+    "main"
   ]
 }
