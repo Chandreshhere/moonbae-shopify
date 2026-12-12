@@ -1,0 +1,30 @@
+{%- comment -%} A photo on one half and text on the other, on black or white. {%- endcomment -%}
+<section class="mb-it mb-it--{{ section.settings.scheme }} mb-it--img-{{ section.settings.image_side }}">
+  <div class="mb-it__media">
+    {% render 'mb-media', desktop: section.settings.image, mobile: section.settings.image_mobile, fb_desktop: section.settings.fallback, alt: section.settings.heading, sizes: '(max-width: 989px) 100vw, 50vw' %}
+  </div>
+  <div class="mb-it__body">
+    {%- if section.settings.eyebrow != blank -%}<p class="mb-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h2 class="mb-it__heading">{{ section.settings.heading }}</h2>{%- endif -%}
+    {%- if section.settings.text != blank -%}<div class="mb-it__text mb-rte">{{ section.settings.text }}</div>{%- endif -%}
+    {%- if section.settings.link_label != blank -%}<a class="mb-link-line" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label }}</a>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Photo with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Photo on phones" },
+    { "type": "select", "id": "image_side", "label": "Photo side", "default": "left", "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Small line" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "select", "id": "scheme", "label": "Colours", "default": "dark", "options": [ { "value": "dark", "label": "White on black" }, { "value": "light", "label": "Black on white" } ] },
+    { "type": "text", "id": "fallback", "label": "Bundled photo" }
+  ],
+  "presets": [{ "name": "Photo with text" }]
+}
+{% endschema %}

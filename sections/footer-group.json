@@ -1,0 +1,70 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "mb-footer",
+      "settings": {
+        "copyright": "Moonbae.",
+        "signature": "More than one phase.",
+        "tagline": "A conceptual clothing label examining the visible and hidden sides of being human.",
+        "news_heading": "The next phase isn’t always visible.",
+        "news_text": "New pieces, new chapters, and thoughts worth wearing. Sent occasionally, not constantly.",
+        "news_placeholder": "Enter your email",
+        "news_button": "Subscribe",
+        "news_success": "You’re on the list.",
+        "news_consent": "<p>By subscribing, you agree to receive marketing emails from MOONBAE. You can unsubscribe at any time. See our <a href=\"/policies/privacy-policy\">Privacy Policy</a>.</p>"
+      },
+      "blocks": {
+        "shop": {
+          "type": "column",
+          "settings": {
+            "heading": "Shop",
+            "menu": "",
+            "links": "Shop all | /collections/all\nT-shirts | /collections/t-shirts\nHoodies | /collections/hoodies\nBaby tees | /collections/baby-tees\nFull sleeves | /collections/full-sleeves"
+          }
+        },
+        "brand": {
+          "type": "column",
+          "settings": {
+            "heading": "Moonbae",
+            "menu": "",
+            "links": "The Phases of Self | /pages/the-phases-of-self\nOur story | /pages/about\nThe monogram | /pages/the-monogram\nHow we make it | /pages/process"
+          }
+        },
+        "help": {
+          "type": "column",
+          "settings": {
+            "heading": "Help",
+            "menu": "",
+            "links": "FAQ | /pages/faq\nShipping | /policies/shipping-policy\nReturns | /policies/refund-policy\nSize guide | /pages/size-guide\nContact | /pages/contact\nTerms of service | /policies/terms-of-service\nPrivacy policy | /policies/privacy-policy"
+          }
+        },
+        "socials": {
+          "type": "socials",
+          "settings": {
+            "heading": "Socials"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "brand",
+        "help",
+        "socials"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -10,7 +10,7 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "mb-main-product",
       "blocks": {
         "accordion-1": {
           "type": "accordion",
@@ -79,7 +79,7 @@
           "type": "benefit",
           "settings": {
             "title": "Made to order, in India",
-            "text": "Printed and finished after you order — never warehoused"
+            "text": "Printed and finished after you order, never warehoused"
           }
         },
         "benefit-2": {
@@ -100,7 +100,7 @@
           "type": "benefit",
           "settings": {
             "title": "Replaced if it arrives wrong",
-            "text": "Damaged, misprinted or incorrect — tell us within 5 days"
+            "text": "Damaged, misprinted or incorrect? Tell us within 5 days"
           }
         },
         "size-chart-denim": {
@@ -139,7 +139,7 @@
             "title": "Baby tee",
             "match": "baby-tee",
             "columns": "Size, Bust, Length, Waist",
-            "rows": "XS, 26, 18, 26\nS, 29, 19, 28\nM, 31, 19, 30\nL, 33, 20, 32\nXL, 35, 20, 34\nXXL, 36, —, 36",
+            "rows": "XS, 26, 18, 26\nS, 29, 19, 28\nM, 31, 19, 30\nL, 33, 20, 32\nXL, 35, 20, 34\nXXL, 36, -, 36",
             "note": "All measurements in inches. May vary by up to 0.5 inch."
           }
         },
@@ -184,99 +184,14 @@
         "size-chart-waffle"
       ],
       "settings": {
-        "show_breadcrumb": true,
-        "benefits_heading": "What you get for",
         "buy_now_label": "Buy now",
-        "size_chart_label": "Size chart"
-      }
-    },
-    "footer": {
-      "type": "footer-dark",
-      "blocks": {
-        "column-1": {
-          "type": "column",
-          "settings": {
-            "heading": "Shop",
-            "hover_images": true,
-            "link_1_label": "All products",
-            "link_1_url": "/collections/all",
-            "link_2_label": "Home",
-            "link_2_url": "/",
-            "link_3_label": "About",
-            "link_3_url": "/pages/about",
-            "link_4_label": "Contact",
-            "link_4_url": "/pages/contact"
-          }
-        },
-        "column-2": {
-          "type": "column",
-          "settings": {
-            "heading": "Social",
-            "link_1_label": "Instagram",
-            "link_1_url": "https://www.instagram.com/moonbae.stores",
-            "link_2_label": "Facebook",
-            "link_2_url": "https://www.facebook.com/profile.php?id=61596114446777"
-          }
-        },
-        "column-3": {
-          "type": "column",
-          "settings": {
-            "heading": "Get in touch",
-            "link_1_label": "moonstorepod@gmail.com",
-            "link_1_url": "mailto:moonstorepod@gmail.com?subject=moonbae%20-%20Customer%20Support",
-            "link_2_label": "",
-            "link_2_url": ""
-          }
-        },
-        "column-4": {
-          "type": "column",
-          "settings": {
-            "heading": "Legal",
-            "link_1_label": "Privacy Policy",
-            "link_1_url": "/policies/privacy-policy",
-            "link_2_label": "Refunds",
-            "link_2_url": "/policies/refund-policy",
-            "link_3_label": "Shipping",
-            "link_3_url": "/policies/shipping-policy",
-            "link_4_label": "Terms of service",
-            "link_4_url": "/policies/terms-of-service"
-          }
-        },
-        "hover_image-1": {
-          "type": "hover_image",
-          "settings": {}
-        },
-        "hover_image-2": {
-          "type": "hover_image",
-          "settings": {}
-        },
-        "hover_image-3": {
-          "type": "hover_image",
-          "settings": {}
-        },
-        "hover_image-4": {
-          "type": "hover_image",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "column-1",
-        "column-2",
-        "column-3",
-        "column-4",
-        "hover_image-1",
-        "hover_image-2",
-        "hover_image-3",
-        "hover_image-4"
-      ],
-      "settings": {
-        "tagline": "<p>moonbae<br/>wearable art, curated by Moon</p>",
-        "copyright": "© 2026 moonbae. All rights reserved."
+        "size_chart_label": "Size guide",
+        "related_count": 8,
+        "add_label": "Add to bag"
       }
     }
   },
   "order": [
-    "main",
-    "footer"
+    "main"
   ]
 }

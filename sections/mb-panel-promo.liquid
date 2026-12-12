@@ -1,0 +1,98 @@
+{%- comment -%}
+  Full-screen promotion: large text on either side, a countdown to an end
+  time, a signup row and a "scroll to explore" prompt that moves to the next
+  panel. The countdown hides itself once the end time passes, and the whole
+  timer is left out while the end time is empty.
+
+  Signup collects an email (a Shopify newsletter subscriber, tagged with the
+  tag below) or a phone number (sent to the store's inbox through the contact
+  form, since Shopify's newsletter form takes email only).
+{%- endcomment -%}
+<section class="mb-panel mb-panel--promo" data-mb-panel data-tone="{{ section.settings.tone }}" style="--mb-shade: {{ section.settings.shade | divided_by: 100.0 }};">
+  {% render 'mb-media', desktop: section.settings.image, mobile: section.settings.image_mobile, fb_desktop: section.settings.fallback, fb_mobile: section.settings.fallback_mobile, alt: section.settings.alt, eager: true, class: 'mb-panel__media' %}
+  <div class="mb-panel__shade" aria-hidden="true"></div>
+
+  {%- if section.settings.left_text != blank or section.settings.right_text != blank -%}
+    <div class="mb-promo__type" aria-hidden="{% if section.settings.alt != blank %}true{% else %}false{% endif %}">
+      <div class="mb-promo__left">{{ section.settings.left_text }}</div>
+      <div class="mb-promo__right">{{ section.settings.right_text }}</div>
+    </div>
+  {%- endif -%}
+
+  <div class="mb-panel__content mb-promo__content">
+    {%- if section.settings.ends_at != blank -%}
+      <div class="mb-countdown" data-mb-countdown="{{ section.settings.ends_at | escape }}">
+        {%- if section.settings.timer_label != blank -%}<p class="mb-eyebrow">{{ section.settings.timer_label }}</p>{%- endif -%}
+        <div class="mb-countdown__boxes">
+          <span class="mb-countdown__box"><b data-unit="d">00</b><small>Days</small></span>
+          <span class="mb-countdown__box"><b data-unit="h">00</b><small>Hours</small></span>
+          <span class="mb-countdown__box"><b data-unit="m">00</b><small>Mins</small></span>
+          <span class="mb-countdown__box"><b data-unit="s">00</b><small>Secs</small></span>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.signup != 'none' -%}
+      {%- assign form_id = 'mb-signup-' | append: section.id -%}
+      {%- if section.settings.signup == 'email' -%}
+        {%- form 'customer', class: 'mb-signup', id: form_id -%}
+          <input type="hidden" name="contact[tags]" value="{{ section.settings.tag | default: 'newsletter' | escape }}">
+          <label class="mb-visually-hidden" for="mb-signup-input-{{ section.id }}">Email</label>
+          <input id="mb-signup-input-{{ section.id }}" class="mb-signup__input" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ section.settings.placeholder | escape }}">
+          <button class="mb-signup__btn" type="submit">{{ section.settings.button }}</button>
+          {%- if form.posted_successfully? -%}<p class="mb-signup__note" role="status">{{ section.settings.success }}</p>{%- endif -%}
+          {%- if form.errors -%}<p class="mb-signup__note" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+        {%- endform -%}
+      {%- else -%}
+        {%- form 'contact', class: 'mb-signup', id: form_id -%}
+          <input type="hidden" name="contact[body]" value="{{ section.settings.tag | default: 'Early access' | escape }}">
+          <label class="mb-visually-hidden" for="mb-signup-input-{{ section.id }}">Mobile number</label>
+          <span class="mb-signup__prefix">+91</span>
+          <input id="mb-signup-input-{{ section.id }}" class="mb-signup__input" type="tel" name="contact[phone]" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national" placeholder="{{ section.settings.placeholder | escape }}">
+          <button class="mb-signup__btn" type="submit">{{ section.settings.button }}</button>
+          {%- if form.posted_successfully? -%}<p class="mb-signup__note" role="status">{{ section.settings.success }}</p>{%- endif -%}
+        {%- endform -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if section.settings.explore_label != blank -%}
+      <a class="mb-explore" href="#" data-mb-next>{{ section.settings.explore_label }}{% render 'mb-icon', name: 'arrow-up-right' %}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promotion",
+  "class": "mb-panel-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Photo on phones" },
+    { "type": "text", "id": "alt", "label": "Photo description", "info": "If the photo already shows the sale text, describe it here." },
+    { "type": "richtext", "id": "left_text", "label": "Large text, left", "default": "<p>New<br>drop</p>" },
+    { "type": "richtext", "id": "right_text", "label": "Large text, right" },
+    { "type": "header", "content": "Countdown" },
+    { "type": "text", "id": "ends_at", "label": "Ends at", "info": "Date and time in India, like 2026-12-31 23:59. Leave empty to hide the timer." },
+    { "type": "text", "id": "timer_label", "label": "Label above the timer", "default": "Access ends in" },
+    { "type": "header", "content": "Signup" },
+    { "type": "select", "id": "signup", "label": "Collect", "default": "email", "options": [
+      { "value": "email", "label": "Email (newsletter)" },
+      { "value": "phone", "label": "Phone number (to your inbox)" },
+      { "value": "none", "label": "Nothing" }
+    ] },
+    { "type": "text", "id": "placeholder", "label": "Field placeholder", "default": "Enter your email" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Get early access" },
+    { "type": "text", "id": "tag", "label": "Customer tag / message", "default": "early-access" },
+    { "type": "text", "id": "success", "label": "Thank-you message", "default": "You're on the list." },
+    { "type": "text", "id": "explore_label", "label": "Next-panel prompt", "default": "Scroll to explore" },
+    { "type": "select", "id": "tone", "label": "Header colour over this panel", "default": "dark", "options": [
+      { "value": "dark", "label": "White (dark photo)" },
+      { "value": "light", "label": "Black (light photo)" }
+    ] },
+    { "type": "range", "id": "shade", "label": "Shade behind the text", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 45 },
+    { "type": "text", "id": "fallback", "label": "Bundled photo (desktop)" },
+    { "type": "text", "id": "fallback_mobile", "label": "Bundled photo (phone)" }
+  ],
+  "presets": [{ "name": "Promotion" }]
+}
+{% endschema %}

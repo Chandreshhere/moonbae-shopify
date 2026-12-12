@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mb-phase-chapter",
+      "settings": {
+        "phase": 5,
+        "kicker": "Phase 05 / The revolt",
+        "title": "Untamed",
+        "truth": "I was free until I asked permission.",
+        "story": "<p>We say we want freedom. Then we look for approval before taking it. We want to be ourselves, provided the world agrees with the result.</p><p>Freedom does not mean having no responsibilities or refusing every relationship. It means recognizing where our choices come from, and deciding which expectations deserve to govern us.</p><p>This chapter explores autonomy, ambition, instinct, resistance and the courage to choose without performing rebellion.</p>",
+        "question_label": "The question",
+        "question": "Whose approval did you confuse with permission?",
+        "pieces_heading": "Phase 05 pieces",
+        "products": [
+          "freedom-waffle-knit-oversize-full-sleeve",
+          "dogmatic-boxy-fit-hoodie",
+          "artist-baby-tee-red",
+          "rizz-baby-tee-white"
+        ],
+        "empty_text": "Nothing in this phase yet.",
+        "empty_link_label": "Explore all pieces",
+        "empty_link": "/collections/all",
+        "shade": 50,
+        "fallback": "moonbae-sofa-babytee-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-sofa-babytee-mobile-20261122.jpg",
+        "prev_label": "Previous phase",
+        "next_label": "Next phase",
+        "all_label": "Return to all six phases",
+        "all_link": "/pages/the-phases-of-self"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

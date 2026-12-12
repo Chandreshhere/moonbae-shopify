@@ -1,0 +1,99 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "mb-rich-text",
+      "settings": {
+        "eyebrow": "Size guide",
+        "heading": "Find the shape that feels like you.",
+        "text": "<p>A size label is only a starting point. Measure a garment you like and compare it with the measurements for the item you are buying.</p>",
+        "link_label": "",
+        "link": "",
+        "scheme": "light",
+        "align": "left"
+      }
+    },
+    "measure": {
+      "type": "mb-columns",
+      "settings": {
+        "heading": "How to measure",
+        "text": "",
+        "scheme": "light"
+      },
+      "blocks": {
+        "m_1": {
+          "type": "item",
+          "settings": {
+            "title": "Chest / width",
+            "text": "<p>Lay the garment flat and measure from underarm to underarm.</p>"
+          }
+        },
+        "m_2": {
+          "type": "item",
+          "settings": {
+            "title": "Body length",
+            "text": "<p>Measure from the highest shoulder point to the bottom hem.</p>"
+          }
+        },
+        "m_3": {
+          "type": "item",
+          "settings": {
+            "title": "Shoulder",
+            "text": "<p>Measure from shoulder seam to shoulder seam, where the garment has one.</p>"
+          }
+        },
+        "m_4": {
+          "type": "item",
+          "settings": {
+            "title": "Sleeve length",
+            "text": "<p>Measure from the shoulder seam to the sleeve opening.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4"
+      ]
+    },
+    "fit": {
+      "type": "mb-rich-text",
+      "settings": {
+        "eyebrow": "Fit",
+        "heading": "Check the chart for each piece.",
+        "text": "<p>Every product says whether it is oversized, boxy, relaxed or fitted. Your size on one Moonbae garment may not match another if the blanks, cuts or fits differ, so always check the size chart on the product page.</p>",
+        "link_label": "Need help with fit? Contact us",
+        "link": "/pages/contact",
+        "scheme": "light",
+        "align": "left"
+      }
+    },
+    "care": {
+      "type": "mb-rich-text",
+      "settings": {
+        "eyebrow": "Care",
+        "heading": "A graphic deserves to be looked after.",
+        "text": "<p>Always follow the care label sewn into your garment. Where the product care instructions permit, gentle washing and careful drying can help protect shape and print. The advice here is not a substitute for the item-specific label.</p>",
+        "link_label": "",
+        "link": "",
+        "scheme": "dark",
+        "align": "left"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "measure",
+    "fit",
+    "care"
+  ]
+}

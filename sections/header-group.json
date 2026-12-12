@@ -1,0 +1,116 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "mb-announcement",
+      "settings": {
+        "interval": 3.5,
+        "bg": "#4d4d4d",
+        "fg": "#ffffff"
+      },
+      "blocks": {
+        "m1": {
+          "type": "message",
+          "settings": {
+            "text": "A different phase. The same self.",
+            "link": ""
+          }
+        },
+        "m2": {
+          "type": "message",
+          "settings": {
+            "text": "Made to order in India. Explore the pieces.",
+            "link": "/collections/all"
+          }
+        },
+        "m3": {
+          "type": "message",
+          "settings": {
+            "text": "Free shipping on orders above ₹1,599.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    },
+    "header": {
+      "type": "mb-header",
+      "settings": {
+        "logo_width": 176,
+        "logo_width_mobile": 128,
+        "transparent_home": true,
+        "mono_style": "none",
+        "mono_only": false,
+        "mono_size": 38,
+        "mono_size_mobile": 28
+      },
+      "blocks": {
+        "shop": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Shop",
+            "link": "/collections/all",
+            "sub_links": "Shop all | /collections/all\nT-shirts | /collections/t-shirts\nHoodies | /collections/hoodies\nBaby tees | /collections/baby-tees\nFull sleeves | /collections/full-sleeves\nNew in | /collections/all?sort_by=created-descending"
+          }
+        },
+        "phases": {
+          "type": "menu_item",
+          "settings": {
+            "label": "The Phases",
+            "link": "/pages/the-phases-of-self",
+            "sub_links": "All six phases | /pages/the-phases-of-self\n01 The Self We Invent | /pages/the-self-we-invent\n02 Ego Studies | /pages/ego-studies\n03 The Unseen | /pages/the-unseen\n04 Becoming | /pages/becoming\n05 Untamed | /pages/untamed\n06 The Last Mirror | /pages/the-last-mirror"
+          }
+        },
+        "story": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Our Story",
+            "link": "/pages/about",
+            "sub_links": "About Moonbae | /pages/about\nHow we make it | /pages/process"
+          }
+        },
+        "monogram": {
+          "type": "menu_item",
+          "settings": {
+            "label": "The Monogram",
+            "link": "/pages/the-monogram",
+            "sub_links": ""
+          }
+        },
+        "help": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Help",
+            "link": "/pages/faq",
+            "sub_links": "FAQ | /pages/faq\nShipping | /policies/shipping-policy\nReturns | /policies/refund-policy\nSize guide | /pages/size-guide\nContact | /pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "phases",
+        "story",
+        "monogram",
+        "help"
+      ]
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

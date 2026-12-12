@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mb-phase-chapter",
+      "settings": {
+        "phase": 3,
+        "kicker": "Phase 03 / The void",
+        "title": "The Unseen",
+        "truth": "Seen by everyone. Known by none.",
+        "story": "<p>We can be surrounded and still feel absent. Visible to a crowd, invisible to the people who matter.</p><p>There is a contradiction in wanting recognition while fearing exposure. We ask to be understood, then guard the parts of ourselves that might change how others see us.</p><p>This chapter explores isolation, belonging, anonymity and the distance between attention and connection.</p>",
+        "question_label": "The question",
+        "question": "When was the last time someone saw more than your image?",
+        "pieces_heading": "Phase 03 pieces",
+        "products": [
+          "mind-over-noise-boxy-fit-oversize-tee",
+          "i-am-blue-baby-tee",
+          "nevermind-boxy-fit-oversized-t-shirt",
+          "eyes-of-life-boxy-hoodie"
+        ],
+        "empty_text": "Nothing in this phase yet.",
+        "empty_link_label": "Explore all pieces",
+        "empty_link": "/collections/all",
+        "shade": 50,
+        "fallback": "moonbae-grocery-babytee-desktop-20261122.jpg",
+        "fallback_mobile": "moonbae-grocery-babytee-mobile-20261122.jpg",
+        "prev_label": "Previous phase",
+        "next_label": "Next phase",
+        "all_label": "Return to all six phases",
+        "all_link": "/pages/the-phases-of-self"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,53 @@
+{%- comment -%}
+  Home intro slide: the fire poster (the Moonbae monogram burning on the
+  ground), with separate desktop and phone pictures. Both are bundled with the
+  theme (assets/mb-fire-*.webp) and can be replaced in the theme editor.
+  As the first slide, its heading is the home page's H1.
+{%- endcomment -%}
+{%- liquid
+  assign h = 'h2'
+  if template.name == 'index' and section.index == 1
+    assign h = 'h1'
+  endif
+  assign d = section.settings.image
+  assign m = section.settings.mobile_image
+  assign photo_alt = section.settings.image_alt | default: d.alt
+-%}
+{{ 'mb-hero.css' | asset_url | stylesheet_tag }}
+<section class="mb-panel mb-panel--fire" data-mb-panel data-tone="dark" aria-labelledby="mb-pmono-title-{{ section.id }}">
+  <picture class="mb-fire__media">
+    {%- if m != blank -%}
+      <source media="(max-aspect-ratio: 11/10)" srcset="{{ m | image_url: width: 540 }} 540w, {{ m | image_url: width: 828 }} 828w, {{ m | image_url: width: 1080 }} 1080w, {{ m | image_url: width: 1440 }} 1440w, {{ m | image_url: width: 2160 }} 2160w" sizes="100vw">
+    {%- elsif d == blank -%}
+      <source media="(max-aspect-ratio: 11/10)" srcset="{{ 'mb-fire-mobile-540.webp' | asset_url }} 540w, {{ 'mb-fire-mobile-828.webp' | asset_url }} 828w, {{ 'mb-fire-mobile-1080.webp' | asset_url }} 1080w, {{ 'mb-fire-mobile-1440.webp' | asset_url }} 1440w, {{ 'mb-fire-mobile-2160.webp' | asset_url }} 2160w" sizes="100vw" width="2160" height="4800">
+    {%- endif -%}
+    {%- if d != blank -%}
+      <img src="{{ d | image_url: width: 1920 }}" srcset="{{ d | image_url: width: 960 }} 960w, {{ d | image_url: width: 1600 }} 1600w, {{ d | image_url: width: 2560 }} 2560w, {{ d | image_url: width: 3840 }} 3840w" sizes="100vw" width="{{ d.width }}" height="{{ d.height }}" alt="{{ photo_alt | escape }}" loading="eager" fetchpriority="high" decoding="async" style="object-position: {{ d.presentation.focal_point | default: '50% 50%' }};">
+    {%- else -%}
+      <img src="{{ 'mb-fire-desktop-1600.webp' | asset_url }}" srcset="{{ 'mb-fire-desktop-960.webp' | asset_url }} 960w, {{ 'mb-fire-desktop-1600.webp' | asset_url }} 1600w, {{ 'mb-fire-desktop-2560.webp' | asset_url }} 2560w, {{ 'mb-fire-desktop-3840.webp' | asset_url }} 3840w" sizes="100vw" width="3840" height="2160" alt="{{ photo_alt | escape }}" loading="eager" fetchpriority="high" decoding="async">
+    {%- endif -%}
+  </picture>
+  <div class="mb-pmono__caption">
+    {%- if section.settings.heading != blank -%}
+      <{{ h }} class="mb-pmono__title" id="mb-pmono-title-{{ section.id }}">{{ section.settings.heading | escape }}</{{ h }}>
+    {%- else -%}
+      <{{ h }} class="mb-visually-hidden" id="mb-pmono-title-{{ section.id }}">{{ shop.name | escape }}</{{ h }}>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}<p class="mb-pmono__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fire poster",
+  "class": "mb-panel-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "More than one phase." },
+    { "type": "text", "id": "text", "label": "Line under the heading", "default": "The person they see is not the whole story." },
+    { "type": "image_picker", "id": "image", "label": "Desktop image", "info": "Leave empty to use the fire poster. Use a landscape photo, at least 2560 px wide." },
+    { "type": "image_picker", "id": "mobile_image", "label": "Phone image", "info": "Shown on upright screens. Leave both empty to use the fire poster." },
+    { "type": "text", "id": "image_alt", "label": "Image description", "default": "The Moonbae M monogram burns on the ground at night, in tall orange flames and smoke." }
+  ],
+  "presets": [{ "name": "Fire poster" }]
+}
+{% endschema %}
