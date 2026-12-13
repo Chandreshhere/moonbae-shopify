@@ -5,6 +5,10 @@
   right (assets/mb.js) marks the active phase with that phase's lunar opening
   from the monogram.
 
+  A muted video can loop over the photo ("Video", or a bundled file). It loads
+  only when the slide comes on screen (assets/mb.js plays the visible slide's
+  video); the photo shows until then, and instead of it with reduced motion.
+
   Products can also run along the bottom of the slide ("Show products"); it is
   off by default so the home page stays to the heading alone.
 {%- endcomment -%}
@@ -19,6 +23,21 @@
     <h1 class="mb-visually-hidden">{{ section.settings.seo_heading }}</h1>
   {%- endif -%}
   {% render 'mb-media', desktop: section.settings.image, mobile: section.settings.image_mobile, fb_desktop: section.settings.fallback, fb_mobile: section.settings.fallback_mobile, alt: '', eager: section.settings.eager, class: 'mb-panel__media' %}
+  {%- liquid
+    assign vd = section.settings.video_file
+    assign vm = section.settings.video_file_mobile
+  -%}
+  {%- if section.settings.video != blank or vd != blank -%}
+    <video class="mb-panel__media mb-phase__video" muted loop playsinline preload="none" aria-hidden="true">
+      {%- if section.settings.video != blank -%}
+        {%- for source in section.settings.video.sources -%}
+          {%- if source.format == 'mp4' -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- if vm != blank -%}<source src="{{ vd | asset_url }}" type="video/mp4" media="(min-width: 750px)"><source src="{{ vm | asset_url }}" type="video/mp4">{%- else -%}<source src="{{ vd | asset_url }}" type="video/mp4">{%- endif -%}
+      {%- endif -%}
+    </video>
+  {%- endif -%}
   <div class="mb-phase__shade" aria-hidden="true"></div>
 
   <div class="mb-phase__copy">
@@ -72,6 +91,7 @@
     { "type": "header", "content": "Picture" },
     { "type": "image_picker", "id": "image", "label": "Photo" },
     { "type": "image_picker", "id": "image_mobile", "label": "Photo on phones" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Loops muted over the photo while the slide is on screen. The photo shows until it plays, and instead of it when reduced motion is on." },
     { "type": "select", "id": "tone", "label": "Header colour over this photo", "default": "dark", "options": [
       { "value": "dark", "label": "White (dark photo)" },
       { "value": "light", "label": "Black (light photo)" }
@@ -80,6 +100,8 @@
     { "type": "checkbox", "id": "eager", "label": "Load first (top slide only)", "default": false },
     { "type": "text", "id": "fallback", "label": "Bundled photo (desktop)" },
     { "type": "text", "id": "fallback_mobile", "label": "Bundled photo (phone)" },
+    { "type": "text", "id": "video_file", "label": "Bundled video (desktop)" },
+    { "type": "text", "id": "video_file_mobile", "label": "Bundled video (phone)" },
     { "type": "header", "content": "Search engines" },
     { "type": "text", "id": "seo_heading", "label": "Hidden page heading", "info": "Read by search engines and screen readers. Only used on the first slide." }
   ],

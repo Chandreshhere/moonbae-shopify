@@ -710,6 +710,8 @@ body:not(.mb-home) .mb-panel { height: calc(100svh - var(--mb-head-h)); }
 .mb-panel--phase { background: var(--mb-eclipse); color: var(--mb-bone); }
 .mb-phase__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(17, 17, 20, calc(var(--mb-shade, .45) + .15)) 0%, rgba(17, 17, 20, calc(var(--mb-shade, .45) * .35)) 45%, rgba(17, 17, 20, 0) 70%); }
 .mb-phase__copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 56px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 var(--mb-pad); text-align: center; }
+/* the optional looping video sits over the photo, under the shade */
+@media (prefers-reduced-motion: reduce) { .mb-phase__video { display: none; } }
 .mb-phase__num { font-size: 12px; letter-spacing: .2em; color: var(--mb-silver); }
 .mb-phase__title { font-size: 26px; font-weight: 400; line-height: 1.15; letter-spacing: -.03em; color: var(--mb-bone); white-space: nowrap; }
 .mb-phase__question { font-size: 16px; line-height: 1.5; color: var(--mb-bone-80); }
