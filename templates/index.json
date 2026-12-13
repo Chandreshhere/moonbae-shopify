@@ -33,8 +33,10 @@
         "empty_label": "Coming into focus",
         "shade": 45,
         "eager": true,
-        "fallback": "moonbae-self-we-invent-chains-desktop-20261212.jpg",
-        "fallback_mobile": "moonbae-self-we-invent-chains-mobile-20261212.jpg",
+        "fallback": "moonbae-self-we-invent-angel-desktop-20261213.jpg",
+        "fallback_mobile": "moonbae-self-we-invent-angel-mobile-20261213.jpg",
+        "video_file": "moonbae-self-we-invent-angel-desktop-20261213.mp4",
+        "video_file_mobile": "moonbae-self-we-invent-angel-mobile-20261213.mp4",
         "seo_heading": "Moonbae. More than one phase.",
         "image": "",
         "image_mobile": ""
@@ -80,8 +82,10 @@
         "empty_label": "Coming into focus",
         "shade": 45,
         "eager": false,
-        "fallback": "moonbae-unseen-imprint-desktop-20261212.jpg",
-        "fallback_mobile": "moonbae-unseen-imprint-mobile-20261212.jpg",
+        "fallback": "moonbae-unseen-doorway-desktop-20261213.jpg",
+        "fallback_mobile": "moonbae-unseen-doorway-mobile-20261213.jpg",
+        "video_file": "moonbae-unseen-doorway-desktop-20261213.mp4",
+        "video_file_mobile": "moonbae-unseen-doorway-mobile-20261213.mp4",
         "image": "",
         "image_mobile": ""
       }
@@ -127,8 +131,10 @@
         "empty_label": "Coming into focus",
         "shade": 45,
         "eager": false,
-        "fallback": "moonbae-sofa-babytee-desktop-20261122.jpg",
-        "fallback_mobile": "moonbae-sofa-babytee-mobile-20261122.jpg"
+        "fallback": "moonbae-untamed-horses-desktop-20261213.jpg",
+        "fallback_mobile": "moonbae-untamed-horses-mobile-20261213.jpg",
+        "video_file": "moonbae-untamed-horses-desktop-20261213.mp4",
+        "video_file_mobile": "moonbae-untamed-horses-mobile-20261213.mp4"
       }
     },
     "phase_06": {
