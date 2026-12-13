@@ -254,16 +254,36 @@
       if (dir > 0) return el.scrollTop + el.clientHeight < el.scrollHeight - 2;
       return el.scrollTop > 2;
     }
-    var acc = 0, accT;
+    /* One wheel gesture moves one slide. A trackpad or Magic Mouse keeps sending
+       wheel events for a second or two after the finger lifts (momentum), so a
+       gesture lasts until the events stop for GAP_MS; everything after its
+       first step is ignored. Momentum deltas only shrink, so a fresh swipe that
+       starts while the last one's momentum is still trailing off shows up as
+       deltas growing several events in a row (or one sudden jump), and counts
+       as a new gesture once the slide has finished moving. */
+    var GAP_MS = 180;
+    var acc = 0, lastWheel = 0, used = false, recent = [], rising = 0;
     window.addEventListener('wheel', function (e) {
       if (openOverlay) return;
       var dir = e.deltaY > 0 ? 1 : -1;
       if (canScrollInside(e.target, dir)) return;
       e.preventDefault();
-      acc += e.deltaY;
-      clearTimeout(accT);
-      accT = setTimeout(function () { acc = 0; }, 200);
-      if (Math.abs(acc) >= 20) { step(acc > 0 ? 1 : -1); acc = 0; }
+      var now = Date.now();
+      var dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? window.innerHeight : 1);
+      var size = Math.abs(dy);
+      if (now - lastWheel > GAP_MS) { used = false; acc = 0; recent = []; rising = 0; }
+      lastWheel = now;
+      var last = recent.length ? recent[recent.length - 1] : 0;
+      rising = size > last * 1.1 + 1 ? rising + 1 : 0;
+      if (used && !locked) {
+        var avg = recent.length ? recent.reduce(function (a, b) { return a + b; }, 0) / recent.length : 0;
+        if ((rising >= 3 && size > 15) || (recent.length >= 4 && size > 25 && size > avg * 2.5)) { used = false; acc = 0; }
+      }
+      recent.push(size);
+      if (recent.length > 6) recent.shift();
+      if (used) return;
+      acc += dy;
+      if (Math.abs(acc) >= 20) { step(acc > 0 ? 1 : -1); used = true; acc = 0; }
     }, { passive: false });
 
     var y0 = null, x0 = 0, t0 = 0;
