@@ -154,8 +154,8 @@
         "empty_label": "Coming into focus",
         "shade": 45,
         "eager": false,
-        "fallback": "moonbae-awake-rising-desktop-20261223.jpg",
-        "fallback_mobile": "moonbae-awake-rising-mobile-20261223.jpg"
+        "fallback": "moonbae-awake-shroud-desktop-20261223.jpg",
+        "fallback_mobile": "moonbae-awake-shroud-mobile-20261223.jpg"
       }
     }
   },
