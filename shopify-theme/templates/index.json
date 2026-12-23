@@ -96,7 +96,7 @@
         "phase": 4,
         "title": "Becoming",
         "question": "What must change for me to become someone new?",
-        "tone": "light",
+        "tone": "dark",
         "link": "/pages/becoming",
         "show_products": false,
         "products": [
@@ -108,8 +108,8 @@
         "empty_label": "Coming into focus",
         "shade": 45,
         "eager": false,
-        "fallback": "moonbae-becoming-white-desktop-20261212.jpg",
-        "fallback_mobile": "moonbae-becoming-white-mobile-20261212.jpg",
+        "fallback": "moonbae-becoming-dark-desktop-20261223.jpg",
+        "fallback_mobile": "moonbae-becoming-dark-mobile-20261223.jpg",
         "image": "",
         "image_mobile": ""
       }
@@ -154,8 +154,8 @@
         "empty_label": "Coming into focus",
         "shade": 45,
         "eager": false,
-        "fallback": "moonbae-hero-grocery-previous-desktop-20261122.jpg",
-        "fallback_mobile": "moonbae-hero-grocery-previous-mobile-20261122.jpg"
+        "fallback": "moonbae-awake-rising-desktop-20261223.jpg",
+        "fallback_mobile": "moonbae-awake-rising-mobile-20261223.jpg"
       }
     }
   },

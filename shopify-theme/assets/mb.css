@@ -742,13 +742,14 @@ body:not(.mb-home) .mb-panel { height: calc(100svh - var(--mb-head-h)); }
   opacity: 0; transform: translateX(8px); transition: opacity .35s var(--mb-ease), transform .35s var(--mb-ease);
 }
 .mb-phases__btn.is-active .mb-phases__label, .mb-phases__btn:hover .mb-phases__label, .mb-phases__btn:focus-visible .mb-phases__label { opacity: 1; transform: none; }
-.mb-phases__moon { position: relative; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: rgba(17, 17, 20, .34); }
-.mb-phases__moon::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid rgba(239, 234, 226, 0); transition: border-color .35s var(--mb-ease); }
-.mb-phases__btn.is-active .mb-phases__moon::before { border-color: rgba(239, 234, 226, .55); }
+/* bare moons, no disc or ring: the active one is lit and a little larger */
+.mb-phases__moon { position: relative; width: 28px; height: 28px; display: grid; place-items: center; }
+.mb-phases__btn:focus { outline: none; }
+.mb-phases__btn:focus-visible .mb-phases__moon { outline: 1px solid rgba(239, 234, 226, .7); outline-offset: 4px; border-radius: 2px; }
 .mb-moon { width: 100%; height: 100%; fill: currentColor; }
-.mb-phases__moon .mb-moon { width: 74%; height: 74%; opacity: .5; filter: drop-shadow(0 0 3px rgba(17, 17, 20, .55)); transition: opacity .35s var(--mb-ease), transform .35s var(--mb-ease); }
+.mb-phases__moon .mb-moon { width: 74%; height: 74%; opacity: .5; filter: drop-shadow(0 0 2px rgba(17, 17, 20, .7)) drop-shadow(0 0 6px rgba(17, 17, 20, .45)); transition: opacity .35s var(--mb-ease), transform .35s var(--mb-ease); }
 .mb-phases__btn:hover .mb-moon { opacity: .75; }
-.mb-phases__btn.is-active .mb-moon { opacity: 1; transform: scale(1.08); }
+.mb-phases__btn.is-active .mb-moon { opacity: 1; transform: scale(1.18); }
 
 /* Phase page */
 .mb-chapter { background: var(--mb-eclipse); color: var(--mb-bone); }
